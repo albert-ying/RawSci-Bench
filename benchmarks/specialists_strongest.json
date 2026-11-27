@@ -376,6 +376,21 @@
    "notes": "Verified 5-class (A-B-C-D-E) Bonn EEG classification benchmark; Zhao et al. (2020) 1D-CNN = 93.55%, Turk & Ozerdem (2019) CWT+CNN = 93.60%.",
    "cited_name": "1D-CNN + ML (Hassan et al.)",
    "cited_score": "0.940"
+  },
+  "w5-protein-stability": {
+   "name": "ESMtherm 35M",
+   "score": 0.65,
+   "strongest_name": "ESMtherm 35M",
+   "strongest_score": "0.65",
+   "metric": "Mean within-domain Spearman's rho",
+   "split_match": "exact",
+   "year": "2024",
+   "url": "https://doi.org/10.1371/journal.pcbi.1012248.t001",
+   "locator": "Chu et al. (2024), Table 1, Mega-scale dataset row, ESMtherm column",
+   "snippet": "Mega-scale dataset: Rosetta 0.61, MUPro 0.31, RaSP 0.64, ELASPIC-2 0.64, ESMtherm 0.65, ESM-2 (35M) 0.36, ESM-2 (3B) 0.43",
+   "notes": "Published full Mega-scale Table 1 score (0.65) aligns with the other 6 Table 1 comparators; same-unit 40-domain sample score (0.5872) remains in paired_specialist.csv.",
+   "cited_name": "ESMtherm 35M",
+   "cited_score": "0.5872"
   }
  }
 }

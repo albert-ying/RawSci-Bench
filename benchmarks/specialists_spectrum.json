@@ -38,10 +38,10 @@
       "source": "TAPE benchmark (arXiv:1906.08230, Table 4 CB513 Q3)"
     },
     "w8-bernett-human-ppi": {
-      "n_published": 6,
-      "entry": {"name": "Richoux (leakage-free)", "score": 0.530},
-      "median": null,
-      "source": "Bernett et al., Briefings in Bioinformatics 2024 (Gold Standard human PPI)"
+      "n_published": 18,
+      "entry": {"name": "Richoux / deepPPI-LSTM", "score": 0.5205},
+      "median": {"name": "D-SCRIPT", "score": 0.5506},
+      "source": "Bernett et al., Briefings in Bioinformatics 2024 (bernett-accuracy.csv: 18 above-chance models from RF_MDS 0.5059 / deepPPI-LSTM 0.5205 through Topsy-Turvy 0.5305, D-SCRIPT 0.5506) + NaderiAlizadeh & Singh ESM-2 650M SWE (0.657)"
     },
     "w8-flip-meltome-mixed": {
       "n_published": 5,
@@ -68,10 +68,40 @@
       "source": "EternaBench Cloud Lab Round 1 official CSV (34 RNA packages; SPOT-RNA = 0.5637)"
     },
     "genomic-benchmarks-mouse-enhancers": {
+      "n_published": 7,
+      "entry": {"name": "DNABERT", "score": 0.669},
+      "median": {"name": "GPT (Genomic Benchmarks)", "score": 0.801},
+      "source": "ENBED Table 2 (par.nsf.gov/servlets/purl/10544572, 7 above-floor models: DNABERT 0.669, PyTorch CNN 0.690, ENBED no-pretraining 0.755, GPT 0.801, ENBED GRCh38 0.811, HyenaDNA 0.851, ENBED T2T 0.903)"
+    },
+    "w5-protein-stability": {
+      "n_published": 7,
+      "entry": {"name": "MUPro", "score": 0.310},
+      "median": {"name": "Rosetta", "score": 0.610},
+      "source": "Chu et al., PLOS Computational Biology 2024 (doi:10.1371/journal.pcbi.1012248, Table 1 Mega-scale Spearman's R: MUPro 0.31, ESM-2 35M 0.36, ESM-2 3B 0.43, Rosetta 0.61, ELASPIC-2 0.64, RaSP 0.64, ESMtherm 0.65)"
+    },
+    "w8-deepstarr-dev": {
       "n_published": 2,
-      "entry": {"name": "PyTorch CNN", "score": 0.690},
-      "median": null,
-      "source": "Genomic Benchmarks (Gresova et al., BMC Genomic Data 2023)"
+      "entry": {"name": "ExplaiNN", "score": 0.610},
+      "median": {"name": "ExplaiNN / DeepSTARR midpoint", "score": 0.645},
+      "source": "Novakovsky et al., Genome Biology 2023 (PMC10303849: ExplaiNN developmental PCC = 0.61 vs DeepSTARR = 0.68 on held-out chr 2R)"
+    },
+    "w8-isic2018-task3": {
+      "n_published": 340,
+      "entry": {"name": "ISIC 2018 P25 team (BioImaging-KHU)", "score": 0.705},
+      "median": {"name": "ISIC 2018 median team (RPAI_Lab)", "score": 0.824},
+      "source": "ISIC 2018 Task 3 official live leaderboard (340 submissions: P25 = 0.705, median = 0.824, Sun et al. embedding ensemble = 0.895)"
+    },
+    "w8-uci-har": {
+      "n_published": 21,
+      "entry": {"name": "Deep Residual BiLSTM", "score": 0.9360},
+      "median": {"name": "Attention-induced multi-head CNN", "score": 0.9537},
+      "source": "Raja Sekaran et al., PLOS ONE 2025 (doi:10.1371/journal.pone.0331135, Table 9 subject-independent UCI HAR: 21 UCI-HAR models; Deep Residual BiLSTM 0.9360, Attention CNN 0.9537, Light-PTNet 0.9803)"
+    },
+    "w3-stargazer-easy": {
+      "n_published": 2,
+      "entry": {"name": "Nested Sampling", "score": 0.950},
+      "median": {"name": "Classical Pipeline / Nested Sampling", "score": 0.950},
+      "source": "Stargazer (arXiv:2604.15664, Table 1 non-LLM astrophysical solvers: Classical Pipeline 0.950, Nested Sampling 0.950)"
     },
     "w6-gue": {
       "n_published": 10,

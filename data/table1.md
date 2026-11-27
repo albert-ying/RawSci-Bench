@@ -31,7 +31,7 @@
 | CARE enzyme classification [35] | Sequences | protein seq | infer | Accuracy | 0 | PoinnCARE [36] 0.648 | Claude Opus 5.5 0.825 |
 | Genomic Benchmarks mouse enhancer classification [37] | Sequences | dna | infer | Accuracy | 0.5 | ENBED (T2T) [38] 0.903 | Claude Opus 5.5 0.725 |
 | Tu and Chen next amino acid prediction [5] | Sequences | protein seq | complete | Accuracy | 0.1 | ProGen3-3B 0.437 | Claude Opus 5.5 0.175 |
-| Protein unfolding free energy from sequence [15] | Sequences | protein seq | infer | Mean within-domain Spearman's ρ | 0.0746 | ESMtherm 35M [16] 0.587 | Gemini 4 Neon 0.505 |
+| Protein unfolding free energy from sequence [15] | Sequences | protein seq | infer | Mean within-domain Spearman's ρ | 0.0746 | ESMtherm 35M [16] 0.65 | Gemini 4 Neon 0.505 |
 | RNA chemical mapping from sequence | Sequences | rna | infer | Pooled nucleotide Pearson correlation | 0.241 | EternaFold B 0.736 | Claude Opus 5.5 0.652 |
 | Human core promoter detection | Sequences | dna | infer | Matthews correlation coefficient | 0 | EDEN 0.737 | GPT-6.2 Sol 0.0506 |
 | Green fluorescent protein fluorescence | Sequences | protein seq | infer | Pooled Spearman correlation | 0 | ProtEGNN(t6) 0.7 | Gemini 4 Neon 0.582 |
