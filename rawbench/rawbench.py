@@ -1893,7 +1893,7 @@ def decode_client(client, code, stdout, stderr, *, track="direct", file_answer=F
             if kind in ("item.started", "item.updated", "item.completed"):
                 item = event["item"]
                 item_type = item.get("type")
-                if item_type not in ("agent_message", "reasoning"):
+                if item_type not in ("agent_message", "reasoning", "error"):
                     tool(str(item_type), tool_identity(item, "id"))
                 if kind == "item.completed" and item_type == "agent_message":
                     messages.append(item["text"])

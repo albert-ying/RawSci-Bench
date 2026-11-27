@@ -71,7 +71,10 @@ NAMES = {"care-enzyme-class": "CARE enzyme class", "chemllmbench-iupac": "IUPAC 
          "w9-proteingym-clinical": "Clinical variants (ProteinGym)",
          "w9-medmnist-blood": "Blood cells (BloodMNIST)",
          "w9-medmnist-pneumonia": "Chest X-ray (Pneumonia)",
-         "w9-medmnist-organa": "Abdominal CT (OrganAMNIST)"}
+         "w9-medmnist-organa": "Abdominal CT (OrganAMNIST)",
+         "w10-abide-fmri-asd": "Brain fMRI (ABIDE ASD)",
+         "w10-brain-tumor-mri": "Brain tumor MRI (Cheng)",
+         "w10-bonn-epilepsy-eeg": "Epilepsy EEG (Bonn)"}
 DOMAINS = ["Sequences", "Molecules and materials", "Cells and omics", "Signals and images",
            "Health records and society", "Earth, space and physical systems"]
 MODEL_LABEL = {"claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",

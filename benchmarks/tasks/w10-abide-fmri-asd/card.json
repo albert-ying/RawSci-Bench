@@ -1,0 +1,68 @@
+{
+  "id": "w10-abide-fmri-asd",
+  "version": "1",
+  "title": "Autism diagnosis from resting-state brain fMRI",
+  "domain": "Signals and images",
+  "record_type": "neural",
+  "question": "infer",
+  "track": "direct",
+  "unit": "One resting-state human brain fMRI functional connectivity profile (116 AAL anatomical regions)",
+  "context": "Resting-state fMRI BOLD time series were parcellated into 116 Automated Anatomical Labeling (AAL) cortical, subcortical, and cerebellar regions (C-PAC bandpass-filtered, no global signal regression). Functional connectivity values are Pearson correlations between regional BOLD series. Positive (1) indicates Autism Spectrum Disorder (ASD); negative (0) indicates Typical Control.",
+  "question_text": "What probability do you assign to this brain fMRI profile belonging to a participant with Autism Spectrum Disorder (ASD)?",
+  "observations": [
+    {
+      "name": "Brain fMRI functional connectome",
+      "kind": "text",
+      "column": "record_text"
+    }
+  ],
+  "target": {
+    "column": "label",
+    "type": "probability"
+  },
+  "metric": {
+    "id": "auroc",
+    "direction": "higher"
+  },
+  "split": {
+    "kind": "official",
+    "description": "Balanced stratified sample of 40 QC-passing subjects from the ABIDE I C-PAC preprocessed cohort (1,035 total subjects).",
+    "test_units_total": 40,
+    "sample": 40,
+    "seed": 20261126,
+    "strata": "label"
+  },
+  "source": {
+    "name": "ABIDE I (Preprocessed Connectomes Project) / Kan et al. NeurIPS 2022",
+    "url": "https://arxiv.org/abs/2210.06681",
+    "data_url": "https://s3.amazonaws.com/fcp-indi/data/Projects/ABIDE_Initiative/",
+    "licence": "CC BY-NC-SA 3.0 (INDI/ABIDE)",
+    "access": "public",
+    "retrieved": "2026-11-26",
+    "files": [
+      {
+        "path": "source/phenotypic.csv",
+        "sha256": "009f01a89697113e5375ded4fbcff4c85e89a4daa6d13e63c21ae5d57dda0865"
+      },
+      {
+        "path": "source/aal_labels.csv",
+        "sha256": "0995349d2b23d298b859c682b26f854ded9a11e1eb1a307ced274ef8f8737159"
+      }
+    ]
+  },
+  "bars": {
+    "specialist": {
+      "name": "BrainNetTF (Kan et al., NeurIPS 2022)",
+      "score": 0.802,
+      "locator": "Kan et al., NeurIPS 2022 (arXiv:2210.06681), Table 1, ABIDE AUROC",
+      "snippet": "BrainNetTF ABIDE AUROC 0.802 (80.2% +/- 1.0%)",
+      "url": "https://arxiv.org/abs/2210.06681"
+    },
+    "floor": {
+      "kind": "chance by definition",
+      "score": 0.5
+    },
+    "human": null
+  },
+  "comparability": "published split"
+}

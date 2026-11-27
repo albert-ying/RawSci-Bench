@@ -79,6 +79,9 @@ NAMES = {
     "w9-medmnist-blood": "Blood cell microscopy (BloodMNIST)",
     "w9-medmnist-pneumonia": "Chest X-ray pneumonia (MedMNIST)",
     "w9-medmnist-organa": "Abdominal CT organs (OrganAMNIST)",
+    "w10-abide-fmri-asd": "Brain fMRI autism (ABIDE)",
+    "w10-brain-tumor-mri": "Brain tumor MRI (Cheng)",
+    "w10-bonn-epilepsy-eeg": "Epilepsy seizure EEG (Bonn)",
 }
 DOMAINS = [
     "Sequences",
@@ -115,8 +118,8 @@ CHANNELS = [
 REGIME_BY_ID = {r["id"]: r for r in REGIMES}
 CHANNEL_BY_ID = {c["id"]: c for c in CHANNELS}
 DENSE_TASKS = {
-    "w6-ptb-xl", "w5-neuro-bci2b", "w8-bci-iv-2a", "w6-neuro-sleep-edf20", "w8-uci-har",
-    "w9-medmnist-blood", "w9-medmnist-pneumonia", "w9-medmnist-organa", "w3-pathmnist",
+    "w6-ptb-xl", "w5-neuro-bci2b", "w8-bci-iv-2a", "w6-neuro-sleep-edf20", "w10-bonn-epilepsy-eeg", "w8-uci-har",
+    "w9-medmnist-blood", "w9-medmnist-pneumonia", "w9-medmnist-organa", "w3-pathmnist", "w10-brain-tumor-mri",
     "w8-isic2018-task3", "w8-galaxy10-decals", "w3-geo-bench-bigearthnet", "w8-geobench-eurosat-rgb",
 }
 TASK_REGIME = {
@@ -134,6 +137,8 @@ TASK_REGIME = {
     "w5-neuro-bci2b": "zero_entity",
     "w8-bci-iv-2a": "zero_entity",
     "w6-neuro-sleep-edf20": "zero_entity",
+    "w10-bonn-epilepsy-eeg": "zero_entity",
+    "w10-brain-tumor-mri": "zero_entity",
     "w8-uci-har": "zero_entity",
     "w9-medmnist-blood": "zero_entity",
     "w9-medmnist-pneumonia": "zero_entity",
@@ -161,6 +166,7 @@ TASK_REGIME = {
     "w5-protein-stability": "domain_rules",
     "w6-flusight": "domain_rules",
     "g4-german-covid-nowcast": "domain_rules",
+    "w10-abide-fmri-asd": "domain_rules",
     # 3. Entity & literature-coupled (12, all sparse)
     "w6-scgpt-hpancreas": "literature",
     "w8-scgpt-ms": "literature",
@@ -196,6 +202,7 @@ IMAGES = {
     "w3-micro-bench", "w3-pathmnist", "w3-geo-bench-bigearthnet",
     "w8-geobench-eurosat-rgb", "w8-galaxy10-decals", "w8-isic2018-task3",
     "w9-medmnist-blood", "w9-medmnist-pneumonia", "w9-medmnist-organa",
+    "w10-brain-tumor-mri",
 }
 # Records shown on the hero stage: (benchmark id, tab label, record kind). Each record is the first unit of
 # the "record" view in the benchmark's own prompts.jsonl, read at build time. Nothing is typed in by hand.

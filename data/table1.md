@@ -43,6 +43,9 @@
 | Protein melting temperature from sequence | Sequences | protein seq | infer | Pooled Spearman rank correlation | -0.11 | ProGen2-XL with LoRA (PLMFit) 0.723 | Gemini 4 Neon 0.37 |
 | Protein substitution fitness from sequence | Sequences | protein seq | intervene | Mean within-domain Spearman's ρ | 0.0987 | VenusREM 0.481 | Gemini 4 Neon 0.409 |
 | Clinical variant pathogenicity from sequence | Sequences | protein seq | intervene | AUROC | 0.5 | PoET (200M) 0.92 | Gemini 4 Neon 0.889 |
+| Autism diagnosis from resting-state brain fMRI | Signals and images | neural | infer | AUROC | 0.5 | BrainNetTF 0.802 | Claude Opus 5.5 0.618 |
+| Epilepsy seizure and brain state classification from EEG | Signals and images | neural | infer | Accuracy | 0.2 | 1D-CNN + ML (Hassan et al.) 0.94 | Gemini 4 Neon 0.6 |
+| Brain tumor diagnosis from T1-CE MRI | Signals and images | med image | infer | Accuracy | 0.465 | GoogLeNet transfer (Deepak & Ameer) 0.971 | Claude Opus 5.5 0.925 |
 | PathMNIST tissue classification [42] | Signals and images | med image | infer | Macro one-vs-rest ROC AUC | 0.5 | ResNet-50 (28-to-224 resize), run 1 0.993 | GPT-6.2 Sol 0.79 |
 | Sleep staging from EEG | Signals and images | neural | infer | Epoch accuracy | 0.425 | LGFNet 0.897 | Gemini 4 Neon 0.575 |
 | ECG diagnostic superclass classification | Signals and images | physio signal | infer | Macro AUROC | 0.5 | RA-ASFL 0.943 | Gemini 4 Neon 0.865 |

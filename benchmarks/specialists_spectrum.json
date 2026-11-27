@@ -235,6 +235,24 @@
       "median": {"name": "EEGNet", "score": 0.756},
       "source": "BCI-IV-2b published benchmarks (ShallowConvNet = 0.684, DeepConvNet = 0.731)"
     },
+    "w10-abide-fmri-asd": {
+      "n_published": 7,
+      "entry": {"name": "Graphormer", "score": 0.635},
+      "median": {"name": "VanillaTF", "score": 0.764},
+      "source": "Kan et al., NeurIPS 2022 (arXiv:2210.06681, Table 1 ABIDE AUROC: 7 models; BrainGB = 0.697, BrainGNN = 0.713, BrainNetCNN = 0.774, FBNETGEN = 0.776)"
+    },
+    "w10-brain-tumor-mri": {
+      "n_published": 7,
+      "entry": {"name": "Intensity Histogram + SVM (Cheng et al.)", "score": 0.8754},
+      "median": {"name": "BoW + SVM (Cheng et al.)", "score": 0.9128},
+      "source": "Cheng et al. PLOS ONE 2015 (87.54%, 89.72%, 91.28%), Swati et al. CMIG 2019 (AlexNet 89.95%, VGG16 94.65%, VGG19 94.82%), Deepak & Ameer CBM 2019 (GoogLeNet 97.10%)"
+    },
+    "w10-bonn-epilepsy-eeg": {
+      "n_published": 5,
+      "entry": {"name": "PSD + Wavelet Random Forest", "score": 0.890},
+      "median": {"name": "1D-CNN (Zhao et al. 2020)", "score": 0.9355},
+      "source": "University of Bonn 5-class A-B-C-D-E published benchmarks (RF = 0.890, hctsa Linear SVM = 0.924, Zhao 2020 1D-CNN = 0.9355, Turk & Ozerdem 2019 CWT+CNN = 0.9360, Hassan 2022 = 0.9400)"
+    },
     "w8-physionet-2012-mortality": {
       "n_published": 11,
       "entry": {"name": "SAPS-I clinical score", "score": 0.3125},

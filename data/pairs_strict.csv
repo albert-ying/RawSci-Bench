@@ -98,6 +98,9 @@ record,claude-opus-5-5,genomic-benchmarks-mouse-enhancers,0.17499999999999993,-0
 record,claude-opus-5-5,matbench-bulk-modulus,0.19442563474148852,0.12769500953971993,0.2904336181623144,40,better,exp1
 record,claude-opus-5-5,matbench-discovery-stability,0.36363636363636365,0.0,0.6666666666666666,40,no difference,exp1
 record,claude-opus-5-5,monash-m1-yearly,237.7366648605998,19.369204330235352,660.3681854081442,36,better,exp1
+record,claude-opus-5-5,w10-abide-fmri-asd,0.06875000000000009,-0.12753125,0.25314826127819534,40,no difference,exp1
+record,claude-opus-5-5,w10-bonn-epilepsy-eeg,0.4,0.2,0.6,40,better,exp1
+record,claude-opus-5-5,w10-brain-tumor-mri,0.47500000000000003,0.25,0.675,40,better,exp1
 record,claude-opus-5-5,w3-geo-bench-bigearthnet,0.21862348914146423,0.09639396890997887,0.3556994661688805,40,better,removed copy
 record,claude-opus-5-5,w3-massspecgym,0.075,0.0,0.15062500000000012,40,no difference,exp1
 record,claude-opus-5-5,w3-pathmnist,0.3115344816892805,,,40,n/a,removed copy
@@ -149,6 +152,9 @@ record,gpt-6.2-sol,genomic-benchmarks-mouse-enhancers,0.050000000000000044,-0.10
 record,gpt-6.2-sol,matbench-bulk-modulus,0.20976364978962297,0.13948646964790332,0.2915111450648046,40,better,exp1
 record,gpt-6.2-sol,matbench-discovery-stability,0.3333333333333333,0.0,0.6666666666666666,40,no difference,exp1
 record,gpt-6.2-sol,monash-m1-yearly,28.654356217478938,19.577944603545586,41.06748172951223,36,better,exp1
+record,gpt-6.2-sol,w10-abide-fmri-asd,-0.026249999999999996,-0.17672305764411028,0.13250291218637986,40,no difference,exp1
+record,gpt-6.2-sol,w10-bonn-epilepsy-eeg,0.2,-0.025000000000000022,0.42500000000000004,40,no difference,exp1
+record,gpt-6.2-sol,w10-brain-tumor-mri,0.45,0.25,0.6499999999999999,40,better,exp1
 record,gpt-6.2-sol,w3-geo-bench-bigearthnet,0.4601770043373108,0.38042938634753226,0.5352925226092339,40,better,removed copy
 record,gpt-6.2-sol,w3-massspecgym,0.05,0.0,0.15,40,no difference,exp1
 record,gpt-6.2-sol,w3-pathmnist,0.3001161128895908,,,40,n/a,removed copy
@@ -197,6 +203,8 @@ record,gemini-4-neon,genomic-benchmarks-mouse-enhancers,0.15000000000000002,-0.0
 record,gemini-4-neon,matbench-bulk-modulus,0.2196166432010022,0.13932647683270652,0.3189501973949388,40,better,exp1
 record,gemini-4-neon,matbench-discovery-stability,0.25,0.0,0.5333333333333333,40,no difference,exp1
 record,gemini-4-neon,monash-m1-yearly,461.4161255783782,122.41988530400792,941.645986435838,40,better,exp1
+record,gemini-4-neon,w10-abide-fmri-asd,0.17374999999999996,-0.04135498721227621,0.38261136363636344,40,no difference,exp1
+record,gemini-4-neon,w10-bonn-epilepsy-eeg,0.425,0.25,0.6,40,better,exp1
 record,gemini-4-neon,w3-massspecgym,0.175,0.05,0.325,40,better,exp1
 record,gemini-4-neon,w3-stargazer-easy,0.2,0.05,0.4,20,better,exp1
 record,gemini-4-neon,w4-tu-next-residue,0.049999999999999996,-0.049999999999999996,0.15,40,no difference,exp1

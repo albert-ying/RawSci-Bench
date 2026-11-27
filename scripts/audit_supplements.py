@@ -22,6 +22,7 @@ NEWEST = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra",
 IMAGES = {
     "w3-geo-bench-bigearthnet", "w8-geobench-eurosat-rgb", "w8-galaxy10-decals",
     "w3-pathmnist", "w8-isic2018-task3", "w9-medmnist-blood", "w9-medmnist-pneumonia", "w9-medmnist-organa",
+    "w10-brain-tumor-mri",
 }
 
 os.environ["RAWBENCH_WORK"] = str(EXP.parent)

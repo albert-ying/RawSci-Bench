@@ -331,6 +331,51 @@
    "notes": "Verified peptide recall on nine-species S. cerevisiae holdout.",
    "cited_name": "None",
    "cited_score": ""
+  },
+  "w10-abide-fmri-asd": {
+   "name": "BrainNetTF",
+   "score": 0.802,
+   "strongest_name": "BrainNetTF",
+   "strongest_score": "0.802",
+   "metric": "AUROC",
+   "split_match": "published split",
+   "year": "2022",
+   "url": "https://arxiv.org/abs/2210.06681",
+   "locator": "Kan et al., NeurIPS 2022, Table 1, ABIDE AUROC, BrainNetTF row",
+   "snippet": "BrainNetTF 80.2 +- 1.0",
+   "notes": "Verified ABIDE resting-state fMRI ASD vs control AUROC from Brain Network Transformer (NeurIPS 2022, Table 1, 7 models).",
+   "cited_name": "BrainNetTF",
+   "cited_score": "0.802"
+  },
+  "w10-brain-tumor-mri": {
+   "name": "GoogLeNet transfer (Deepak & Ameer)",
+   "score": 0.971,
+   "strongest_name": "GoogLeNet transfer (Deepak & Ameer)",
+   "strongest_score": "0.971",
+   "metric": "3-class accuracy",
+   "split_match": "exact",
+   "year": "2019",
+   "url": "https://doi.org/10.1016/j.compbiomed.2019.103345",
+   "locator": "Deepak & Ameer, Computers in Biology and Medicine 2019, 5-fold patient-level CV on Cheng 3,064 CE-MRI",
+   "snippet": "GoogLeNet 5-fold patient-level CV accuracy 97.1%",
+   "notes": "Patient-disjoint 5-fold CV accuracy on the Cheng et al. (2015) 3,064-slice Figshare T1-CE brain tumor MRI dataset.",
+   "cited_name": "GoogLeNet transfer (Deepak & Ameer)",
+   "cited_score": "0.971"
+  },
+  "w10-bonn-epilepsy-eeg": {
+   "name": "1D-CNN + ML (Hassan et al.)",
+   "score": 0.94,
+   "strongest_name": "1D-CNN + ML (Hassan et al.)",
+   "strongest_score": "0.940",
+   "metric": "5-class accuracy",
+   "split_match": "published split",
+   "year": "2022",
+   "url": "https://doi.org/10.1155/2022/2054878",
+   "locator": "Hassan et al., Journal of Healthcare Engineering 2022, 5-class A-B-C-D-E Bonn EEG table",
+   "snippet": "5-class A-B-C-D-E Bonn EEG accuracy 94.00%",
+   "notes": "Verified 5-class (A-B-C-D-E) Bonn EEG classification benchmark; Zhao et al. (2020) 1D-CNN = 93.55%, Turk & Ozerdem (2019) CWT+CNN = 93.60%.",
+   "cited_name": "1D-CNN + ML (Hassan et al.)",
+   "cited_score": "0.940"
   }
  }
 }

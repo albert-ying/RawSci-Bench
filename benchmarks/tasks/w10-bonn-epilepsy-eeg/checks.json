@@ -1,0 +1,89 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "da6caa6bf4b5bdc577571307d93467a3fec949a66978d86290b667ba53078ace",
+  "gates": {
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "6b79df0698c9f2ab78d0deec019f1b241822f682cdc04e60942bd21db991e8ec",
+  "max_estimated_tokens": 544.0,
+  "prompts_sha256": "916aca29c1f52e1a14da3203d97a8b874b1d5711ab98b30842bab8d153dad662",
+  "records_sha256": "0a44ce915a3e0905b94fab4216d3710cc48efd03ab3b152278e833f39f467cde",
+  "seed": 20261126,
+  "source_files": [
+    {
+      "path": "source/bonn_epilepsy.csv",
+      "sha256": "5ac55c71de5df20d2f47c39300c5b61df18ac5d1c40315e586310b794c32a98b"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}
