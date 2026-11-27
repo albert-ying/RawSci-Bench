@@ -1,0 +1,102 @@
+{
+  "id": "g4-german-covid-nowcast",
+  "title": "German COVID-19 hospitalization nowcasting",
+  "version": "2",
+  "domain": "Earth, space and physical systems",
+  "record_type": "epidemiology",
+  "question": "complete",
+  "source": {
+    "name": "Wolffram et al. German hospitalization nowcast evaluation",
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011394",
+    "data_url": "https://github.com/dwolffram/hospitalization-nowcast-hub-evaluation/tree/0081bad6deca43e19570c37dd91cd405138fab41/data",
+    "licence": "CC BY 4.0 (Robert Koch Institute hospitalization data)",
+    "access": "public",
+    "retrieved": "2026-11-23",
+    "files": [
+      {
+        "path": "scores.csv.gz",
+        "sha256": "b4e1e3cda1428751357e9dd27f7ab77845992a1d34f055ce63dc9d903039f1ac"
+      },
+      {
+        "path": "wis_national.csv",
+        "sha256": "78aeb28ad32c120a3f873eb5e47fff092296b98661cdcb6e7d3ba8eed0c52f37"
+      },
+      {
+        "path": "submissions_KIT-frozen_baseline.csv.gz",
+        "sha256": "161a7769bebb97ee5c650d5353650b58f55c8d9f32c8df02369d2cadc642bc73"
+      },
+      {
+        "path": "truth_2022-08-08.csv",
+        "sha256": "8c93cdbbf149c187c33396b9ff0d3c953bcef3c480a731f14930d504cb9dac24"
+      },
+      {
+        "path": "specialist-submissions_updated.csv.gz",
+        "sha256": "12dfa1996dc89555e2931ef888c9388734481a52e0da9da390608874fc711f12"
+      }
+    ]
+  },
+  "unit": "One day with a preliminary national hospitalization count",
+  "context": "The daily counts describe people in Germany whose positive COVID-19 test was registered in the seven days ending on each reference day and who were recorded as hospitalized. Counts can rise as hospitalization reports arrive. The observations give the preliminary counts for the 29 days covered by the nowcast. Day 0 is the report date.",
+  "question_text": "What are the requested quantiles for the eventual seven-day hospitalization count for the specified day?",
+  "observations": [
+    {
+      "name": "Report date",
+      "kind": "value",
+      "column": "report_date"
+    },
+    {
+      "name": "Days back for the day of interest",
+      "kind": "value",
+      "column": "days_back"
+    },
+    {
+      "name": "Preliminary seven-day counts by days back",
+      "kind": "series",
+      "columns": {
+        "prefix": "reported_",
+        "start": 0,
+        "count": 29
+      }
+    }
+  ],
+  "target": {
+    "column": "final_count",
+    "type": "number_list",
+    "length": 7
+  },
+  "metric": {
+    "id": "crps_quantile",
+    "direction": "lower",
+    "quantiles": [
+      0.025,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.975
+    ]
+  },
+  "split": {
+    "description": "The common national and all-age units in Figure 7 from issue dates 2021-11-22 through 2022-04-29 and lags 0 through 28 days. Outcomes use the 2022-08-08 revision. Rawbench draws 40 origin and reference-date pairs without replacement.",
+    "test_units_total": 4591,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "specialist": {
+      "name": "ILM",
+      "score": 142.62904907116408,
+      "locator": "Figure 7 top-left panel data, wis_national.csv, ILM row, score column",
+      "snippet": "ILM,61.07517036437751,65.05993092074556,16.493947786041012,142.62904907116408",
+      "url": "https://github.com/dwolffram/hospitalization-nowcast-hub-evaluation/blob/0081bad6deca43e19570c37dd91cd405138fab41/data/scores/wis_national.csv",
+      "predictions_column": "ilm_quantiles"
+    },
+    "floor": {
+      "kind": "Published FrozenBaseline national mean WIS",
+      "score": 1572.7172729252886
+    },
+    "human": null
+  },
+  "comparability": "The card gives Figure 7 national WIS on all 4,591 issue-date and target-date pairs. The updated ILM submission snapshot gives 157.413492236 on all 4,591 and 148.849285714 on the 40 frozen pairs with the conversion scorer and all seven quantiles. The full-split difference is +14.784443165 WIS. The published archive of quantile losses gives 142.629049071 and 134.823750000 on these respective sets. ILM also uses confirmed-case counts and a longer delay history."
+}

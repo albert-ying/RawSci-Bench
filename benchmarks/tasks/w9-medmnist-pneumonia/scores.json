@@ -1,0 +1,205 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "method": "percentile by unit",
+    "replicates": 2000,
+    "seed": 20261123
+  },
+  "metric": {
+    "direction": "higher",
+    "id": "auroc"
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "predictions_sha256": "dae5bed03e22a67008810451538326ba861886a2b8133959fc8dd7adee227122",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "45f454af00e599b43e5dca0cdecf901fd351eb4e57a0dc7dedf20017b1ba594a",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.46862193459378265,
+            0.8025118077324974
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.6386666666666667
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "predictions_sha256": "001b092547b5c23ae7ae6bcd7e80c98a341fbb9a88437cec72ef585d3f27f8cf",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          -0.21095403115203767,
+          0.32003333333333317
+        ],
+        "units": 40,
+        "value": 0.06533333333333335
+      },
+      "run_fingerprint": "e9d9b807e00c99177e6c974e873be57d886c8293ed3c81ffd3d8b90917bb4888",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.39183590023170234,
+            0.7280333333333332
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.5626666666666666
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.4257700520833333,
+            0.8200952380952379
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.628
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "predictions_sha256": "f7cace28c3460cb673b91883b1b842c86241fa9011d509ba8e37b07cf220686d",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "71003e95c74f9a7fea396cf31dd9c2627b4b4afb05f5d741f7794720376bdffc",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.5598214285714286,
+            0.8805059523809523
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.7306666666666667
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "predictions_sha256": "b6cbad3d1aa19ca3eb737487ea660a69a7a71e65adf9f344c03cf8723bfcbd6d",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          -0.024748168498168518,
+          0.46295544733044713
+        ],
+        "units": 40,
+        "value": 0.22266666666666668
+      },
+      "run_fingerprint": "97c6b1fc82033d18baa2b8d5e904674450578387cfb2bd3829fd764ee1272d35",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.43599743589743595,
+            0.7278645833333334
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.584
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6210934717770655,
+            0.9545454545454546
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8066666666666666
+        }
+      }
+    }
+  },
+  "task_id": "w9-medmnist-pneumonia",
+  "track": "direct",
+  "version": "1"
+}

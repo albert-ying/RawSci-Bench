@@ -1,0 +1,101 @@
+{
+  "id": "w8-bprna-new",
+  "title": "bpRNA-new RNA secondary structure",
+  "version": "1",
+  "domain": "Sequences",
+  "record_type": "rna",
+  "question": "infer",
+  "track": "direct",
+  "unit": "One RNA strand",
+  "context": "The RNA sequence runs from 5′ to 3′. Number nucleotides starting at 1.",
+  "question_text": "Which positions form canonical base pairs in this strand’s secondary structure? Include A–U, G–C and G–U pairs in either orientation.",
+  "source": {
+    "name": "BPfold bpRNAnew published test set",
+    "url": "https://doi.org/10.1038/s41467-025-60048-1",
+    "data_url": "https://github.com/heqin-zhu/BPfold/releases/download/v0.2/BPfold_data.tar.gz",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "licence": "MXfold2 deposited data: CC BY 4.0, “Share — copy and redistribute the material in any medium or format” (https://zenodo.org/api/records/4430150; https://creativecommons.org/licenses/by/4.0/). BPfold scorer code: MIT (https://github.com/heqin-zhu/BPfold/blob/v0.2.4/LICENSE).",
+    "files": [
+      {
+        "path": "source/BPfold_data.tar.gz",
+        "sha256": "819acdea53c6b093df14cab35bf079c4678325d2d5ea4296b904068d35959403"
+      },
+      {
+        "path": "source/BPfold_test_results.tar.gz",
+        "sha256": "e8a3420e3458f7aad4c86b500f5d56d0e935b7da82b936675fefda64c5e03073"
+      },
+      {
+        "path": "source/mxfold2-data.tar.gz",
+        "sha256": "8332469e74c0b2be2140a883f92166488c308e87b662c39eebe771002e1ef51c"
+      },
+      {
+        "path": "source/mxfold.json",
+        "sha256": "90aa0e895e8b741ec7054802452c8d6e073414eafd76b68ca1ffa4135880a4c9"
+      },
+      {
+        "path": "source/loss_and_metric.py",
+        "sha256": "ec980df2264b1cf2952108d3b8f98481bae1aa79d4a10c4452c3ee6002ecde4e"
+      },
+      {
+        "path": "source/bpfold-code.tar.gz",
+        "sha256": "86b35ff9fd9f7753305006f5ea2688cd4bfcd4ec797ca4f0fd8db226033bc764"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "name": "RNA sequence",
+      "kind": "text",
+      "column": "sequence"
+    }
+  ],
+  "target": {
+    "column": "pair_key",
+    "type": "index_pairs"
+  },
+  "metric": {
+    "id": "native",
+    "name": "Mean per-strand exact base-pair F1",
+    "direction": "higher",
+    "best": 1.0,
+    "missing": 0.0,
+    "scorer": {
+      "argv": [
+        "python3",
+        "-B",
+        "scorer.py"
+      ],
+      "aggregation": "mean",
+      "columns": [
+        "length"
+      ]
+    }
+  },
+  "split": {
+    "kind": "official",
+    "description": "Released BPfold secondary structure test directory bpRNAnew.",
+    "test_units_total": 5401,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "specialist": {
+      "name": "BPfold",
+      "score": 0.647,
+      "locator": "Supplementary Table 3, bpRNA-new F1, BPfold row",
+      "snippet": "bpRNAnew & 5401 & 0.655 & 0.647",
+      "url": "https://github.com/heqin-zhu/BPfold#reproduction",
+      "predictions_column": "bpfold_prediction"
+    },
+    "human": null,
+    "floor": {
+      "kind": "Predict no base pairs",
+      "answers": {
+        "strategy": "constant",
+        "value": "none"
+      }
+    }
+  },
+  "comparability": "Same test release, question and per-strand metric. The specialist used all 5401 strands, and its released predictions reproduce 0.647022 on them. The scorer also evaluates those predictions on the same 40 strands as both prompt views. The original deposited sequences and pair keys match the BPfold release; prompts may be redistributed with attribution."
+}

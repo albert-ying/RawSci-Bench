@@ -1,0 +1,118 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "f851ba52013b28f4e05bb664b28e7caf43d17e875e6d89651810c60ae1d41231",
+  "floor": {
+    "score": 0.125
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "6ed8603861abf2722bb53bb843df605ef3e44fce60d8dbcfffd7143ca2f46726",
+  "max_estimated_tokens": 30688.571,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "95d962ee25eda983678f5d38f554725bf9b097ee5c55da437e4d2294599ecd03",
+  "records_sha256": "15cbe6725a6c009fb8764243b38985dc5c371652d6a782dfd481e9a13e9d21b4",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/benchmark-eval.parquet",
+      "sha256": "51905d88db242bbb49d15f0635d160f58c11231f8d37e43240eb84f5e3af535f"
+    },
+    {
+      "path": "source/dataset-card.md",
+      "sha256": "c82ccc9627e687ca26e7e9385f8277e4dda7d5c55e241a6bc0e6c83006e61d68"
+    },
+    {
+      "path": "source/supplemental-information.pdf",
+      "sha256": "aba8b8b5913294c53b9752fab9e33e4f5f3f1cc203bf18e54f90c4daa81b18d8"
+    },
+    {
+      "path": "source/table-s3.xlsx",
+      "sha256": "93ad424ecfaa415863b93157f60311abfd2a13a1036aa54fed302f23edabc5be"
+    },
+    {
+      "path": "source/sklearn-classification.py",
+      "sha256": "88cade87eae97aae8214a5b9bdee8bf44a31653d5f72f62de3cef7bff9885c9d"
+    },
+    {
+      "path": "source/sklearn-license.txt",
+      "sha256": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

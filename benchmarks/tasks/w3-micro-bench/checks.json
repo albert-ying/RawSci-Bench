@@ -1,0 +1,277 @@
+{
+  "allow_missing_specialist": false,
+  "attachments_searched": [],
+  "card_sha256": "76ca8aaed38a6173072c73f5287255a9bcbfdddf5dad2c8c41bb060557164bbc",
+  "floor": {
+    "score": 0.2077922077922078
+  },
+  "gates": {
+    "attachments": {
+      "status": "pass"
+    },
+    "floor": {
+      "status": "pass"
+    },
+    "no_attachment_leaks": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "89188109710bba4e4222467ad90c63efe0dcad3dfe976c7415167d30f902fef5",
+  "max_estimated_tokens": 838.286,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "535c85892148c69d560fddea39bf44f85f94214d2f8ba843a919203707e7d92d",
+  "records_sha256": "e3235bb65eb55a7eb425579ff3ce0040fd2eabfc79930661d8b8e6e4f5baac58",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/evaluation.ipynb",
+      "sha256": "1824c9d11abaa80e610f4e9078ce00775c97256b6a83f1f16bdec377e63b3172"
+    },
+    {
+      "path": "source/benchmark-paper.html",
+      "sha256": "174e200891142f32a3851d92f2412d224b319bde045f9cb3dfaf6849a9d986c9"
+    },
+    {
+      "path": "source/dataset-info.json",
+      "sha256": "faf05608c2f900dbd5c95b5631ab7927f8c542382423bb0c6f5f6391afc202a4"
+    },
+    {
+      "path": "source/parquet-listing.json",
+      "sha256": "5a398aa3e2497555b8745cb9f2eabe6e8dd9f208c59cf994de7de62dab97a749"
+    },
+    {
+      "path": "attachments/field-00963.png",
+      "sha256": "9317fd7e1b138423132fba903a8d2ab417322d53784be6ef66477fa80790d091"
+    },
+    {
+      "path": "attachments/field-01472.png",
+      "sha256": "d2a9a339b244407a623f96826bfe883f2a93fbda14e050a08bf6c0d739b7623c"
+    },
+    {
+      "path": "attachments/field-01556.png",
+      "sha256": "7914de181cabcedffa2a2a7a3d04e2d31c718d5890041ee38fc546f6ef27e66e"
+    },
+    {
+      "path": "attachments/field-01652.png",
+      "sha256": "2eab3318c02c46190cfb4aaac776bd5a6f327a83fb1bb4f0bd28908f854f3a99"
+    },
+    {
+      "path": "attachments/field-01739.png",
+      "sha256": "3362470e435dcd94f792cac79b7e995b643eb3c66151233b21ecf383d0f3fe31"
+    },
+    {
+      "path": "attachments/field-01989.png",
+      "sha256": "3385528caa76699b7e893961133139a4a81cccfa79e50beea48d077ffe410fc2"
+    },
+    {
+      "path": "attachments/field-02419.png",
+      "sha256": "b055f22e78ecb546e876d5fd9ecdce81cd1dbe776b9683ab9762b047fb492ecc"
+    },
+    {
+      "path": "attachments/field-02910.png",
+      "sha256": "302c48f6ea18cadf1cf792e64e9e4e1259858f9f95d663281be3fdcf566f0779"
+    },
+    {
+      "path": "attachments/field-03306.png",
+      "sha256": "4dfdab4e89eca08ee204f555c142181ac7a752eb47be8cf4d01c97aa507c3077"
+    },
+    {
+      "path": "attachments/field-03628.png",
+      "sha256": "8884866007f20c90aa70201d399ab809af2f24a47907da3659f00d707677a39d"
+    },
+    {
+      "path": "attachments/field-03737.png",
+      "sha256": "4a61360bb6cbc0e8c0847b153f01b0575359b8562723195199d8070ef9661a45"
+    },
+    {
+      "path": "attachments/field-05240.png",
+      "sha256": "254ad1cdfbec41ba4dd2afa99f1677498f3ec36950f92fc44e4c58fd3cf704da"
+    },
+    {
+      "path": "attachments/field-05681.png",
+      "sha256": "217c9299cfe5cacb7fcaa1297f39383cd36eb80cee01d2cc63e3be30a7ca3b80"
+    },
+    {
+      "path": "attachments/field-06091.png",
+      "sha256": "b7c75df65694eebdb0c76fa1f13d51b886d28f28d496337f851fd36b20b257fd"
+    },
+    {
+      "path": "attachments/field-06419.png",
+      "sha256": "96cb2b860556fab535e1d046b4f570f8f3c5feb5b8c268a8cbfd68e4d07baadc"
+    },
+    {
+      "path": "attachments/field-07709.png",
+      "sha256": "9143bee459cc061b3d5cee2f37932624f56ef29d5bd2c9ae31fa726193b34838"
+    },
+    {
+      "path": "attachments/field-08633.png",
+      "sha256": "d5efd1df34fd3b2cd06b02a69f3200b3b6d01e5015a4ebe17d77eee02171b17a"
+    },
+    {
+      "path": "attachments/field-08901.png",
+      "sha256": "caf7616fbde3b24e3b8cd1e44fed10ae5ba844d07ab7b7e10affad68fba962bf"
+    },
+    {
+      "path": "attachments/field-08918.png",
+      "sha256": "98676ca3df31b5a5ebdd51aff4e8fd1bf8481c3b5e538b20542893437d7ae760"
+    },
+    {
+      "path": "attachments/field-09238.png",
+      "sha256": "b47e8cce9a1e711bd482505af9b8ccd872bdecabc48661d17fbbc93336ba4b2a"
+    },
+    {
+      "path": "attachments/field-09797.png",
+      "sha256": "9d6d7efccf1220e2e9251b300f0424987244d59a26995a2e66cdad913823e4a7"
+    },
+    {
+      "path": "attachments/field-10127.png",
+      "sha256": "d0dda9bbaa4d00c43a75339dfc41dd2c4fce56add16e64bfea312c0cf4c1c3ed"
+    },
+    {
+      "path": "attachments/field-10541.png",
+      "sha256": "dbfafe70ecd76600aaf2ab74efacdd54f2e7ac42f59e3e39e6d06545e0c30623"
+    },
+    {
+      "path": "attachments/field-10704.png",
+      "sha256": "bb3663b426c4878669f157e1bb3dc60454486bb1bbe5de62067c81cf7d1b1769"
+    },
+    {
+      "path": "attachments/field-11211.png",
+      "sha256": "5280a5c8e693d2e29eea17c2cdcb8a66f3c8f53f95d8086e2a1d57a6e0839c13"
+    },
+    {
+      "path": "attachments/field-12118.png",
+      "sha256": "ae88b1d5b6b8bfbbccda7d4fb7dc97aaaf9152c7d1ea82d784c273dad150acda"
+    },
+    {
+      "path": "attachments/field-12367.png",
+      "sha256": "2356ed5ccf8e39e591a7d22a136998d6a95d952e645e8eb1ca2392ca321a7c92"
+    },
+    {
+      "path": "attachments/field-12734.png",
+      "sha256": "9ec01cb909c95a86dbe3a7e1272bebfd86cde64cd17d62d51e0b695686357710"
+    },
+    {
+      "path": "attachments/field-12892.png",
+      "sha256": "cae600ad91a42ac47cd545eff934ef73e027d63769bcf288544658bb72eef4ad"
+    },
+    {
+      "path": "attachments/field-13250.png",
+      "sha256": "54aa990d56aeecef2473919a2f9ac39859951059b37ab2d15a2ee92bac4999dc"
+    },
+    {
+      "path": "attachments/field-13426.png",
+      "sha256": "10231c4080b86c84d9abfb6f00115cef5376987fd262bc253b2fce0911b2fa53"
+    },
+    {
+      "path": "attachments/field-13733.png",
+      "sha256": "3cd74f4e31aed6ebe0581643bb0dc48610a16234f5ad3a58545a68cfe093a0db"
+    },
+    {
+      "path": "attachments/field-13910.png",
+      "sha256": "b2a7f886e027cbac5957af0d7505efc9213118e43c79b7f24e100a8465a4936b"
+    },
+    {
+      "path": "attachments/field-15291.png",
+      "sha256": "61c16fee0560d8bb527fad1f6a28e51036c2da387327d429c2f466e6dcecb338"
+    },
+    {
+      "path": "attachments/field-15438.png",
+      "sha256": "058cdc814b9bc2c7bd5054015a366d0f20eabadce074ec5a7e12e074ba5e7213"
+    },
+    {
+      "path": "attachments/field-15637.png",
+      "sha256": "290ced24bfa27baa86814a5254a55f76cb4cad60b43541d3122465b4112a2000"
+    },
+    {
+      "path": "attachments/field-16182.png",
+      "sha256": "688f5501761efb83f7c1a303eff52424190cf678b71de9647d775bfd661ed259"
+    },
+    {
+      "path": "attachments/field-16785.png",
+      "sha256": "b719d1313f743e1523fdbbc22dbb8382ba04498709c4b2a1b8e4d4d265e2de44"
+    },
+    {
+      "path": "attachments/field-16979.png",
+      "sha256": "f7a38cd239d6b2b4b139a11269719c85b2306d3c3a51de64bb9bbdbe288c6d16"
+    },
+    {
+      "path": "attachments/field-16994.png",
+      "sha256": "d74a84c6a712cd48ec6c8195b452c86479bcdad834b4bea36a7da07e32e224a2"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "method": "percentile by unit",
+    "replicates": 2000,
+    "seed": 20261123
+  },
+  "metric": {
+    "direction": "higher",
+    "id": "accuracy"
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "predictions_sha256": "12c0fa929fa412d903f11045afbc18fdfe95407ce9f22c253f8b1afd8a0e0887",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "49af0d00280a9727f16e787ec518375dab144a3fc21a02d27ee09efe73e9903e",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.275,
+            0.575
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.425
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "predictions_sha256": "c9b87185dc726c0041d6b0f0f089675b0f63ce4f374a2b9a2e2c93fc2b788d9f",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          0.04999999999999999,
+          0.44999999999999996
+        ],
+        "units": 40,
+        "value": 0.25
+      },
+      "run_fingerprint": "d7892b6edd6bb4a0d70727c17007ab6a1ab097b12ceaa10ac3a4d65b8f78cbb3",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.075,
+            0.325
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.2
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.3,
+            0.6
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.45
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "predictions_sha256": "01a679ad0701fe6ca0dae7a840d1e151ab8cb69aae0f71a9ae4a775939915d17",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "feb289cbd372209d31939e0dbc027c2377184445229fd78bbb9782fa2aa60cd7",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.15,
+            0.425
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.275
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "predictions_sha256": "6df4410b0020bfe01534c5d21d01447ef8c282286736462bcf0ca64078739d19",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          0.024999999999999994,
+          0.325
+        ],
+        "units": 40,
+        "value": 0.175
+      },
+      "run_fingerprint": "c66ae08cb1d94ef2ceb3be907c31f6c7f08b089e577b7622ee8d9d86859ec201",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.075,
+            0.325
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.2
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.225,
+            0.525
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.375
+        }
+      }
+    }
+  },
+  "task_id": "w9-medmnist-blood",
+  "track": "direct",
+  "version": "1"
+}

@@ -1,0 +1,125 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "efafe8c1d54712d66d78a51f9fad17cd1f5e5f93d460650a2e2d095de6217377",
+  "floor": {
+    "score": 0.0
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "222a3aa402b87667e9597c58fe088e8fb7868216d0056f307b0812dc93979e1a",
+  "max_estimated_tokens": 3465.429,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "d8642ae91e542711b7c497608976712b65775e62c30a51d421e5b255dadb168c",
+  "records_sha256": "c05ed909947ee3faee267ccef3e8e21c57e4475dbdce04f4e1bd184506faebd6",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/set-c.tar.gz",
+      "sha256": "a4a56b95bcee4d50a3874fe298bf2998f2ed0dd98a676579573dc10419329ee1"
+    },
+    {
+      "path": "source/Outcomes-c.txt",
+      "sha256": "0b32dcb7753c0f18f2f5fde498a28618b8879c5e527ce0dae8ad120dd7e205c9"
+    },
+    {
+      "path": "source/Outcomes-a.txt",
+      "sha256": "2613ea60ccda29f87571a7d6b09ad130858a8ccd66325bd073365925026883c2"
+    },
+    {
+      "path": "source/score.c",
+      "sha256": "fccf12d83f8e20e9ae7c33c9382226a5f2891f6a81e85458bb119484155d04fa"
+    },
+    {
+      "path": "source/challenge.html",
+      "sha256": "cbc2a8a6c35594b430577a7a43542d2a98904faf884928e6651d62901b0f108d"
+    },
+    {
+      "path": "source/top-scores.html",
+      "sha256": "6954400e2cf158a3d94fdadfc0d831eaceb4d6f8c53965f430ec87a08ffd75c0"
+    },
+    {
+      "path": "source/odc-by.html",
+      "sha256": "7d7e622bbb4b5f21b1c5cb2dd7ce8b1b747ee2c3ab9fc8309c19082e12d13b2d"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

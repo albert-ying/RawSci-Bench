@@ -1,0 +1,117 @@
+{
+  "retrieved": "2026-11-25",
+  "licence": "TAPE scorer: \u201cBSD 3-Clause License\u201d. wwPDB archive data: \u201cCC0 1.0 Universal (CC0 1.0) Public Domain Dedication\u201d. Separate terms for the derived CB513 annotations were not verified.",
+  "files": [
+    {
+      "path": "source/secondary_structure.tar.gz",
+      "sha256": "683b54b2142ef9576e809a8af7d890448b75175ff0c7da672c58d681816aad1e",
+      "url": "https://s3.amazonaws.com/songlabdata/proteindata/data_pytorch/secondary_structure.tar.gz",
+      "bytes": 251794897
+    },
+    {
+      "path": "source/official-metric.py",
+      "sha256": "29bb373620dde3dd804298e54d77cff481d3886011a3ac36dd7dba8a1aaf767f",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape/master/tape/metrics.py",
+      "bytes": 1726
+    },
+    {
+      "path": "source/dataset.py",
+      "sha256": "8a9669c36e82ed6453939975cbca47bd0f6deed352ec5e5291753ff83ac1a987",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape/master/tape/datasets.py",
+      "bytes": 31366
+    },
+    {
+      "path": "source/download_data.sh",
+      "sha256": "9a17c24ca24afee865c653267827ef60f06e4c680f2319404b3e67fc85e5a328",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape/master/download_data.sh",
+      "bytes": 1440
+    },
+    {
+      "path": "source/tape-license.txt",
+      "sha256": "b03177f56a7d17c782dfd8400ca4a29c272f46fd2ed48569d9194682f27e7001",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape/master/LICENSE",
+      "bytes": 1539
+    },
+    {
+      "path": "source/original-task.py",
+      "sha256": "c2d51ab7a88330d77f7d568f1f4d0cf2c0534ace02c31dfa8d70da46bff24546",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape-neurips2019/master/tape/tasks/SecondaryStructureTask.py",
+      "bytes": 760
+    },
+    {
+      "path": "source/original-task-base.py",
+      "sha256": "e9efdff1d8aaae2fccb30cf636deffae4ba86958e4dac2785e4f1da5b84bda36",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape-neurips2019/master/tape/tasks/Task.py",
+      "bytes": 9610
+    },
+    {
+      "path": "source/original-vocabs.py",
+      "sha256": "f11ef1bd1400d9c2ed6b1deaafb26dc2a0d5f6002ae63bcc083a4c5fb5d8b266",
+      "url": "https://raw.githubusercontent.com/songlab-cal/tape-neurips2019/master/tape/data_utils/vocabs.py",
+      "bytes": 2908
+    },
+    {
+      "path": "source/tape-paper.html",
+      "sha256": "1aca028ca971e8cf110b884005ee574e3b4df8e6999fe8b53428d6c41190d073",
+      "url": "https://arxiv.org/html/1906.08230",
+      "bytes": 313291
+    },
+    {
+      "path": "source/ontoprotein.pdf",
+      "sha256": "336c936ae69341d68c3a6961d5531a6000e7cd26d32e0a32f2a03b8bd82b92c6",
+      "url": "https://storage.googleapis.com/lacuna-pdfs-lunar-airport-385023/pdfs/33/6c/336c936ae69341d68c3a6961d5531a6000e7cd26d32e0a32f2a03b8bd82b92c6.pdf",
+      "bytes": 2441899
+    },
+    {
+      "path": "source/ontoprotein-dataset.py",
+      "sha256": "518430bf7238598c566c3fb9589f29edb407180c5fd2e57907f7984406b6732c",
+      "url": "https://raw.githubusercontent.com/zjunlp/OntoProtein/main/src/benchmark/dataset.py",
+      "bytes": 18860
+    },
+    {
+      "path": "source/ontoprotein-metrics.py",
+      "sha256": "32f72132dd275b94a169ee8deba48254a13b3103bde28cf8a1a21bac2ec9eb01",
+      "url": "https://raw.githubusercontent.com/zjunlp/OntoProtein/main/src/benchmark/metrics.py",
+      "bytes": 3035
+    },
+    {
+      "path": "source/wwpdb-usage.html",
+      "sha256": "3da2e4b0df0c0945cfe2e3e3928b3adac6a1e98b2a732909b6e1159ae694ef72",
+      "url": "https://www.wwpdb.org/about/usage-policies",
+      "bytes": 14815
+    },
+    {
+      "path": "source/netsurfp-dataset.html",
+      "sha256": "c7d22ca958bdaf57132f3345b2e6560e9cca41b102df1ab9e3a6832e35629eb4",
+      "url": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/5-Dataset.php",
+      "bytes": 1624
+    }
+  ],
+  "manual_source_review": {
+    "valid": [
+      {
+        "source_row": 0,
+        "left_12_q3": "CCHHHHHHHHHC"
+      },
+      {
+        "source_row": 1,
+        "left_12_q3": "CEEEEECCCEEE"
+      }
+    ],
+    "outside_separate_mask": [
+      {
+        "source_row": 2,
+        "first_masked_positions": 4
+      },
+      {
+        "source_row": 3,
+        "first_masked_positions": 8
+      }
+    ],
+    "notes": "Q3 codes were checked against the released Q8 encoding and the paper\u2019s three states. The separate NetSurfP mask does not define the TAPE residue denominator."
+  },
+  "prepare_requirements": {
+    "lmdb": "1.7.5",
+    "numpy": "2.4.5"
+  }
+}

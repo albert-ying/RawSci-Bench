@@ -1,0 +1,134 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "b7ca1d71a865ff24639bb6f93f574278b845b5e0c790cb616ac332a3d67445f5",
+  "floor": {
+    "score": 0.225
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "1608ffce37115974f4a5d058b61afa50b4a5b504e652ee605215ec784305bce8",
+  "max_estimated_tokens": 3992.286,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "83008541b0d10c4ba1b7574b578f6ec1d48e14ff7e0e419db942acf3eb151e7b",
+  "records_sha256": "f0652efe114314df63b2a768adbd2e9e7ab8c33234d9d0677e9556319b9fbded",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/myeloid_processed.h5ad",
+      "sha256": "7b380fd35b8fea55043f0824f748acd0f59dd7e8f37320348c8bca00d0440da4"
+    },
+    {
+      "path": "source/origins.json",
+      "sha256": "93247dcb69777d141ede7b5e8c0e1dae1a8b4803cf43aabe8af8f198e6074e83"
+    },
+    {
+      "path": "source/query_adata.h5ad",
+      "sha256": "69890605d058840ef93cc1920638bdb6b9296a6b80fa98f5f0cff7b33afb6c2c"
+    },
+    {
+      "path": "source/reference_adata.h5ad",
+      "sha256": "8d35f5259c2377f17acbabcb7b842818b77918557012194187adde6950053462"
+    },
+    {
+      "path": "source/scdiva-model-readme.md",
+      "sha256": "536257c95ce06c05c1170d02642b28a34d5d21a0954ba32a0b365a59bff34130"
+    },
+    {
+      "path": "source/scdiva-paper.html",
+      "sha256": "36d06ccfc0968ad1f93a00c0bae804e4b0c6bebc3873115481bcec3d8d22fb11"
+    },
+    {
+      "path": "source/scdiva-readme.md",
+      "sha256": "2665ca8053463d44aeb3911f75193a583de8c8efe2f4dfb8b0adc0fe64717591"
+    },
+    {
+      "path": "source/scgpt-annotation.html",
+      "sha256": "1bcd6d3fa6a1663b185aea0d31f04961ac2d2a6b29c84466df891addb64c6dff"
+    },
+    {
+      "path": "source/scgpt-data.md",
+      "sha256": "17a8fe579ffabbc1365b977838291995a358e40eed942f78bdfb89f32020c0a2"
+    },
+    {
+      "path": "source/scgpt-score-table.pdf",
+      "sha256": "830754d5ab0d84f839d85eee79f8ae1603c75c9699040d45d3c014dd9f53ff3a"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

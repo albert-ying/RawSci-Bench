@@ -1,0 +1,8 @@
+model,identities,identities_lo,identities_hi,coordinates,coordinates_lo,coordinates_hi,diff,diff_lo,diff_hi,verdict
+claude-opus-5-5,0.9,0.8,0.975,0.9,0.8,0.975,0.0,0.0,0.0,no difference
+claude-opus-4-5,0.575,0.425,0.725,0.55,0.4,0.7,-0.025,-0.175,0.125,no difference
+claude-opus-5,0.875,0.775,0.975,0.9,0.8,0.975,0.025,0.0,0.075,no difference
+gpt-6.2-sol,0.8,0.675,0.925,0.825,0.7,0.925,0.025,-0.1,0.15,no difference
+gpt-5.6-sol,0.45,0.3,0.6,0.5,0.35,0.65,0.05,-0.1,0.225,no difference
+gpt-6-sol,0.55,0.4,0.7,0.625,0.475,0.775,0.075,-0.025,0.175,no difference
+gemini-4-neon,0.875,0.775,0.975,0.9,0.8,0.975,0.025,0.0,0.075,no difference

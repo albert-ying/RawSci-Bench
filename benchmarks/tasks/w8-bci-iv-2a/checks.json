@@ -1,0 +1,132 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "c1884ddd6e3d924e5ea32a0c73a343dbefcc31d048d84cff12be20a679dc105c",
+  "floor": {
+    "score": 0.303968253968254
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "d07e305ad3da049fabc4778bedfcd05d9505c64d9c8bcc5c3d037d0664c29980",
+  "max_estimated_tokens": 30249.143,
+  "prompts_sha256": "964284498fe2f86e995ebedd3a5170e5592b0643a3ca19a68ef851d50dbd7aa6",
+  "records_sha256": "c476862f1528569727e39c6fd3f564ae2cb4a69d3938352d1664cf921ae54b45",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/A01E.mat",
+      "sha256": "53d415f39c3d7b0c88b894d7b08d99bcdfe855ede63831d3691af1a45607fb62"
+    },
+    {
+      "path": "source/A02E.mat",
+      "sha256": "d63c454005d3a9b41d8440629482e855afc823339bdd0b5721842a7ee9cc7b12"
+    },
+    {
+      "path": "source/A03E.mat",
+      "sha256": "d4229267ec7624fa8bd3af5cbebac17f415f7c722de6cb676748f8cb3b717d97"
+    },
+    {
+      "path": "source/A04E.mat",
+      "sha256": "81916dff2c12997974ba50ffc311da006ea66e525010d010765f0047e771c86a"
+    },
+    {
+      "path": "source/A05E.mat",
+      "sha256": "8b357470865610c28b2f1d351beac247a56a856f02b2859d650736eb2ef77808"
+    },
+    {
+      "path": "source/A06E.mat",
+      "sha256": "bf67a40621b74b6af7a986c2f6edfff7fc2bbbca237aadd07b575893032998d1"
+    },
+    {
+      "path": "source/A07E.mat",
+      "sha256": "b9aaec73dcee002fab84ee98e938039a67bf6a3cbf4fc86d5d8df198cfe4c323"
+    },
+    {
+      "path": "source/A08E.mat",
+      "sha256": "0eedbd89790c7d621c8eef68065ddecf80d437bbbcf60321d9253e2305f294f7"
+    },
+    {
+      "path": "source/A09E.mat",
+      "sha256": "5d79649a42df9d51215def8ffbdaf1c3f76c54b88b9bbaae721e8c6fd972cc36"
+    },
+    {
+      "path": "source/true_labels.zip",
+      "sha256": "a5e21dbd7e92d2959a3579d18de0defa9ca1a85eec17931118f81dbe141c6302"
+    },
+    {
+      "path": "source/desc_2a.pdf",
+      "sha256": "7914fdf5c8e04468c97d70486372405da4ed66fb1469160bec7cc27bd1676110"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "method": "percentile by unit",
+    "replicates": 2000,
+    "seed": 20261123
+  },
+  "metric": {
+    "direction": "higher",
+    "id": "accuracy"
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "predictions_sha256": "f9b6b1db3b7267ea9ca8963cea508165ccc41a6d47073a2e19291c4654199b60",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "327daee974afd3269450502a124fb3179ac24394809e89dcd49a1ba636918d29",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.025,
+            0.2
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.1
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "predictions_sha256": "43ca274a308b3b0dd082ed0c96eebb79447b9240455327e5567b0eff08a1e629",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          -0.07500000000000001,
+          0.12500000000000003
+        ],
+        "units": 40,
+        "value": 0.025000000000000022
+      },
+      "run_fingerprint": "0e0dbd06ecf1cd0ca41990269dc1fd456871d0a5765adc5f28cef5721d176663",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.075,
+            0.3
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.175
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.075,
+            0.325
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.2
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "predictions_sha256": "00933d277ce6011355e72925d8cba76f4f7031dbdd1cf4cfed0f1073af02a528",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "762c855487c43c25eb8cec9ce120531b4013539607adbedae3cf82802c10d6d2",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.225,
+            0.525
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.375
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "predictions_sha256": "55e7b00b1ab957ac12682a93fb9a2094cf29bf5195b67dfdfbab25e9ed09d2b8",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          0.0,
+          0.39999999999999997
+        ],
+        "units": 40,
+        "value": 0.2
+      },
+      "run_fingerprint": "a8e7dea69196464f80666a93d48a030d750c654744beeb772bece56ba02998d9",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.075,
+            0.3
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.175
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.225,
+            0.525
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.375
+        }
+      }
+    }
+  },
+  "task_id": "w9-medmnist-organa",
+  "track": "direct",
+  "version": "1"
+}

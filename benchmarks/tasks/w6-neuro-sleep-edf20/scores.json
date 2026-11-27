@@ -1,0 +1,354 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "method": "percentile by unit",
+    "replicates": 200,
+    "seed": 20261123
+  },
+  "metric": {
+    "best": 1.0,
+    "direction": "higher",
+    "id": "native",
+    "missing": 0.0,
+    "name": "Epoch accuracy",
+    "scorer": {
+      "aggregation": "mean",
+      "argv": [
+        "python3",
+        "-B",
+        "scorer.py"
+      ]
+    }
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "predictions_sha256": "ac9b973fbaca5b4645903ed7b5738561d3b7dae52dde73f653472e057042bec3",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "ded3c85e10dcd41a0db3fbdbe0ff73cafd516e700fb012e96b517d0c6c8893d3",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.375,
+            0.65
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.5
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "predictions_sha256": "4157a78d7f8da67d79a744f1f0ef4f8cbac880c29b7fb9a3a924d97bd66d2c37",
+      "record_minus_metadata": {
+        "bootstrap_defined": 200,
+        "interval": [
+          -0.125,
+          0.20062500000000014
+        ],
+        "units": 40,
+        "value": 0.025
+      },
+      "run_fingerprint": "1540932cd680f1e20f9ce77bd416dde190d491d8c32a1834e42a936bdb0976cc",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.299375,
+            0.575
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.425
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.3,
+            0.6
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.45
+        }
+      }
+    },
+    "gemini-3.8-flash": {
+      "predictions_sha256": "e2bce324d727f17a60646a8e63170d9c1aac0bb3c08b65888cc298e0c82921dc",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "13fc893073e4653cd1b58a7d556c1d036f65b316268e5500424e8396a44bc919",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.2,
+            0.475
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.325
+        }
+      }
+    },
+    "gemini-4-hydrogen": {
+      "predictions_sha256": "9334c3e24b4003d95ed733fc24cd55df5fd13e86fccddc2e77a47f7d9c87e5a2",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "5e5c9b303bda10a89a32dfe45213fe73125a16846b2373327e4f65cadbc02b4b",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.225,
+            0.525
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.375
+        }
+      }
+    },
+    "gemini-4-neon": {
+      "predictions_sha256": "6a27d4c3b1ea8a840ae22c2689df64f86b7d6258cae9b559464a2e9c896f5531",
+      "record_minus_metadata": {
+        "bootstrap_defined": 200,
+        "interval": [
+          -0.05062499999999999,
+          0.375
+        ],
+        "units": 40,
+        "value": 0.15
+      },
+      "run_fingerprint": "601f4080480bacc5c82b1211c80c8b77685c3e5ee792bcfa96d424dc5730d72c",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.299375,
+            0.575
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.425
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.425,
+            0.725
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.575
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "predictions_sha256": "fd4573b34c4f3e546963ff21baac0965b0d33a6727b6ed358156582a03111e20",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "86150b46728f101fd089f754763818e0300cea2aee3d081a7589c32dbd94af69",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.475,
+            0.775
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.625
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "predictions_sha256": "83795cf559cd8fbd28e8228ba241a74aed8f8434c9d4c6f7549949df8d937fc9",
+      "record_minus_metadata": {
+        "bootstrap_defined": 200,
+        "interval": [
+          -0.025,
+          0.25
+        ],
+        "units": 40,
+        "value": 0.1
+      },
+      "run_fingerprint": "24adba93ad2707eb08d5e7ae6a2e27c976363073819349e5f5bd22194193bf25",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.299375,
+            0.575
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.425
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.39937500000000004,
+            0.65
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.525
+        }
+      }
+    }
+  },
+  "task_id": "w6-neuro-sleep-edf20",
+  "track": "direct",
+  "version": "1"
+}

@@ -1,0 +1,97 @@
+{
+  "verified_utc": "2026-11-25T10:42:13.513262+00:00",
+  "licence": "Golden release “Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)”. Scoring code “MIT License”.",
+  "files": [
+    {
+      "path": "source/golden.csv",
+      "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/8ff6b3ff2109d834388d4e08ba69399ed3419cad/data/Golden/test_data.csv",
+      "sha256": "5bfb9d1878cf49ba332f19fceb4db5d4667409d7ad5594437030735f0d3d08db",
+      "bytes": 618901
+    },
+    {
+      "path": "source/golden-LICENSE",
+      "url": "https://raw.githubusercontent.com/snu-micc/LocalMapper/8ff6b3ff2109d834388d4e08ba69399ed3419cad/LICENSE",
+      "sha256": "492704db651a67a9486c660fb16bf55e1e1792ef59f09dd737834ce90acf613a",
+      "bytes": 920
+    },
+    {
+      "path": "source/atommap-README.md",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/README.md",
+      "sha256": "c0006664cc13dbbd169e037fc333ca4dede3ed3dfe8ef9ce3fc43698fb432c48",
+      "bytes": 6377
+    },
+    {
+      "path": "source/atommap-LICENSE",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/LICENSE",
+      "sha256": "851aa9066bbe702326d6e4b6b3b220a57a69eab571600aeb57f769bbce0283ff",
+      "bytes": 1073
+    },
+    {
+      "path": "source/paper.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13678721/fullTextXML",
+      "sha256": "aa2ce8661aeafc3759d609758e313718345178b6d03926e63ccda60b849a0b5b",
+      "bytes": 121465
+    },
+    {
+      "path": "source/rxnmapper-README.md",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/RXNMapper_v2/bfa575bc02a075665dd9a8a222f5a960b6390895/README.md",
+      "sha256": "18180ac0bfcc2c0b9ae7832282a98cd749e18bccf6f0d6b6656c1eaf34f00a7e",
+      "bytes": 11374
+    },
+    {
+      "path": "source/atommap_eval/__init__.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/__init__.py",
+      "sha256": "ef11b3b70c0887af4bfbd83790381d5d0d429dd817f2a9d1bc417e23b056fab5",
+      "bytes": 34
+    },
+    {
+      "path": "source/atommap_eval/cli.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/cli.py",
+      "sha256": "f4c3d94a5680c7a678cf413653dbb400a043b8674c4be60162cc2de46eed770a",
+      "bytes": 2798
+    },
+    {
+      "path": "source/atommap_eval/data_models.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/data_models.py",
+      "sha256": "c800f02765ffca59df92f9783ec3fea36bf1cfdafa24b124dd10512502f682fb",
+      "bytes": 1483
+    },
+    {
+      "path": "source/atommap_eval/evaluator.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/evaluator.py",
+      "sha256": "f25088500a6a17de5a525b537ecccc985b4d72a93fe41d23ac786c3a9ed52a7a",
+      "bytes": 1271
+    },
+    {
+      "path": "source/atommap_eval/input_io.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/input_io.py",
+      "sha256": "4a20352e66bb066de0239b5e1d4f5a3fa7aa6636a56c42edf01d6202e40a4deb",
+      "bytes": 2081
+    },
+    {
+      "path": "source/atommap_eval/pair_evaluation.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/pair_evaluation.py",
+      "sha256": "695fabd554e337ff730ca2870479d72f221dc56b8deebcd8548ffa9d6898ccf2",
+      "bytes": 5066
+    },
+    {
+      "path": "source/atommap_eval/preprocess.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/preprocess.py",
+      "sha256": "f2f47ea5aac6ceaa2f4121f0ae457a76d1aa59f406282a368502ff8e0a6670e8",
+      "bytes": 13532
+    },
+    {
+      "path": "source/atommap_eval/rxn_graph.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/rxn_graph.py",
+      "sha256": "edd8e3e41d9905526b1fd797682112cfc769fdf5e681bf1a47277c00cc4958be",
+      "bytes": 3654
+    },
+    {
+      "path": "source/atommap_eval/rxnmapper_utils.py",
+      "url": "https://raw.githubusercontent.com/yvsgrndjn/atommap_eval/cc37c1ecbc4978ce2a9fc50562ef370cdb8ef4bf/src/atommap_eval/rxnmapper_utils.py",
+      "sha256": "f5394163e19ff6196903dfc2a8779f22e9a5d5699f0164b6421a623e50915b1e",
+      "bytes": 7344
+    }
+  ],
+  "download_bytes": 797373
+}

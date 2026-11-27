@@ -1,0 +1,102 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "497be4cc82d84274eb84a89d06fb5029aee7344fdd7481375e1ba6bc342512e7",
+  "gates": {
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "reproduction": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "374bfb21ef9e727ba33e4cf40a925099898692dc57bf577db08c4dd2f2a66653",
+  "max_estimated_tokens": 432.286,
+  "prompts_sha256": "43fb80fa97e140fcb531864d3c99908689af1f2e062e76ddce39953460fe9785",
+  "records_sha256": "6a5eef6b7e3b12b05e0fe2d63eb98ec5efe9f506f28d00e3e5e383aa0618d99c",
+  "seed": 20261125,
+  "source_files": [
+    {
+      "path": "source/Summary_performance_clinical_substitutions_AUC.csv",
+      "sha256": "fbe453d1aaa6c30a1d0adf610f7fc23c36044a8e2548b178d316777383f8fe93"
+    },
+    {
+      "path": "source/clinical_substitutions.csv",
+      "sha256": "cac520507b7fe39884775987e3e0c442a4eacce9b4659d95c4436c7ff354a257"
+    }
+  ],
+  "specialist": {
+    "on_sample": 0.898989898989899
+  },
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

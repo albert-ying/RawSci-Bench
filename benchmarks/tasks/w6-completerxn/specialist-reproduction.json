@@ -1,0 +1,37 @@
+[
+  {
+    "rep": 0,
+    "official_equivalence": 0.9928197064989518,
+    "rescored_equivalence": 0.9928197064989517,
+    "total": 19080,
+    "mismatches": []
+  },
+  {
+    "rep": 1,
+    "official_equivalence": 0.9934338393654463,
+    "rescored_equivalence": 0.9934338393654463,
+    "total": 19037,
+    "mismatches": []
+  },
+  {
+    "rep": 2,
+    "official_equivalence": 0.9919189799023981,
+    "rescored_equivalence": 0.9919189799023981,
+    "total": 19057,
+    "mismatches": []
+  },
+  {
+    "rep": 3,
+    "official_equivalence": 0.9931747781802909,
+    "rescored_equivalence": 0.9931747781802909,
+    "total": 19047,
+    "mismatches": []
+  },
+  {
+    "rep": 4,
+    "official_equivalence": 0.9926980458079429,
+    "rescored_equivalence": 0.9926980458079429,
+    "total": 19036,
+    "mismatches": []
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "id": "w9-tdc-herg",
+  "title": "Cardiac hERG channel blockade",
+  "version": "1",
+  "domain": "Health records and society",
+  "record_type": "small_molecule",
+  "question": "infer",
+  "track": "direct",
+  "unit": "One compound tested for human ether-a-go-go-related gene (hERG) potassium channel blockade",
+  "context": "The compound is given as a SMILES string. Positive (1) indicates a hERG blocker associated with cardiotoxicity; negative (0) indicates non-blocker.",
+  "question_text": "What probability do you assign to this compound being a hERG potassium channel blocker?",
+  "observations": [
+    {
+      "name": "Compound SMILES",
+      "kind": "text",
+      "column": "smiles"
+    }
+  ],
+  "target": {
+    "column": "herg_blocker",
+    "type": "probability"
+  },
+  "metric": {
+    "id": "auroc",
+    "direction": "higher"
+  },
+  "split": {
+    "kind": "official",
+    "description": "herg official TDC ADMET group scaffold-held-out test split (132 rows).",
+    "test_units_total": 132,
+    "sample": 40,
+    "seed": 20261125,
+    "strata": "herg_blocker"
+  },
+  "source": {
+    "name": "TDC ADMET hERG Blockers",
+    "url": "https://tdcommons.ai/benchmark/admet_group/14herg/",
+    "data_url": "https://dataverse.harvard.edu/api/access/datafile/4426004",
+    "licence": "Official TDC ADMET benchmark archive CC0 1.0 in Harvard Dataverse; PyTDC code MIT.",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "files": [
+      {
+        "path": "source/admet_group.zip",
+        "sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1"
+      },
+      {
+        "path": "source/tdc-LICENSE",
+        "sha256": "72e5316186039779896dc7a9f19170478847195e97b9c5300aa25297c67a0773"
+      }
+    ]
+  },
+  "bars": {
+    "floor": {
+      "kind": "chance by definition",
+      "score": 0.5
+    },
+    "specialist": {
+      "name": "MapLight + GNN",
+      "score": 0.88,
+      "locator": "TDC hERG leaderboard rank 1 AUROC column",
+      "snippet": "MapLight + GNN 0.880 \u00b1 0.002",
+      "url": "https://tdcommons.ai/benchmark/admet_group/14herg/"
+    },
+    "human": null
+  },
+  "comparability": "same split, sampled"
+}

@@ -1,0 +1,130 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "c1ca850cf7d87809749a4cd13609dc08cf0cb41fe72b3eda458783d2ee5de2fe",
+  "floor": {
+    "score": 0.0
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "e1b3917f6c26b04b22b77d1bd3d63887aeb5912804d517a06493827fd66f9d6d",
+  "max_estimated_tokens": 170.571,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "b1b03785949557a623cf792ee4ee2130083addd15a70e1f0c02bfa9e2367c780",
+  "records_sha256": "85e7c78f28b7b15d33bb585e9bac8f8a6deef3ebebc83dbd20742e66ee27e598",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/g2s-50k-src-test.txt",
+      "sha256": "30698271ff7240e1902a817a84971358ba0e6d428fa7f95a62016fd5f51ca0e3"
+    },
+    {
+      "path": "source/g2s-50k-tgt-test.txt",
+      "sha256": "35504c04b37e82c06ca5db1ab8cdbd1258e0bab4af48c795e6002c5ea79346d0"
+    },
+    {
+      "path": "source/retrosim-processed.csv",
+      "sha256": "7c24efb48d83469fde75ac2495d9d2b3e51017855d88df445bbc23aa135cb845"
+    },
+    {
+      "path": "source/retrosim_get_data.py",
+      "sha256": "cd5dba972dbfb499f685b6674b896c1b83047e5efc8c0dbc5df3a3bbddc5ef63"
+    },
+    {
+      "path": "source/retrosim-LICENSE",
+      "sha256": "df8e2cbb5c5f0b36aa6eabcd32bd80c8dbacb6a00b5d2269675716a8e19138aa"
+    },
+    {
+      "path": "source/g2s-data-utils.py",
+      "sha256": "647418e0d5eda4dad922cc3b4674bb900c4f9110ce308057db55df8590ccff05"
+    },
+    {
+      "path": "source/g2s-predict.py",
+      "sha256": "8224228f5c9dc949b526b9907b04b657004e9cd2087d2a6ad328533229c547db"
+    },
+    {
+      "path": "source/g2s-download-manifest.py",
+      "sha256": "8fca46472b94e431f94ed8e1f26989a7091733b0cd77ead4d1bc9de0b8164d14"
+    },
+    {
+      "path": "source/g2s-LICENSE",
+      "sha256": "908b0b66698be2e563bd25a505b373257ac54bf90d616bc839118ef2b463ffb5"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

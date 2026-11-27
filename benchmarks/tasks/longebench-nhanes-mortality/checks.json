@@ -1,0 +1,89 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "813504d866a4f773eccac846dd0f02469ea738467dd22487fac3c853ca2cca92",
+  "gates": {
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "960c199732335bc3fd97a95ace53c4fc393f5537a114e34d1fd65868583ee67c",
+  "max_estimated_tokens": 598.0,
+  "prompts_sha256": "c68064b275d4a6364fd6cad1b897bb65ceab3c09c37e6ce52df036dd4bfc5a2d",
+  "records_sha256": "75fbd5c4011c4105bbb93afbd0616c427b7fbf4bf49e69bf7ac078092b0c0eae",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "eval-00000-of-00001.parquet",
+      "sha256": "51905d88db242bbb49d15f0635d160f58c11231f8d37e43240eb84f5e3af535f"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

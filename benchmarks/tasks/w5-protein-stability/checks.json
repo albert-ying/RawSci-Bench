@@ -1,0 +1,120 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "6fb31b1fc0a9d7213cc5c698ac63437a74ad5fbc7a958cd1466f8d2ecfcb0c38",
+  "floor": {
+    "score": 0.07458646616541353
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "reproduction": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "01f290400aee05838523ce9af1614472b80d58ca4f7ef6e9d893fd781a57df66",
+  "max_estimated_tokens": 558.857,
+  "prompts_sha256": "78fb4cd2480f12ff3184cb7bbd5fd29c9c90839c023c87589f54cadf8298b2a3",
+  "records_sha256": "23e0fc19db32b12b9f089cb41cd68e5889fdcda721865e796fe29b4062c5d4a6",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "source/EsmTherm-MIT.txt",
+      "sha256": "d5c9234331db12d383d274e2b6c578d1c005157d60b786c8fba9f8033606e731"
+    },
+    {
+      "path": "source/pcbi.1012248.s004.pdf",
+      "sha256": "b08957c9be914ff1ea4911141e59e99da63beac50ee91bfd858a95961cabc7e7"
+    },
+    {
+      "path": "source/pcbi.1012248.s006.csv",
+      "sha256": "49174cf03d4563587e4436642de160e3a6fec740e5be3d8db243faeeabc58b06"
+    },
+    {
+      "path": "source/wildtype_split.csv",
+      "sha256": "3625fc45f27d20d85510e3a61c4c1f873c81f17f76f33e7f68d0b6c63280b53b"
+    }
+  ],
+  "specialist": {
+    "on_sample": 0.587218045112782
+  },
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

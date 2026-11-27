@@ -1,0 +1,111 @@
+{
+  "id": "w3-neon-aquatics",
+  "title": "NEON aquatic water temperature forecasts",
+  "version": "1",
+  "domain": "Earth, space and physical systems",
+  "record_type": "ecology",
+  "question": "forecast",
+  "track": "direct",
+  "source": {
+    "name": "EFI NEON Ecological Forecasting Challenge",
+    "url": "https://projects.ecoforecast.org/neon4cast-docs/Aquatics.html",
+    "data_url": "https://sdsc.osn.xsede.org/bio230014-bucket01/challenges/targets/project_id=neon4cast/duration=P1D/aquatics-targets.csv.gz",
+    "licence": "NEON data use policy CC BY 4.0 with NEON attribution",
+    "access": "public",
+    "retrieved": "2026-11-23",
+    "files": [
+      {
+        "path": "source/aquatics-targets.csv.gz",
+        "sha256": "7b7773240fed368dcd80b60c26b6b32a84fad6772eac16678458d06181d44714"
+      },
+      {
+        "path": "source/aquatics.html",
+        "sha256": "c46c608e545213eeb29e4b50a8a16f8326ba93972a4a4ba5432323230b3c8721"
+      },
+      {
+        "path": "source/cron-timing.html",
+        "sha256": "5f8180075aa299ccefc67b7738dcfe40102d7470187c0c05fe0753b9b4d2a11e"
+      },
+      {
+        "path": "source/crps-paper.pdf",
+        "sha256": "f2dbbad39fb136255f173673a00bce1a7579415f4f611ea8542a4a07ff868a37"
+      },
+      {
+        "path": "source/evaluation.html",
+        "sha256": "46cd1e7dc92a7d1cf15daea35c4193435ca27d70357bf4627a02ca004ea31306"
+      },
+      {
+        "path": "source/helpful.html",
+        "sha256": "c1ed05403ef054ebdf857e7adf372e18aa9dfe342b2105dafc44d7d10f4e6836"
+      },
+      {
+        "path": "source/neon-data-policy.html",
+        "sha256": "d8e669868ead858b9e0786936bb032a4277362def6f416c34e2723c753c7c952"
+      },
+      {
+        "path": "source/scores_sample_univ.R",
+        "sha256": "6e495487c911235e225a1e9abfeb2f3f882c0028b2986e4686ab7d1a765905d4"
+      },
+      {
+        "path": "source/targets.html",
+        "sha256": "8a46132ce6610c141b4526816172e8b194ba321bc3fee55ce9d48ab4024953a2"
+      }
+    ]
+  },
+  "unit": "A 30-day forecast at one freshwater site",
+  "context": "The observations are daily mean near-surface water temperatures in degrees Celsius. Day 0 is the first day to forecast. The last measurement available is from day −4.",
+  "question_text": "What are the forecast distributions for daily mean water temperature at this site on days 0 through 29?",
+  "observations": [
+    {
+      "name": "First forecast date",
+      "kind": "value",
+      "column": "origin"
+    },
+    {
+      "name": "Daily measurements",
+      "kind": "text",
+      "column": "history"
+    }
+  ],
+  "target": {
+    "column": "future",
+    "type": "structured",
+    "format": "json",
+    "max_chars": 20000,
+    "instructions": "Return a JSON array of 30 daily ensembles, ordered from day 0 to day 29. Each ensemble is an array of at least two equally weighted temperature values in degrees Celsius."
+  },
+  "metric": {
+    "id": "native",
+    "name": "Mean ensemble CRPS",
+    "direction": "lower",
+    "best": 0,
+    "missing": 100.0,
+    "scorer": {
+      "argv": [
+        "python3",
+        "scorer.py"
+      ],
+      "aggregation": "mean"
+    }
+  },
+  "split": {
+    "kind": "adapter_defined",
+    "description": "Retrospective aquatic temperature windows",
+    "rule": "For each site take origins every 63 days beginning 2024-01-01. Require daily observations for all 30 days from offset -33 to -4 and offsets 0 to 29, with all targets dated on or before 2026-10-31. Sample without replacement.",
+    "test_units_total": 267,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "floor": {
+      "kind": "last measured temperature at every horizon",
+      "answers": {
+        "strategy": "column",
+        "column": "persistence"
+      }
+    },
+    "specialist": null,
+    "human": null
+  },
+  "comparability": "Retrospective temperature-only option of the headline Aquatics task. The source archive contains finalized observations. The 3-day gap approximates documented target latency. The score re-implements the published empirical CRPS formula of Jordan et al. (2019), equations 2–3, as documented in EFI Evaluation §6.1.1. Average equally across 30 complete horizons, then sites and origins. Invalid responses receive the adapter penalty of 100 °C. No published specialist uses these windows."
+}

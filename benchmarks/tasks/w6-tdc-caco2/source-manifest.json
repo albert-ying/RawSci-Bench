@@ -1,0 +1,55 @@
+{
+  "verified_utc": "2026-11-25T10:45:06.056228+00:00",
+  "licence": "Official benchmark archive “CC0 1.0” in Harvard Dataverse. TDC’s source task page states “Not Specified. CC BY 4.0.” PyTDC code is MIT.",
+  "files": [
+    {
+      "path": "source/admet_group.zip",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/4426004",
+      "sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1",
+      "bytes": 1472501
+    },
+    {
+      "path": "source/dataverse-dataset.json",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/versions/:latest?persistentId=doi:10.7910/DVN/21LKWG",
+      "sha256": "a32cabefb85f655b3d49c70ea1eab997e4e6c579653bec3bac6198fccdb342c9",
+      "bytes": 503183
+    },
+    {
+      "path": "source/data-page.html",
+      "url": "https://tdcommons.ai/single_pred_tasks/adme/",
+      "sha256": "c47f082e01633b970be181140c27c48893f2aea8d83660db7bb23de91be79903",
+      "bytes": 62441
+    },
+    {
+      "path": "source/leaderboard.html",
+      "url": "https://tdcommons.ai/benchmark/admet_group/01caco2/",
+      "sha256": "60ab03951ae8c67ea6404fcfc57cca5ab6fbbab7ab5fc7ea4bac84942defc02e",
+      "bytes": 24100
+    },
+    {
+      "path": "source/tdc-evaluator.py",
+      "url": "https://raw.githubusercontent.com/mims-harvard/TDC/c310c35f27e3f506411018ac43d97b8ba23ca652/tdc/evaluator.py",
+      "sha256": "608dee44a48bf6882db1da1ff816356b299d820ce72accdc02b36dc8eb5199a6",
+      "bytes": 15896
+    },
+    {
+      "path": "source/tdc-metadata.py",
+      "url": "https://raw.githubusercontent.com/mims-harvard/TDC/c310c35f27e3f506411018ac43d97b8ba23ca652/tdc/metadata.py",
+      "sha256": "f169cd7464eb5e8ba4339015c65aaf614d52356c5ff42872b89821c278cc692c",
+      "bytes": 44960
+    },
+    {
+      "path": "source/tdc-LICENSE",
+      "url": "https://raw.githubusercontent.com/mims-harvard/TDC/c310c35f27e3f506411018ac43d97b8ba23ca652/LICENSE",
+      "sha256": "72e5316186039779896dc7a9f19170478847195e97b9c5300aa25297c67a0773",
+      "bytes": 1069
+    },
+    {
+      "path": "source/caliciboost-submission.ipynb",
+      "url": "https://raw.githubusercontent.com/Calici/CaliciBoost/a11251fb87cfb7c84d3021564aa11b7154492d3d/submission.ipynb",
+      "sha256": "c6f3c213dfaa809dbc915a54d74e6140762b15a88118c4c71cf6bd2b88fd8214",
+      "bytes": 45249
+    }
+  ],
+  "download_bytes": 2169399
+}

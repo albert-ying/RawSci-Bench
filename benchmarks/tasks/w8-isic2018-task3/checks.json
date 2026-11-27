@@ -1,0 +1,125 @@
+{
+  "allow_missing_specialist": false,
+  "attachments_searched": [],
+  "card_sha256": "dd0e8d532bc4af9819093e8b738a90a7faeb46a6b0848fd025799631e573ea0e",
+  "floor": {
+    "score": 0.14285714285714285
+  },
+  "gates": {
+    "attachments": {
+      "status": "pass"
+    },
+    "floor": {
+      "status": "pass"
+    },
+    "no_attachment_leaks": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "ec60e13a367128266ecd450e3f818ee298c9ce4bf0b11cc6731279570ae9badb",
+  "max_estimated_tokens": 169.143,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "152f29598a674d242f108e9edb41ea36c30fe3029e52ef7e34815b6c4f8e1d24",
+  "records_sha256": "6f6dcf80c819e7673cfa1464f4aa9ca1c08900d2389f6549b8021b3282daa6e2",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/ISIC2018_Task3_Test_GroundTruth.zip",
+      "sha256": "461561de4d490b9f44bd6f2efd87046cd91ac7ee430ef8e97443c7c33b2912ce"
+    },
+    {
+      "path": "source/ISIC2018_Task3_Test_Input.zip",
+      "sha256": "aa90bd5308259bf5fdcc6048b09dd70416d527d1200e5148aef8ae94f8678b60"
+    },
+    {
+      "path": "source/isic-scoring.tar.gz",
+      "sha256": "cb65d8e8d5539d7c17eeb4e4bb94d1b35a51e1d7ba687a6938c373256e65891a"
+    },
+    {
+      "path": "source/isic_challenge_scoring/metrics.py",
+      "sha256": "becfdf5462e07afa82aeda266e2c0516c2902bef76c3b5fbe3db8f6c90565c84"
+    },
+    {
+      "path": "source/source-attribution.txt",
+      "sha256": "fbd1d7340ff82d363b0f53c9af130ffa73d9c5e6ab7054085eabf84d5d86f85b"
+    },
+    {
+      "path": "source/source-licence.txt",
+      "sha256": "c099de4e7ae71269a11d9e331a42653772e7f24fee54137c7118d00af40d208d"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

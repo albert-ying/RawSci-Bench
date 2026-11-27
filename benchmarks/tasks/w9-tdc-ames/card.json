@@ -1,0 +1,68 @@
+{
+  "id": "w9-tdc-ames",
+  "title": "Ames mutagenicity from molecular structure",
+  "version": "1",
+  "domain": "Health records and society",
+  "record_type": "small_molecule",
+  "question": "infer",
+  "track": "direct",
+  "unit": "One compound evaluated in the Ames bacterial mutagenicity assay",
+  "context": "The compound is given as a SMILES string. Positive (1) indicates mutagenic activity in the Ames test; negative (0) indicates non-mutagenic.",
+  "question_text": "What probability do you assign to this compound testing positive for mutagenicity in the Ames assay?",
+  "observations": [
+    {
+      "name": "Compound SMILES",
+      "kind": "text",
+      "column": "smiles"
+    }
+  ],
+  "target": {
+    "column": "mutagenic",
+    "type": "probability"
+  },
+  "metric": {
+    "id": "auroc",
+    "direction": "higher"
+  },
+  "split": {
+    "kind": "official",
+    "description": "ames official TDC ADMET group scaffold-held-out test split (1457 rows).",
+    "test_units_total": 1457,
+    "sample": 40,
+    "seed": 20261125,
+    "strata": "mutagenic"
+  },
+  "source": {
+    "name": "TDC ADMET AMES Mutagenicity",
+    "url": "https://tdcommons.ai/benchmark/admet_group/12ames/",
+    "data_url": "https://dataverse.harvard.edu/api/access/datafile/4426004",
+    "licence": "Official TDC ADMET benchmark archive CC0 1.0 in Harvard Dataverse; PyTDC code MIT.",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "files": [
+      {
+        "path": "source/admet_group.zip",
+        "sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1"
+      },
+      {
+        "path": "source/tdc-LICENSE",
+        "sha256": "72e5316186039779896dc7a9f19170478847195e97b9c5300aa25297c67a0773"
+      }
+    ]
+  },
+  "bars": {
+    "floor": {
+      "kind": "chance by definition",
+      "score": 0.5
+    },
+    "specialist": {
+      "name": "ZairaChem",
+      "score": 0.871,
+      "locator": "TDC AMES leaderboard rank 1 AUROC column",
+      "snippet": "ZairaChem 0.871 \u00b1 0.002",
+      "url": "https://tdcommons.ai/benchmark/admet_group/12ames/"
+    },
+    "human": null
+  },
+  "comparability": "same split, sampled"
+}

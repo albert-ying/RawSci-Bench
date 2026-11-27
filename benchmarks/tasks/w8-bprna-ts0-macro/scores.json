@@ -1,0 +1,131 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "method": "percentile by unit",
+    "replicates": 200,
+    "seed": 20261123
+  },
+  "metric": {
+    "best": 1.0,
+    "direction": "higher",
+    "id": "native",
+    "missing": 0.0,
+    "name": "Mean per-strand exact base-pair F1",
+    "scorer": {
+      "aggregation": "mean",
+      "argv": [
+        "python3",
+        "-B",
+        "scorer.py"
+      ],
+      "columns": [
+        "length"
+      ]
+    }
+  },
+  "models": {
+    "claude-opus-5-5": {
+      "predictions_sha256": "0ef2024ef2a981280dbcf1b8fa2381768ab4579e752d9cc198bde6fc10415d78",
+      "record_minus_metadata": {
+        "bootstrap_defined": 200,
+        "interval": [
+          0.341397590692469,
+          0.5278785514886275
+        ],
+        "units": 40,
+        "value": 0.4336932934647305
+      },
+      "run_fingerprint": "d72a85bb95a4a94efbdefc448a14f15d657ab2580e759eaa5433fd1a8de77370",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.0
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.341397590692469,
+            0.5278785514886275
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.4336932934647305
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "predictions_sha256": "3a99ac3da9fab3fb52c6f996873886cd9e6338c172faf09ae9db88be9ac6f0b1",
+      "record_minus_metadata": {
+        "bootstrap_defined": 200,
+        "interval": [
+          0.2194973187849789,
+          0.4331905901397888
+        ],
+        "units": 40,
+        "value": 0.34164553374419143
+      },
+      "run_fingerprint": "718a25c9f71df8f3bacafc96dadd1ac034929aaf5c9f582f080b961b2bea0ffe",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            1.966834038054927e-15,
+            5.4742115926687615e-14
+          ],
+          "parse_coverage": 0.125,
+          "parsed": 5,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 35,
+          "value": 2.1692212825926102e-14
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 200,
+          "interval": [
+            0.219497318784989,
+            0.43319059013979394
+          ],
+          "parse_coverage": 0.975,
+          "parsed": 39,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 1,
+          "value": 0.34164553374421314
+        }
+      }
+    }
+  },
+  "task_id": "w8-bprna-ts0-macro",
+  "track": "direct",
+  "version": "1"
+}

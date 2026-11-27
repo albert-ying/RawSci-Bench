@@ -1,0 +1,764 @@
+#!/usr/bin/env python3
+"""Build the dynamic Raw Data Bench results site (site/index.html) from stored experiment tables.
+
+Every number on the page is read from ../data/*.csv, the benchmark catalogue, and live run state under exp1/.
+"""
+import csv
+import json
+import re
+import statistics
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA = ROOT / "data"
+ASSETS = Path("/Users/A.Y/Documents/Manual Library/Dendron/notes/assets/raw-data-benchmarks-2026-11-22")
+EXP = Path("/Users/A.Y/Documents/Manual Library/Dendron/.cache/raw-data-bench-2026-11-22/rawbench-work/exp1")
+
+NAMES = {
+    "care-enzyme-class": "CARE enzyme class",
+    "chemllmbench-iupac": "IUPAC naming",
+    "ecg200": "ECG200 heartbeat",
+    "g3-w2-hint-phase-i": "HINT phase I trials",
+    "g4-german-covid-nowcast": "COVID-19 nowcast",
+    "genomic-benchmarks-mouse-enhancers": "Mouse enhancers",
+    "llm4mat-mp-fepa": "Formation energy",
+    "longebench-nhanes-mortality": "Ten-year mortality",
+    "matbench-bulk-modulus": "Bulk modulus",
+    "matbench-discovery-stability": "Crystal stability",
+    "monash-m1-yearly": "M1 annual series",
+    "w3-archiveii": "RNA structure",
+    "w3-bh-hte-ood": "Reaction success",
+    "w3-geo-bench-bigearthnet": "Land cover",
+    "w3-longevity-dnam": "Methylation age",
+    "w3-massspecgym": "MassSpecGym",
+    "w3-micro-bench": "Micro-Bench",
+    "w3-neon-aquatics": "Water temperature",
+    "w3-pathmnist": "PathMNIST",
+    "w3-stargazer-easy": "Radial velocity",
+    "w4-tu-next-residue": "Next amino acid",
+    "w5-neuro-bci2b": "Imagined hand movement",
+    "w5-protein-proteinshake": "Enzyme class from structure",
+    "w5-protein-stability": "Unfolding free energy",
+    "w8-archiveii-full": "RNA structure (ArchiveII)",
+    "w6-rxnmapper-v2": "Reaction atom mapping",
+    "w6-completerxn": "Reaction completion",
+    "w8-uspto-50k": "Retrosynthesis (USPTO-50k)",
+    "w6-scgpt-hpancreas": "Pancreas cell types",
+    "w8-physionet-2012-mortality": "ICU mortality (PhysioNet)",
+    "w6-flusight": "Flu hospitalizations",
+    "w6-nmrarena": "NMR structure elucidation",
+    "w6-eternabench": "RNA chemical mapping",
+    "w8-proteingym-substitutions": "ProteinGym mutations",
+    "w8-deepstarr-dev": "Enhancer activity (DeepSTARR)",
+    "w6-moleculeace-ar": "Activity cliffs (MoleculeACE)",
+    "w6-tdc-caco2": "Caco-2 permeability",
+    "w6-ptb-xl": "12-lead ECG (PTB-XL)",
+    "w6-neuro-sleep-edf20": "Sleep staging EEG (Sleep-EDF)",
+    "w8-bci-iv-2a": "22-ch motor EEG (BCI-IV-2a)",
+    "w8-uci-har": "IMU activity (UCI-HAR)",
+    "w8-isic2018-task3": "Dermoscopy lesions (ISIC 2018)",
+    "w8-galaxy10-decals": "Galaxy morphology (Galaxy10)",
+    "w8-geobench-eurosat-rgb": "Satellite land use (EuroSAT)",
+    "w8-jarvis-dft": "Crystal formation energy (JARVIS-DFT)",
+    "w8-uspto-mit": "Forward synthesis (USPTO-MIT)",
+    "w8-nine-species-yeast": "Yeast peptide MS/MS (Nine-Species)",
+    "w8-scgpt-ms": "Brain scRNA-seq (scGPT MS)",
+    "w8-scgpt-myeloid": "Myeloid scRNA-seq (scGPT)",
+    "w8-cafa3-mfo-nk": "Protein GO function (CAFA3)",
+    "w6-tape": "Secondary structure Q3 (CB513)",
+    "w8-bernett-human-ppi": "Human PPI (Bernett)",
+    "w8-flip-meltome-mixed": "Melting temperature (FLIP Meltome)",
+    "w6-gue": "Core promoter DNA (GUE)",
+    "w6-peer": "GFP fluorescence (PEER)",
+    "w9-tdc-ames": "Ames mutagenicity (TDC)",
+    "w9-tdc-lipophilicity": "Lipophilicity logD (TDC)",
+    "w9-tdc-herg": "Cardiac hERG block (TDC)",
+    "w9-proteingym-clinical": "Clinical variants (ProteinGym)",
+    "w9-medmnist-blood": "Blood cell microscopy (BloodMNIST)",
+    "w9-medmnist-pneumonia": "Chest X-ray pneumonia (MedMNIST)",
+    "w9-medmnist-organa": "Abdominal CT organs (OrganAMNIST)",
+}
+DOMAINS = [
+    "Sequences",
+    "Molecules and materials",
+    "Cells and omics",
+    "Signals and images",
+    "Health records and society",
+    "Earth, space and physical systems",
+]
+REGIMES = [
+    {
+        "id": "zero_entity",
+        "short": "Zero-entity signal",
+        "label": "Zero-entity / de novo signal",
+        "desc": "No named genes, drugs, historical dates, or canonical literature families can answer the item: anonymous series, unknown mass or stellar spectra, synthetic RNAs, unannotated DNA, obscure microbial sequences (raw sequence pretraining, not papers), and all dense waveforms and raw images.",
+    },
+    {
+        "id": "domain_rules",
+        "short": "Domain rules",
+        "label": "Domain rules and structural priors",
+        "desc": "First-principles spectroscopy, chemical mechanism, ADMET, crystal, folding, or surveillance rules act directly on the record without named biological entities; USPTO-MIT is verified under RDKit SMILES randomization, while public compound, family, or date overlap remains possible on unrandomized tasks.",
+    },
+    {
+        "id": "literature",
+        "short": "Entity / literature",
+        "label": "Entity- and literature-coupled records",
+        "desc": "Raw records with named human genes, named ICU clinical tests, or well-studied protein families that also appear in biomedical pretraining corpora (CARE shows 7/40 exact UniProt recall; ProteinShake ignores 3D coordinates; scGPT hPancreas retains 0.850 to 0.925 after masking four hormone markers).",
+    },
+]
+CHANNELS = [
+    {"id": "sparse", "short": "Sparse / symbolic", "label": "Sparse, discrete or symbolic tokens"},
+    {"id": "dense", "short": "Dense / image", "label": "Dense continuous waveforms and raw images"},
+]
+REGIME_BY_ID = {r["id"]: r for r in REGIMES}
+CHANNEL_BY_ID = {c["id"]: c for c in CHANNELS}
+DENSE_TASKS = {
+    "w6-ptb-xl", "w5-neuro-bci2b", "w8-bci-iv-2a", "w6-neuro-sleep-edf20", "w8-uci-har",
+    "w9-medmnist-blood", "w9-medmnist-pneumonia", "w9-medmnist-organa", "w3-pathmnist",
+    "w8-isic2018-task3", "w8-galaxy10-decals", "w3-geo-bench-bigearthnet", "w8-geobench-eurosat-rgb",
+}
+TASK_REGIME = {
+    # 1. Zero-entity / de novo signal (22: 9 sparse + 13 dense)
+    "monash-m1-yearly": "zero_entity",
+    "w8-nine-species-yeast": "zero_entity",
+    "w3-massspecgym": "zero_entity",
+    "w3-stargazer-easy": "zero_entity",
+    "w6-eternabench": "zero_entity",
+    "w8-deepstarr-dev": "zero_entity",
+    "genomic-benchmarks-mouse-enhancers": "zero_entity",
+    "w6-gue": "zero_entity",
+    "w4-tu-next-residue": "zero_entity",
+    "w6-ptb-xl": "zero_entity",
+    "w5-neuro-bci2b": "zero_entity",
+    "w8-bci-iv-2a": "zero_entity",
+    "w6-neuro-sleep-edf20": "zero_entity",
+    "w8-uci-har": "zero_entity",
+    "w9-medmnist-blood": "zero_entity",
+    "w9-medmnist-pneumonia": "zero_entity",
+    "w9-medmnist-organa": "zero_entity",
+    "w3-pathmnist": "zero_entity",
+    "w8-isic2018-task3": "zero_entity",
+    "w8-galaxy10-decals": "zero_entity",
+    "w3-geo-bench-bigearthnet": "zero_entity",
+    "w8-geobench-eurosat-rgb": "zero_entity",
+    # 2. Domain rules & structural priors (17, all sparse)
+    "w6-nmrarena": "domain_rules",
+    "w8-uspto-mit": "domain_rules",
+    "w6-rxnmapper-v2": "domain_rules",
+    "w8-uspto-50k": "domain_rules",
+    "w9-tdc-lipophilicity": "domain_rules",
+    "w9-tdc-ames": "domain_rules",
+    "w9-tdc-herg": "domain_rules",
+    "w6-tdc-caco2": "domain_rules",
+    "w6-moleculeace-ar": "domain_rules",
+    "matbench-bulk-modulus": "domain_rules",
+    "matbench-discovery-stability": "domain_rules",
+    "w8-jarvis-dft": "domain_rules",
+    "w8-archiveii-full": "domain_rules",
+    "w6-tape": "domain_rules",
+    "w5-protein-stability": "domain_rules",
+    "w6-flusight": "domain_rules",
+    "g4-german-covid-nowcast": "domain_rules",
+    # 3. Entity & literature-coupled (12, all sparse)
+    "w6-scgpt-hpancreas": "literature",
+    "w8-scgpt-ms": "literature",
+    "w8-scgpt-myeloid": "literature",
+    "w8-physionet-2012-mortality": "literature",
+    "care-enzyme-class": "literature",
+    "w5-protein-proteinshake": "literature",
+    "w8-cafa3-mfo-nk": "literature",
+    "w8-bernett-human-ppi": "literature",
+    "w9-proteingym-clinical": "literature",
+    "w8-proteingym-substitutions": "literature",
+    "w6-peer": "literature",
+    "w8-flip-meltome-mixed": "literature",
+}
+# (id, display_label, short_label, family, tier)
+MODEL_CATALOG = [
+    ("claude-opus-5-5", "Claude Opus 5.5", "Opus 5.5", "claude", "frontier"),
+    ("claude-fable-5-2", "Claude Fable 5.2", "Fable 5.2", "claude", "frontier"),
+    ("gpt-6.2-sol", "GPT-6.2 Sol", "6.2 Sol", "gpt", "frontier"),
+    ("gpt-6.2-astra", "GPT-6.2 Astra", "6.2 Astra", "gpt", "frontier"),
+    ("gemini-4-neon", "Gemini 4 Neon", "4 Neon", "gemini", "frontier"),
+    ("gemini-4-hydrogen", "Gemini 4 Hydrogen", "4 Hydrogen", "gemini", "frontier"),
+    ("gemini-3.8-flash", "Gemini 3.8 Flash", "3.8 Flash", "gemini", "frontier"),
+    ("claude-opus-5", "Claude Opus 5", "Opus 5", "claude", "generation"),
+    ("claude-opus-4-8", "Claude Opus 4.8", "Opus 4.8", "claude", "generation"),
+    ("claude-opus-4-7", "Claude Opus 4.7", "Opus 4.7", "claude", "generation"),
+    ("claude-opus-4-5", "Claude Opus 4.5", "Opus 4.5", "claude", "generation"),
+    ("gpt-6.1-sol", "GPT-6.1 Sol", "6.1 Sol", "gpt", "generation"),
+    ("gpt-6-sol", "GPT-6 Sol", "6 Sol", "gpt", "generation"),
+    ("gpt-5.6-sol", "GPT-5.6 Sol", "5.6 Sol", "gpt", "generation"),
+]
+IMAGES = {
+    "w3-micro-bench", "w3-pathmnist", "w3-geo-bench-bigearthnet",
+    "w8-geobench-eurosat-rgb", "w8-galaxy10-decals", "w8-isic2018-task3",
+    "w9-medmnist-blood", "w9-medmnist-pneumonia", "w9-medmnist-organa",
+}
+# Records shown on the hero stage: (benchmark id, tab label, record kind). Each record is the first unit of
+# the "record" view in the benchmark's own prompts.jsonl, read at build time. Nothing is typed in by hand.
+SPECIMENS = [
+    ("w6-nmrarena", "NMR spectrum", "nmr"),
+    ("w8-nine-species-yeast", "Tandem MS/MS", "msms"),
+    ("w9-proteingym-clinical", "Protein variant", "protein"),
+    ("w8-uspto-mit", "Reaction SMILES", "reaction"),
+    ("w6-scgpt-hpancreas", "Single-cell RNA", "scrna"),
+    ("w6-ptb-xl", "12-lead ECG", "ecg"),
+]
+SNIPPET_CHARS = 640
+METRIC = {
+    "crps_quantile": "Quantile CRPS",
+    "mase": "MASE",
+    "mae": "Mean absolute error",
+    "rmse": "RMSE",
+    "auroc": "AUROC",
+    "accuracy": "Accuracy",
+    "f1": "F1",
+    "balanced_accuracy": "Balanced accuracy",
+    "spearman": "Spearman's rho",
+    "pearson": "Pearson's r",
+    "list_spearman": "Mean within-domain Spearman's rho",
+    "pair_f1": "Base-pair F1",
+    "position_accuracy": "Position accuracy",
+    "top_k_accuracy": "Top-k accuracy",
+    "wis_relative": "Relative WIS",
+}
+
+
+def rows(name):
+    path = DATA / name
+    return list(csv.DictReader(path.open())) if path.is_file() else []
+
+
+def num(x):
+    return None if x in ("", None) else float(x)
+
+
+def spectrum_tier(score_row, test_row, spectrum_row):
+    """Tier of one model score inside a published specialist leaderboard.
+
+    Same rule as specialist_spectrum() in exp1/audit_supplements.py, which wrote
+    specialist_spectrum.csv and its summary: point estimate against SOTA, then the
+    bootstrap interval (scores.csv lo/hi) against SOTA, then median, then entry.
+    """
+    higher = test_row["direction"] == "higher"
+    val, sota = float(score_row["score"]), float(test_row["specialist"])
+    beats = lambda target: val >= target if higher else val <= target
+    if beats(sota):
+        return "beats_sota"
+    lo, hi = num(score_row.get("lo")), num(score_row.get("hi"))
+    if lo is not None and hi is not None and (hi >= sota if higher else lo <= sota):
+        return "matches_sota"
+    med, ent = num(spectrum_row.get("median_score")), num(spectrum_row.get("entry_score"))
+    if med is not None and beats(med):
+        return "beats_median"
+    if ent is not None and beats(ent):
+        return "beats_entry"
+    return "below_entry"
+
+
+def run_progress(main_ids):
+    """Inspect live run status on disk for each catalog model."""
+    prog = {}
+    for mid, label, short, fam, tier in MODEL_CATALOG:
+        eligible = [c for c in main_ids if not (fam == "gemini" and c in IMAGES)]
+        done = 0
+        running = 0
+        for c in eligible:
+            rj = EXP / "conversions" / c / "runs" / mid / "run.json"
+            if rj.is_file():
+                try:
+                    d = json.loads(rj.read_text())
+                    if d.get("state") == "completed" and (d.get("counts") or {}).get("answered", 0) >= 20:
+                        done += 1
+                    elif d.get("state") == "running":
+                        running += 1
+                except Exception:
+                    pass
+        prog[mid] = {"done": done, "running": running, "eligible": len(eligible)}
+    return prog
+
+
+def _nmr_signals(line, kind):
+    """Parse one reported peak list line (H_NMR or C_NMR) into header fields and signals."""
+    head = re.match(r"[HC]_NMR \((\d+(?:\.\d+)?) MHz, ([^)]+)\) δ (.*)$", line)
+    if not head:
+        raise ValueError(f"unrecognised {kind} peak list: {line[:60]}")
+    mhz, solvent, body = float(head.group(1)), head.group(2), head.group(3)
+    # split on commas outside parentheses
+    items, depth, cur = [], 0, ""
+    for ch in body:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            items.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        items.append(cur.strip())
+    out = []
+    for it in items:
+        m = re.match(r"(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?(?: \(([a-z]+)(?:, J = ([\d., ]+) Hz)?(?:, (\d+)H)?\))?$", it)
+        if not m:
+            raise ValueError(f"unrecognised {kind} signal: {it}")
+        a, b = float(m.group(1)), (float(m.group(2)) if m.group(2) else None)
+        out.append({
+            "ppm": a if b is None else round((a + b) / 2, 3),
+            "lo": None if b is None else min(a, b),
+            "hi": None if b is None else max(a, b),
+            "mult": m.group(3) or "s",
+            "j": [float(x) for x in m.group(4).split(",")] if m.group(4) else [],
+            "n": int(m.group(5)) if m.group(5) else None,
+        })
+    return {"mhz": mhz, "solvent": solvent, "signals": out}
+
+
+def _specimen_viz(kind, lines, body_start):
+    """Numbers a record drawing needs, parsed from the record lines of one prompt."""
+    after = lambda label: lines[lines.index(label) + 1]
+    if kind == "nmr":
+        return {"h": _nmr_signals(after("Proton NMR"), "proton"), "c": _nmr_signals(after("Carbon-13 NMR"), "carbon")}
+    if kind == "msms":
+        mz, inten = json.loads(after("Fragment m/z")), json.loads(after("Fragment intensities"))
+        if len(mz) != len(inten):
+            raise ValueError("fragment m/z and intensity lists differ in length")
+        top = max(inten)
+        get = lambda key: next(l.split(":", 1)[1].strip() for l in lines if l.startswith(key + ":"))
+        return {
+            "precursor_mz": float(get("Precursor m/z")), "charge": int(get("Precursor charge")),
+            "mz": [round(v, 2) for v in mz], "rel": [round(v / top, 4) for v in inten],
+        }
+    if kind == "protein":
+        seq = after("Wild-type protein sequence").strip()
+        sub = next(l.split(":", 1)[1].strip() for l in lines if l.startswith("Missense substitution:"))
+        m = re.match(r"([A-Z])(\d+)([A-Z])$", sub)
+        pos = int(m.group(2))
+        if seq[pos - 1] != m.group(1):
+            raise ValueError(f"substitution {sub} does not match the sequence")
+        return {"seq": seq, "sub": sub, "wt": m.group(1), "pos": pos, "mut": m.group(3)}
+    if kind == "reaction":
+        smiles = after("Input compound SMILES").strip()
+        layout = None
+        lp = HERE / "specimen_mol_layout.json"
+        if lp.is_file():
+            saved = json.loads(lp.read_text())
+            # coordinates are used only when they were computed for exactly this record
+            if saved.get("smiles") == smiles:
+                layout = saved["components"]
+        return {"smiles": smiles, "components": layout}
+    if kind == "scrna":
+        genes = []
+        for l in lines[lines.index("Gene expression") + 1:]:
+            if "\t" not in l:
+                break
+            sym, val = l.split("\t")
+            genes.append([sym, round(float(val), 3)])
+        return {"genes": genes}
+    if kind == "ecg":
+        hz = int(re.search(r"sampled at (\d+) Hz", lines[1]).group(1))
+        leads, i = [], body_start
+        while i + 1 < len(lines) and not lines[i].startswith("Question:"):
+            if lines[i].strip() and re.match(r"-?\d+(,-?\d+)+$", lines[i + 1]):
+                leads.append((lines[i].strip(), [int(x) for x in lines[i + 1].split(",")]))
+                i += 2
+            else:
+                i += 1
+        n = len(leads[0][1])
+        # clinical print layout: four columns of three leads, each column the next quarter of the recording
+        cols, seg = 4, n // 4
+        per_col = -(-len(leads) // cols)
+        return {
+            "hz": hz, "n_leads": len(leads), "n_samples": n, "seg": seg,
+            "leads": [
+                {"name": name, "col": k // per_col, "row": k % per_col, "start": (k // per_col) * seg,
+                 "v": vals[(k // per_col) * seg:(k // per_col + 1) * seg]}
+                for k, (name, vals) in enumerate(leads)
+            ],
+        }
+    raise ValueError(f"unknown specimen kind {kind}")
+
+
+def specimens(tests):
+    """Example records for the hero stage, read verbatim from each benchmark's prompts.jsonl."""
+    out = []
+    for cid, tab, kind in SPECIMENS:
+        if cid not in tests:
+            continue
+        path = EXP / "conversions" / cid / "prompts.jsonl"
+        if not path.is_file():
+            raise SystemExit(f"Cannot proceed - required data file not found: {path}")
+        try:
+            with path.open() as fh:
+                row = next(r for r in (json.loads(l) for l in fh) if r.get("view") == "record")
+        except (OSError, StopIteration, json.JSONDecodeError) as err:
+            raise SystemExit(f"Cannot proceed - could not read a record prompt from {path}: {err}")
+        prompt = row["prompt"]
+        lines = prompt.split("\n")
+        q = next(i for i, l in enumerate(lines) if l.startswith("Question:"))
+        body_start = next(i for i, l in enumerate(lines) if i > 1 and l.strip())
+        body = "\n".join(lines[body_start:q]).strip()
+        question = lines[q].split(":", 1)[1].strip()
+        out.append({
+            "test": cid,
+            "tab": tab,
+            "kind": kind,
+            "item": row["item_id"],
+            "unit": lines[0].split(":", 1)[1].strip(),
+            "question": re.split(r"(?<=[?.])\s", question)[0],
+            "prompt_chars": len(prompt),
+            "record_chars": len(body),
+            "snippet": body[:SNIPPET_CHARS],
+            "viz": _specimen_viz(kind, lines, body_start),
+        })
+    return out
+
+
+def data():
+    tests = {r["test"]: r for r in rows("tests.csv")}
+    scores = rows("scores.csv")
+    best = {r["test"]: r for r in rows("best_vs_specialist.csv")}
+    pairs = rows("pairs_strict.csv")
+    paired_spec = rows("paired_specialist.csv")
+    paired_by_test = {}
+    for ps in paired_spec:
+        paired_by_test.setdefault(ps["test"], []).append(ps)
+    spec_spectrum = rows("specialist_spectrum.csv")
+    spec_spectrum_by_test = {r["test"]: r for r in spec_spectrum}
+    spec_spectrum_summary = rows("specialist_spectrum_summary.csv")
+
+    scored_models = {r["model"] for r in scores if r["condition"] == "record"}
+    prog = run_progress(list(tests.keys()))
+
+    # Keep models that either have scored runs OR are active frontier sweeps
+    active_models = []
+    for mid, label, short, fam, tier in MODEL_CATALOG:
+        p = prog[mid]
+        if mid in scored_models or tier == "frontier":
+            status = "complete" if p["done"] >= p["eligible"] else ("running" if (p["running"] > 0 or (tier == "frontier" and p["done"] < p["eligible"])) else "partial")
+            active_models.append({
+                "id": mid,
+                "label": label,
+                "short": short,
+                "family": fam,
+                "tier": tier,
+                "done": p["done"],
+                "eligible": p["eligible"],
+                "status": status,
+                "scored": mid in scored_models,
+            })
+
+    frontier_ids = {m["id"] for m in active_models if m["tier"] == "frontier"}
+    out = []
+    total_answers = 0
+    for cid, t in tests.items():
+        higher = t["direction"] == "higher"
+        floor, top = num(t["floor"]), (1.0 if higher else 0.0)
+        skill = lambda v: None if v is None or floor is None or top == floor else (v - floor) / (top - floor)
+        reg_id = TASK_REGIME[cid]
+        reg = REGIME_BY_ID[reg_id]
+        ch_id = "dense" if cid in DENSE_TASKS else "sparse"
+        ch = CHANNEL_BY_ID[ch_id]
+        entry = {
+            "id": cid,
+            "name": NAMES.get(cid, t["title"]),
+            "title": t["title"],
+            "domain": t["domain"],
+            "regime": reg_id,
+            "regime_short": reg["short"],
+            "regime_label": reg["label"],
+            "regime_desc": reg["desc"],
+            "input_channel": ch_id,
+            "channel_short": ch["short"],
+            "channel_label": ch["label"],
+            "record": t["record_type"].replace("_", " "),
+            "operation": t["operation"],
+            "metric": METRIC.get(t["metric"], t["metric"]),
+            "higher": higher,
+            "floor": floor,
+            "units": int(t["units_sampled"]) if t["units_sampled"] else None,
+            "source": t["source"],
+            "url": t["source_url"],
+            "specialist": t["specialist_name"] or None,
+            "spec": num(t["specialist"]),
+            "entry_spec_name": (spec_spectrum_by_test.get(cid) or {}).get("entry_name") or None,
+            "entry_spec": num((spec_spectrum_by_test.get(cid) or {}).get("entry_score")),
+            "entry_spec_skill": skill(num((spec_spectrum_by_test.get(cid) or {}).get("entry_score"))),
+            "median_spec_name": (spec_spectrum_by_test.get(cid) or {}).get("median_name") or None,
+            "median_spec": num((spec_spectrum_by_test.get(cid) or {}).get("median_score")),
+            "median_spec_skill": skill(num((spec_spectrum_by_test.get(cid) or {}).get("median_score"))),
+            "spec_n_published": int(spec_spectrum_by_test[cid]["n_published"]) if (cid in spec_spectrum_by_test and spec_spectrum_by_test[cid].get("n_published")) else None,
+            "spec_spectrum_source": (spec_spectrum_by_test.get(cid) or {}).get("source") or None,
+            "comparator_type": t.get("comparator_type") or "none",
+            "locator": t.get("specialist_locator") or None,
+            "comparability": t.get("comparability") or None,
+            "channel": t.get("channel") or None,
+            "units_total": int(t["test_units_total"]) if t.get("test_units_total") else None,
+            "tiers": {},
+            "pair_stats": {},
+            "same_unit_specialist": t.get("same_unit_specialist") == "True",
+            "spec_skill": skill(num(t["specialist"])),
+            "verdict": (best.get(cid) or {}).get("versus_specialist"),
+            "paired_specialist": paired_by_test.get(cid, []),
+            "models": {},
+            "removed": {},
+            "examples": {},
+        }
+        for r in scores:
+            if r["test"] != cid:
+                continue
+            v = num(r["score"])
+            lo = num(r.get("exact_lo")) if num(r.get("exact_lo")) is not None else num(r["lo"])
+            hi = num(r.get("exact_hi")) if num(r.get("exact_hi")) is not None else num(r["hi"])
+            s = [skill(x) for x in (lo, hi)] if lo is not None and hi is not None else [None, None]
+            cell = {
+                "score": v,
+                "lo": lo,
+                "hi": hi,
+                "exact": num(r.get("exact_lo")) is not None,
+                "skill": skill(v),
+                "position": num(r.get("position")),
+                "slo": min(s) if None not in s else None,
+                "shi": max(s) if None not in s else None,
+                "above": r["above_floor"] == "True",
+                "unparseable": int(r["unparseable"]) if r.get("unparseable") else 0,
+            }
+            if r.get("answered"):
+                total_answers += int(r["answered"])
+            elif r.get("units"):
+                total_answers += int(r["units"])
+            key = {"record": "models", "record removed": "removed", "record with 8 examples": "examples"}[r["condition"]]
+            entry[key][r["model"]] = cell
+            if r["condition"] == "record" and r["model"] in frontier_ids and cid in spec_spectrum_by_test:
+                entry["tiers"][r["model"]] = spectrum_tier(r, t, spec_spectrum_by_test[cid])
+        entry["pairs"] = {}
+        for p in pairs:
+            if p["test"] == cid and p["comparison"] in ("record", "examples"):
+                entry["pairs"][f"{p['comparison']}:{p['pair']}"] = p["verdict"]
+                entry["pair_stats"][f"{p['comparison']}:{p['pair']}"] = {
+                    "diff": num(p["diff_better_positive"]), "lo": num(p["lo"]), "hi": num(p["hi"]),
+                    "units": int(p["units"]) if p.get("units") else None, "verdict": p["verdict"],
+                }
+        entry["missing"] = {}
+        for m in active_models:
+            mid = m["id"]
+            if mid in entry["models"]:
+                continue
+            if m["family"] == "gemini" and cid in IMAGES:
+                entry["missing"][mid] = "agy CLI cannot attach images"
+            elif m["status"] == "running":
+                entry["missing"][mid] = "sweep running now"
+            else:
+                entry["missing"][mid] = "earlier 23-test wave"
+        out.append(entry)
+    out.sort(key=lambda e: (DOMAINS.index(e["domain"]), e["name"]))
+
+    # Per-model tier counts recomputed here must equal specialist_spectrum_summary.csv
+    tier_keys = ("beats_sota", "matches_sota", "beats_median", "beats_entry", "below_entry")
+    tier_mismatch = []
+    for srow in spec_spectrum_summary:
+        if srow["model"] not in frontier_ids:
+            continue
+        got = {k: sum(1 for e in out if e["tiers"].get(srow["model"]) == k) for k in tier_keys}
+        want = {k: int(srow[k]) for k in tier_keys}
+        if got != want:
+            tier_mismatch.append({"model": srow["model"], "computed": got, "table": want})
+
+    # Domain radar medians for primary frontier models + specialist
+    radar_models = ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon"]
+    for extra in ("claude-fable-5-2", "gpt-6.2-astra", "gemini-4-hydrogen", "gemini-3.8-flash"):
+        if sum(1 for e in out if extra in e["models"]) >= 30:
+            radar_models.append(extra)
+    domain_radar = []
+    for dom in DOMAINS:
+        sub = [e for e in out if e["domain"] == dom]
+        sp_vals = [e["spec_skill"] for e in sub if e["spec_skill"] is not None]
+        rec = {"domain": dom, "count": len(sub), "specialist": round(statistics.median(sp_vals), 3) if sp_vals else None, "models": {}}
+        for mid in radar_models:
+            vals = [e["models"][mid]["skill"] for e in sub if mid in e["models"] and e["models"][mid]["skill"] is not None]
+            rec["models"][mid] = round(statistics.median(vals), 3) if vals else None
+        domain_radar.append(rec)
+
+    def counts(kind, name):
+        v = [p["verdict"] for p in pairs if p["comparison"] == kind and p["pair"] == name]
+        return {
+            "better": v.count("better"),
+            "none": v.count("no difference"),
+            "worse": v.count("worse"),
+            "na": v.count("n/a"),
+            "n": len(v),
+        }
+
+    removal = {m: counts("record", m) for m in ("claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon")}
+
+    # Full multi-generation ladders using every available generation on disk
+    ladders = {}
+    for fam, seq in (
+        ("claude", ["claude-opus-4-5", "claude-opus-4-7", "claude-opus-4-8", "claude-opus-5", "claude-opus-5-5"]),
+        ("gpt", ["gpt-5.6-sol", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.2-sol"]),
+    ):
+        ms = [m for m in seq if m in scored_models]
+        common = [e for e in out if all(m in e["models"] for m in ms)]
+        med = []
+        for m in ms:
+            v = [e["models"][m]["skill"] for e in common if e["models"][m]["skill"] is not None]
+            med.append(round(statistics.median(v), 3) if v else None)
+        ladders[fam] = {
+            "models": ms,
+            "tests": len(common),
+            "median": med,
+            "steps": [counts("generation", f"{ms[i]} -> {ms[i+1]}") for i in range(len(ms) - 1)],
+            "lines": [{"name": e["name"], "domain": e["domain"], "skill": [e["models"][m]["skill"] for m in ms]} for e in common],
+        }
+
+    # catalogue grid
+    land = json.loads((ASSETS / "evaluation-site" / "landscape.json").read_text())["coverage"]
+    cat, lm = {}, set()
+    catalogue_n = 0
+    for r in csv.DictReader((ASSETS / "benchmarks_merged.csv").open()):
+        catalogue_n += 1
+        cells = {(r["record_type"], r["operation"])}
+        for c in (r["also_cells"] or "").replace(";", ",").split(","):
+            c = c.strip()
+            if ":" in c:
+                cells.add(tuple(c.split(":", 1)))
+        for c in cells:
+            cat[c] = cat.get(c, 0) + 1
+        if r["general_lm_evaluated"].strip().lower() == "yes":
+            lm |= cells
+    cell_of = {"monash-m1-yearly": ("social", "forecast")}
+    tested = {}
+    for e in out:
+        rt = tests[e["id"]]["record_type"]
+        tested.setdefault("|".join(cell_of.get(e["id"], (rt, e["operation"]))), []).append(e["name"])
+    grid = {
+        "ops": land["ops"],
+        "rows": [{"id": r["id"], "label": r["label"], "domain": DOMAINS[r["domain"]]} for r in land["rows"]],
+        "count": {f"{a}|{b}": n for (a, b), n in cat.items()},
+        "lm": sorted(f"{a}|{b}" for a, b in lm),
+        "tested": tested,
+    }
+
+    def summarize_subset(sub, row_meta):
+        best_skills, best_pos = [], []
+        n_ent = beat_ent = n_med = beat_med = match_med = beat_sota = match_sota = 0
+        for e in sub:
+            higher = e["higher"]
+            cands = [e["models"][m] for m in frontier_ids if m in e["models"] and e["models"][m]["score"] is not None]
+            if not cands:
+                continue
+            b = max(cands, key=lambda c: c["score"]) if higher else min(cands, key=lambda c: c["score"])
+            if b["skill"] is not None:
+                best_skills.append(b["skill"])
+            if b["position"] is not None:
+                best_pos.append(b["position"])
+            sc, lo, hi = b["score"], b["lo"], b["hi"]
+            if e["entry_spec"] is not None:
+                n_ent += 1
+                if (sc >= e["entry_spec"] if higher else sc <= e["entry_spec"]):
+                    beat_ent += 1
+            if e["median_spec"] is not None:
+                n_med += 1
+                if (sc >= e["median_spec"] if higher else sc <= e["median_spec"]):
+                    beat_med += 1
+                if (hi is not None and lo is not None and (hi >= e["median_spec"] if higher else lo <= e["median_spec"])) or (sc >= e["median_spec"] if higher else sc <= e["median_spec"]):
+                    match_med += 1
+            if e["spec"] is not None:
+                if (sc >= e["spec"] if higher else sc <= e["spec"]):
+                    beat_sota += 1
+                if (hi is not None and lo is not None and (hi >= e["spec"] if higher else lo <= e["spec"])) or (sc >= e["spec"] if higher else sc <= e["spec"]):
+                    match_sota += 1
+        return {
+            **row_meta,
+            "n": len(sub),
+            "med_skill": round(statistics.median(best_skills), 3) if best_skills else None,
+            "med_pos": round(statistics.median(best_pos), 3) if best_pos else None,
+            "beat_ent": beat_ent, "n_ent": n_ent,
+            "beat_med": beat_med, "match_med": match_med, "n_med": n_med,
+            "beat_sota": beat_sota, "match_sota": match_sota,
+        }
+
+    regime_summary = []
+    for reg in REGIMES:
+        sub = [e for e in out if e["regime"] == reg["id"]]
+        regime_summary.append(summarize_subset(sub, {
+            "regime": reg["id"], "channel": "", "subrow": False,
+            "label": reg["label"], "desc": reg["desc"],
+        }))
+        if reg["id"] == "zero_entity":
+            regime_summary.append(summarize_subset(
+                [e for e in sub if e["input_channel"] == "sparse"],
+                {"regime": "zero_entity", "channel": "sparse", "subrow": True,
+                 "label": "Sparse / token-native zero-entity subset",
+                 "desc": "Anonymous M1 series, yeast MS/MS, MassSpecGym, Stargazer, synthetic EternaBench RNA, unlabeled DNA (DeepSTARR, Mouse enhancers, GUE), and Tu & Chen microbial proteins."},
+            ))
+            regime_summary.append(summarize_subset(
+                [e for e in sub if e["input_channel"] == "dense"],
+                {"regime": "zero_entity", "channel": "dense", "subrow": True,
+                 "label": "Dense continuous waveforms and raw images",
+                 "desc": "ECG, multi-channel EEG, IMU, medical scans, galaxy morphology, and satellite RGB patches."},
+            ))
+
+    channel_summary = [
+        summarize_subset(
+            [e for e in out if e["input_channel"] == ch["id"]],
+            {"regime": "", "channel": ch["id"], "subrow": False, "label": ch["label"], "desc": ""},
+        )
+        for ch in CHANNELS
+    ]
+
+    return {
+        "tests": out,
+        "models": active_models,
+        "domains": DOMAINS,
+        "regimes": REGIMES,
+        "channels": CHANNELS,
+        "specimens": specimens(tests),
+        "regime_summary": regime_summary,
+        "channel_summary": channel_summary,
+        "domain_radar": domain_radar,
+        "radar_models": radar_models,
+        "removal": removal,
+        "ladders": ladders,
+        "memory": rows("memory_checks.csv"),
+        "prospective": rows("prospective.csv"),
+        "post_contacts": rows("post_contacts.csv"),
+        "continuation": rows("continuation.csv"),
+        "controls": rows("controls.csv"),
+        "channel_controls": [dict(r, test_name=NAMES.get(r["test"], r["test"])) for r in rows("channel_controls.csv")],
+        "paired_specialist": paired_spec,
+        "specialist_spectrum": spec_spectrum,
+        "specialist_spectrum_summary": spec_spectrum_summary,
+        "common_summary": rows("common_summary.csv"),
+        "strong_baselines": rows("strong_baselines.csv"),
+        "client_budgets": rows("client_budgets.csv"),
+        "dropped": rows("dropped_23_sensitivity.csv"),
+        "grid": grid,
+        "catalogue_n": catalogue_n,
+        "tier_mismatch": tier_mismatch,
+        "total_answers": total_answers,
+        "built": date.today().isoformat(),
+    }
+
+
+def main():
+    d = data()
+    payload = json.dumps(d, separators=(",", ":")).replace("</", "<\\/")
+    html = (HERE / "template.html").read_text().replace("__DATA__", payload)
+    (HERE / "index.html").write_text(html)
+    print(f"index.html {len(html)} bytes; {len(d['tests'])} tests; {len(d['models'])} models tracked; {len(d['channel_controls'])} channel control rows")
+    print("hero records: " + ", ".join(f"{sp['test']} {sp['item']} ({sp['prompt_chars']} chars)" for sp in d["specimens"]))
+    if d["tier_mismatch"]:
+        print("WARNING: recomputed specialist tiers differ from specialist_spectrum_summary.csv:")
+        for row in d["tier_mismatch"]:
+            print("  ", row)
+    else:
+        print("specialist tiers recomputed per model match specialist_spectrum_summary.csv")
+
+
+if __name__ == "__main__":
+    main()

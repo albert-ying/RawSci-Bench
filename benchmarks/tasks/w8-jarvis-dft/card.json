@@ -1,0 +1,109 @@
+{
+  "id": "w8-jarvis-dft",
+  "version": "1",
+  "title": "Formation energy from crystal structure",
+  "domain": "Molecules and materials",
+  "record_type": "materials",
+  "track": "direct",
+  "question": "infer",
+  "source": {
+    "name": "NIST JARVIS-DFT 3D formation energy",
+    "url": "https://pages.nist.gov/jarvis_leaderboard/AI/SinglePropertyPrediction/dft_3d_formation_energy_peratom/",
+    "data_url": "https://ndownloader.figshare.com/files/29204826",
+    "licence": "CC BY 4.0 for the JARVIS-DFT structure file, Figshare 6815699 v9.",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "files": [
+      {
+        "path": "source/jarvis-2021.zip",
+        "sha256": "03e5af365067117d97c73b83fc74b86f79cdba4cc592b346f5aa2209a24c3925"
+      },
+      {
+        "path": "source/jarvis-v9.json",
+        "sha256": "30a1e3ddd1c866d3423c89026a67b734dbeda320d0568fa97a580c978bd6836b"
+      },
+      {
+        "path": "source/jarvis-split.zip",
+        "sha256": "ffaef5d3512a29c93f005c8b9f014b467dfa561b1c23632524ff91bbfa6f759f"
+      },
+      {
+        "path": "source/jarvis-cogn.zip",
+        "sha256": "2dbe3146e0618af7ba3f42411fb4d33965b456ea31d113407b198d9e5284fc6d"
+      },
+      {
+        "path": "source/jarvis-scorer.py",
+        "sha256": "72fd4baa998dc700f4fde2ccde4154329eba924bc215936da699e8a9459a23df"
+      },
+      {
+        "path": "source/jarvis-leaderboard.html",
+        "sha256": "716898baaf82fabcd4050a38b17f3bd34622accf2b20e0472a58070ff2939b6d"
+      }
+    ]
+  },
+  "unit": "One periodic crystal structure",
+  "context": "Lattice vectors are given in ångströms. Each site gives an element followed by its three positions in the stated coordinate system.",
+  "question_text": "What is the DFT formation energy in electronvolts per atom for this crystal structure?",
+  "observations": [
+    {
+      "name": "Lattice vectors",
+      "kind": "text",
+      "column": "lattice"
+    },
+    {
+      "name": "Coordinate system",
+      "kind": "text",
+      "column": "coords"
+    },
+    {
+      "name": "Atomic sites",
+      "kind": "text",
+      "column": "sites"
+    }
+  ],
+  "target": {
+    "type": "number",
+    "column": "energy"
+  },
+  "metric": {
+    "id": "native",
+    "name": "MAE in eV per atom",
+    "direction": "lower",
+    "best": 0,
+    "missing": 0,
+    "scorer": {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scorer.py"
+      ],
+      "aggregation": "pooled",
+      "bootstrap": 200
+    }
+  },
+  "split": {
+    "kind": "official",
+    "description": "All IDs and labels in the official dft_3d_formation_energy_peratom leaderboard test object, joined to the 2021-08-18 structure file.",
+    "test_units_total": 5572,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "specialist": {
+      "name": "kgcnn_coGN",
+      "score": 0.0271,
+      "locator": "NIST leaderboard, coGN row, Test MAE",
+      "snippet": "0.0271",
+      "url": "https://pages.nist.gov/jarvis_leaderboard/AI/SinglePropertyPrediction/dft_3d_formation_energy_peratom/",
+      "predictions_column": "cogn"
+    },
+    "floor": {
+      "kind": "Always predict the training-split median energy",
+      "answers": {
+        "strategy": "constant",
+        "value": -0.563
+      }
+    },
+    "human": null
+  },
+  "comparability": "NIST uses sklearn mean_absolute_error on ID-joined predictions. The adapter preserves full precision. Each invalid or blank response receives the median of training-only IDs (-0.563 eV per atom) before scoring. The official test split has 2 IDs also present in train. The test membership follows the official release. The NIST specialist prediction file permits both exact ID overlap and full-split score reproduction. The 40-unit specialist result and floor use the same IDs. Prompt redistribution requires CC BY 4.0 attribution."
+}

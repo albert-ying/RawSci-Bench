@@ -1,0 +1,50 @@
+[
+  {
+    "path": "source/ISIC2018_Task3_Test_GroundTruth.zip",
+    "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_GroundTruth.zip",
+    "bytes": 12202,
+    "sha256": "461561de4d490b9f44bd6f2efd87046cd91ac7ee430ef8e97443c7c33b2912ce",
+    "retrieved": "2026-11-25",
+    "licence": "Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)"
+  },
+  {
+    "path": "source/ISIC2018_Task3_Test_Input.zip",
+    "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_Input.zip",
+    "bytes": 420586171,
+    "sha256": "aa90bd5308259bf5fdcc6048b09dd70416d527d1200e5148aef8ae94f8678b60",
+    "retrieved": "2026-11-25",
+    "licence": "Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)"
+  },
+  {
+    "path": "source/isic-scoring.tar.gz",
+    "url": "https://github.com/ImageMarkup/isic-challenge-scoring/tree/cf264bccc3414ce3d0d190a0f2844d8b7fc06d8c",
+    "bytes": 55225,
+    "sha256": "cb65d8e8d5539d7c17eeb4e4bb94d1b35a51e1d7ba687a6938c373256e65891a",
+    "retrieved": "2026-11-25",
+    "licence": "Apache-2.0"
+  },
+  {
+    "path": "source/isic_challenge_scoring/metrics.py",
+    "url": "https://github.com/ImageMarkup/isic-challenge-scoring/tree/cf264bccc3414ce3d0d190a0f2844d8b7fc06d8c",
+    "bytes": 10963,
+    "sha256": "becfdf5462e07afa82aeda266e2c0516c2902bef76c3b5fbe3db8f6c90565c84",
+    "retrieved": "2026-11-25",
+    "licence": "Apache-2.0"
+  },
+  {
+    "path": "source/source-attribution.txt",
+    "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_Input.zip",
+    "bytes": 487,
+    "sha256": "fbd1d7340ff82d363b0f53c9af130ffa73d9c5e6ab7054085eabf84d5d86f85b",
+    "retrieved": "2026-11-25",
+    "licence": "Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)"
+  },
+  {
+    "path": "source/source-licence.txt",
+    "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_Input.zip",
+    "bytes": 19352,
+    "sha256": "c099de4e7ae71269a11d9e331a42653772e7f24fee54137c7118d00af40d208d",
+    "retrieved": "2026-11-25",
+    "licence": "Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)"
+  }
+]

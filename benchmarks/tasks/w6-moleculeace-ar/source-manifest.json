@@ -1,0 +1,55 @@
+{
+  "verified_utc": "2026-11-25T10:43:41.157907+00:00",
+  "licence": "Underlying ChEMBL v29 data “CC Attribution-ShareAlike 3.0 Unported license”. MoleculeACE scorer under the repository MIT licence.",
+  "files": [
+    {
+      "path": "source/CHEMBL1871_Ki.csv",
+      "url": "https://raw.githubusercontent.com/molML/MoleculeACE/7e6de0bd2968c56589c580f2a397f01c531ede26/MoleculeACE/Data/benchmark_data/CHEMBL1871_Ki.csv",
+      "sha256": "49d7f824fdbbc1c87fc69e239934558ac7e8612ca4c7e034314600b0b7c51821",
+      "bytes": 80732
+    },
+    {
+      "path": "source/official_utils.py",
+      "url": "https://raw.githubusercontent.com/molML/MoleculeACE/7e6de0bd2968c56589c580f2a397f01c531ede26/MoleculeACE/benchmark/utils.py",
+      "sha256": "32ae8dbe732c4bde8430dc1df973a89132736dfe8430b207215f932abd3675a6",
+      "bytes": 17497
+    },
+    {
+      "path": "source/MoleculeACE_results.csv",
+      "url": "https://raw.githubusercontent.com/molML/MoleculeACE/7e6de0bd2968c56589c580f2a397f01c531ede26/MoleculeACE/Data/results/MoleculeACE_results.csv",
+      "sha256": "6aa88c897f16bbb328793a2917289e3972b3fc8b50cc56be840f6714ea9baae5",
+      "bytes": 36991
+    },
+    {
+      "path": "source/README.md",
+      "url": "https://raw.githubusercontent.com/molML/MoleculeACE/7e6de0bd2968c56589c580f2a397f01c531ede26/README.md",
+      "sha256": "8cb715de999b704214e4a0ef273ddb7cb0bf8c4046e0b21674abdeb7a92e4f39",
+      "bytes": 6491
+    },
+    {
+      "path": "source/LICENCE",
+      "url": "https://raw.githubusercontent.com/molML/MoleculeACE/7e6de0bd2968c56589c580f2a397f01c531ede26/LICENCE",
+      "sha256": "80318d8dd1069e1ba338d662221e98d6f8ae2e33223bc9a35bf99b74a0be60bc",
+      "bytes": 1056
+    },
+    {
+      "path": "source/paper.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9749029/fullTextXML",
+      "sha256": "9a16482ba18b613aa10fd70d26a5047c8a4740c4d077fa0b9730f9b8d68921d5",
+      "bytes": 195289
+    },
+    {
+      "path": "source/correction.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11683855/",
+      "sha256": "95c094719362e150b89c191961cb47e98502e23a4a1873182300aa8f5d4b4eec",
+      "bytes": 114792
+    },
+    {
+      "path": "source/chembl-licensing.html",
+      "url": "https://chembl.github.io/chembl-licensing/",
+      "sha256": "3258b553d50bb181db5012b2e7fada667a7969d58c5da1f3ab2795bfbab44577",
+      "bytes": 6214
+    }
+  ],
+  "download_bytes": 459062
+}

@@ -1,0 +1,127 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "912507522fdec7e2842b5e3c393608a8493a318ef1a00c80f69276ce65f28a9b",
+  "floor": {
+    "score": 0.8803985000000001
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "reproduction": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "831c11de463cce513bf9c1d59a7110fe5d4c55b97fd6ae10428d710d55667b23",
+  "max_estimated_tokens": 903.429,
+  "oracle": {
+    "score": 0.0
+  },
+  "prompts_sha256": "4a9bbcefa79c238ed254313bfabc68a3955783f05898f3ab6b9b4631dd66aef2",
+  "records_sha256": "bb869690cdadbcf5c371c99e566b3f3db29923fe916781b3df6ee87072edb2e5",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/jarvis-2021.zip",
+      "sha256": "03e5af365067117d97c73b83fc74b86f79cdba4cc592b346f5aa2209a24c3925"
+    },
+    {
+      "path": "source/jarvis-v9.json",
+      "sha256": "30a1e3ddd1c866d3423c89026a67b734dbeda320d0568fa97a580c978bd6836b"
+    },
+    {
+      "path": "source/jarvis-split.zip",
+      "sha256": "ffaef5d3512a29c93f005c8b9f014b467dfa561b1c23632524ff91bbfa6f759f"
+    },
+    {
+      "path": "source/jarvis-cogn.zip",
+      "sha256": "2dbe3146e0618af7ba3f42411fb4d33965b456ea31d113407b198d9e5284fc6d"
+    },
+    {
+      "path": "source/jarvis-scorer.py",
+      "sha256": "72fd4baa998dc700f4fde2ccde4154329eba924bc215936da699e8a9459a23df"
+    },
+    {
+      "path": "source/jarvis-leaderboard.html",
+      "sha256": "716898baaf82fabcd4050a38b17f3bd34622accf2b20e0472a58070ff2939b6d"
+    }
+  ],
+  "specialist": {
+    "on_sample": 0.022792913287499994
+  },
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

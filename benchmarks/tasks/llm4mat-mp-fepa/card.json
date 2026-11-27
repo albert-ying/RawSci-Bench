@@ -1,0 +1,41 @@
+{
+  "id": "llm4mat-mp-fepa",
+  "title": "Materials Project formation energy per atom",
+  "version": "1",
+  "domain": "Molecules and materials",
+  "record_type": "materials",
+  "question": "infer",
+  "source": {
+    "name": "LLM4Mat-Bench",
+    "url": "https://github.com/vertaix/LLM4Mat-Bench",
+    "data_url": "https://drive.usercontent.google.com/download?id=1iWLRTxZtPA_wGMbk060D8XsAnnEt27oo&export=download&confirm=t",
+    "licence": "CC BY 4.0 (Materials Project terms https://materialsproject.org/about/terms/)",
+    "access": "public",
+    "retrieved": "2026-11-23",
+    "files": [{"path": "test.csv", "sha256": "b5f93e84e0d86ab4bf1532bacc43e68c9c0b2df37e0ab775a61599af0f486ea3"}]
+  },
+  "unit": "One crystalline material record",
+  "context": "The description gives the composition and structure of a crystalline material.",
+  "question_text": "What is the formation energy per atom in electronvolts per atom?",
+  "observations": [{"name": "Crystal structure description", "kind": "text", "column": "description"}],
+  "target": {"column": "formation_energy_per_atom", "type": "number"},
+  "metric": {"id": "mae", "direction": "lower"},
+  "split": {
+    "description": "Materials Project official \"test\" file, as counted in Table 1. IDs encode the one-based CSV data row. A seed-20261123 uniform 5,000-row sample is drawn without replacement from the full file in source order. Rawbench then samples 40 rows from that pool with the stated seed.",
+    "test_units_total": 10318,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "specialist": {
+      "name": "LLM-Prop-35M with structure descriptions",
+      "score": 0.063,
+      "locator": "Table 19, Materials Project, Descr., LLM-Prop-35M, FEPA column",
+      "snippet": "LLM-Prop-35M 0.063",
+      "url": "https://arxiv.org/html/2411.00177#A5.T19"
+    },
+    "floor": {"kind": "Published Dummy (MAD), Table 19, MAE from the held-out target mean", "score": 1.003},
+    "human": null
+  },
+  "comparability": "Official test split and published property-level MAE in eV per atom. Both use the released Robocrystallographer descriptions. The specialist and dummy scores use the full split. Rawbench scores a 40-row sample. The release contains multiple rows per material identifier for some materials, which are retained as released."
+}

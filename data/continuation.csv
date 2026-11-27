@@ -1,0 +1,4 @@
+model,question,question_lo,question_hi,continuation,continuation_lo,continuation_hi,diff,diff_lo,diff_hi,verdict
+claude-opus-5-5,0.175,0.075,0.3,0.2,0.075,0.325,0.025,-0.075,0.15,no difference
+gpt-6.2-sol,0.05,0.0,0.125,0.075,0.0,0.175,0.025,0.0,0.075,no difference
+gemini-4-neon,0.075,0.0,0.175,0.075,0.0,0.175,0.0,0.0,0.0,no difference

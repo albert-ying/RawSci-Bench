@@ -1,0 +1,129 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "e2c220cb1fb3b3f247cdedd60e36e624891d15a71ff4d257bb643f400b13ab4e",
+  "floor": {
+    "score": 0.0
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "fcc648825cbe60f522e50734f81205bc5450a59aab36dc82c0707fa490ec9d6f",
+  "max_estimated_tokens": 141.714,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "52a3f7d92a2720121d840d45b8196a0f07de686bddb47cc8990316fdfc6064ec",
+  "records_sha256": "b181acea8ced16f3e57d4c3e96865baa506df5350ab06db97b9518cf6aef3f76",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/official-test.csv",
+      "sha256": "c8948bbae0f45411ab19f340d79288f2fe564465ae21336524a63e5912ae43b4"
+    },
+    {
+      "path": "source/official-train.csv",
+      "sha256": "74bfa02bdf23995915b13500112ee92c241a688c4a04b16a9c7ee9aba4c26fd6"
+    },
+    {
+      "path": "source/paper.html",
+      "sha256": "49e7859ad97ca9910ac98c0c9a1fd9d990a7b70913690802fc9c85ffc9276f85"
+    },
+    {
+      "path": "source/README.md",
+      "sha256": "734a8cec5f667d74d421bf3b273ad7e256216109636da45aa7ceba21cd34de16"
+    },
+    {
+      "path": "source/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "source/train.py",
+      "sha256": "c5c46b01f9b38fb503443394751167ce79ca46b58291b3de9cba90669dcd42e7"
+    },
+    {
+      "path": "source/EPD.html",
+      "sha256": "277e09e828914b04302524a2725116a77f4e562c0bbfc6973d3339733a9f4c31"
+    },
+    {
+      "path": "source/eden.html",
+      "sha256": "b011b057e9595b89dca779784e44673d5235f7f26d28a6494a14cdcb0792c688"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

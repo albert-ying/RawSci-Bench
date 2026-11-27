@@ -1,0 +1,127 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "53df2f168ae632666178ea73699e124697d58f2cfd8b61ac9f78ef09193ebe17",
+  "floor": {
+    "score": 0.0
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "detail": "specialist score is missing",
+      "status": "waived"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "4cd2d17a3df57b5be01baa6d05b16ab5e7e480b83a064c5b21b83cac702e536e",
+  "max_estimated_tokens": 2558.571,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "38c227f627cea3aee3c5ebcff7b65e830f77a85723af6c22520dc5eb7bb96fd4",
+  "records_sha256": "cb6b2a3f91d3a40311a9afc6d1cefe62a777f0ed6a6e6a68cf7489223a45be7d",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/ninespecies-yeast-test.parquet",
+      "sha256": "cd5917e07b461333354947494c5ba966c910e9962f77afa35b702e856fe40173"
+    },
+    {
+      "path": "source/ms-hf-meta.json",
+      "sha256": "93fc408b30aa837a966bd82a0fb24897a66674de48e56525fdac652dac521e9a"
+    },
+    {
+      "path": "source/ms-hf.json",
+      "sha256": "3c37c5eda108d5d5785d2badf366e731ab13000305695b3af6ef328696bbc0ff"
+    },
+    {
+      "path": "source/instanovo-code-metrics.py",
+      "sha256": "5d269552aeac2937109b91696d1d768148147313e8a335e29f3d48b0c2cc3773"
+    },
+    {
+      "path": "source/instanovo-base.yaml",
+      "sha256": "14526dafc94e215dc92b4c505b0c9c3c1b140a91cbcfd88fa17746b02e1680cc"
+    },
+    {
+      "path": "source/instanovo-code.tar.gz",
+      "sha256": "1c3da3b72a7c9f31f3a2a327dc33629d05629b66fb6551d90060c1aa300c5cc4"
+    },
+    {
+      "path": "source/pride-terms.source",
+      "sha256": "f0e32be0b599c81273f2197f5c2cf7a7d18ec2e8587e87ddd246b36b89100ab2"
+    },
+    {
+      "path": "source/instanovo-paper.pdf",
+      "sha256": "2fdd059dc34063644d788bc05af53ee69682df5ed92573dc3878298660fd4ee8"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

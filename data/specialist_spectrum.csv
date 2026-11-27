@@ -1,0 +1,47 @@
+test,n_published,entry_name,entry_score,median_name,median_score,sota_name,sota_score,best_model,best_score,best_tier,source
+w8-proteingym-substitutions,97,ProtGPT2,0.1978,ESM-1v (ensemble),0.428,VenusREM,0.4813266554570711,gemini-4-neon,0.4085,beats_entry,"ProteinGym v1.3 official DMS substitutions CSV (assay-spearman.csv, 97 protein models)"
+w9-proteingym-clinical,13,LRT,0.805,SIFT,0.878,PoET (200M),0.92,claude-fable-5-2,0.9381,beats_sota,ProteinGym v1.3 official clinical substitutions AUC CSV (13 clinical predictors)
+w4-tu-next-residue,8,Prot-xLSTM 102M,0.1287,ProtGPT3-1.3B,0.2231,ProGen3-3B,0.437,claude-fable-5-2,0.3,matches_sota,Tu & Chen plm_summary.tsv (8 prefix-conditioned protein LMs)
+care-enzyme-class,3,BLASTp,0.514,CLEAN,0.551,PoinnCARE,0.648,claude-fable-5-2,0.975,beats_sota,CARE benchmark (arXiv:2406.15669v2)
+w8-cafa3-mfo-nk,129,CAFA3 P25 method (M081),0.228,CAFA3 median method (M065),0.452,GOLabeler (CAFA3 M141),0.618,gemini-4-neon,0.6499,beats_sota,CAFA3 official MFO NK F1-max sheet (129 competing methods; BLAST BB7U = 0.416)
+w6-tape,8,One-hot baseline (TAPE),0.69,Pretrained Transformer / UniRep,0.73,Ankh Large,0.885,claude-fable-5-2,0.7061,beats_entry,"TAPE benchmark (arXiv:1906.08230, Table 4 CB513 Q3)"
+w8-bernett-human-ppi,6,Richoux (leakage-free),0.53,,,Sliced Wasserstein Embedding with ESM-2 650M (SWE on TE),0.657,claude-fable-5-2,0.675,beats_sota,"Bernett et al., Briefings in Bioinformatics 2024 (Gold Standard human PPI)"
+w8-flip-meltome-mixed,5,CNN (one-hot),0.34,ESM-1v (per-AA),0.65,ProGen2-XL with LoRA (PLMFit),0.7232,claude-fable-5-2,0.55,matches_sota,"FLIP benchmark (Dallago et al. 2021, Meltome Mixed Spearman)"
+w6-peer,19,ProtBert (fixed),0.339,ResNet,0.636,ProtEGNN(t6),0.7,gemini-4-neon,0.5818,matches_sota,"PEER official Fluorescence leaderboard (19 protein models; LSTM = 0.494, ESM-1b fixed = 0.430)"
+w8-archiveii-full,10,RNAStructure,0.573,CONTRAfold,0.617,BPfold,0.82,gemini-4-neon,0.6792,beats_median,"BPfold Nature Communications 2025 ArchiveII table (Vienna RNAfold = 0.577, EternaFold = 0.599)"
+w6-eternabench,34,CROSS,0.3986,RNAsoft_99,0.6812,EternaFold B,0.7359480554271001,claude-opus-5-5,0.6524,beats_entry,EternaBench Cloud Lab Round 1 official CSV (34 RNA packages; SPOT-RNA = 0.5637)
+genomic-benchmarks-mouse-enhancers,2,PyTorch CNN,0.69,,,ENBED (T2T),0.903,claude-fable-5-2,0.8,matches_sota,"Genomic Benchmarks (Gresova et al., BMC Genomic Data 2023)"
+w6-gue,10,HyenaDNA,0.3695,DNABERT-2,0.6937,EDEN,0.7365,claude-fable-5-2,0.056,below_entry,"DNABERT-2 (arXiv:2306.15006, Tables 2-3 GUE prom_core_all MCC)"
+w8-jarvis-dft,16,CFID-Chem,0.2226,CGCNN (kgcnn),0.0551,kgcnn_coGN,0.0271,gemini-4-neon,0.1426,beats_entry,NIST JARVIS-DFT formation energy leaderboard (16 models; Matminer RF = 0.0960)
+matbench-bulk-modulus,18,RF-SCM/Magpie,0.082,AMMExpress v2020,0.0647,coNGN,0.0491,gemini-4-neon,0.0704,beats_entry,Matbench v0.1 matbench_log_kvrh official leaderboard (18 models; AlchemBERT = 0.0765)
+matbench-discovery-stability,25,Voronoi RF,0.333,M3GNet,0.569,DPA-4.1-Max-OAM-PFT,0.941,claude-opus-5-5,0.3636,beats_entry,"Matbench Discovery official GitHub YAMLs (25 models; BOWSR = 0.424, CGCNN = 0.507, CHGNet = 0.613)"
+w5-protein-proteinshake,4,Voxel (3D CNN),0.643,Graph (GNN),0.79,Protein Structure Transformer (PST),0.883,claude-fable-5-2,0.925,beats_sota,ProteinShake NeurIPS 2023 (PointNet++ = 0.712)
+w6-nmrarena,4,NMRMind,0.0667,BLIND,0.419,NMRPeak,0.543,claude-fable-5-2,0.85,beats_sota,NMRArena official 105-molecule benchmark (4 specialized NMR models; NMR-Solver = 0.1810)
+w3-massspecgym,7,MADGEN,0.0131,DiffMS,0.023,DualLGD,0.2389,gemini-4-neon,0.175,matches_sota,"DualLGD (arXiv:2605.07048, Table 1 MassSpecGym de novo top-1; Spec2Mol/MIST = 0.000)"
+w8-nine-species-yeast,6,DeepNovo,0.37,PointNovo,0.46,PrimeNovo,0.7,gemini-4-neon,0.65,matches_sota,"PrimeNovo Nature Communications 2025 Nine-Species yeast table (PepNet = 0.430, Casanovo = 0.530)"
+w6-rxnmapper-v2,4,RXNMapper v1,0.8642,RXNMapper-P,0.8823,RXNMapper-v2,0.8912,claude-fable-5-2,0.975,beats_sota,"RXNMapper-v2 Golden evaluation (PMC13678721, Table 1)"
+w8-uspto-50k,6,SCROP,0.437,Graph2SMILES (D-GCN),0.529,ConRetroBert Transfer Frozen-TE FT,0.754,claude-fable-5-2,0.5,beats_entry,"Graph2SMILES (arXiv:2110.09681, Table 3 USPTO-50K unknown class; RetroPrime = 0.441, G2Gs = 0.489)"
+w8-uspto-mit,5,Molecular Transformer,0.886,Graph2SMILES,0.903,Chemformer,0.928,gpt-6.2-astra,1.0,beats_sota,"Graph2SMILES (arXiv:2110.09681, Table 2 USPTO-MIT Mixed; Augmented Transformer = 0.906)"
+w6-tdc-caco2,22,GCN,0.599,Chemprop-RDKit,0.33,CaliciBoost,0.256,gpt-6.2-astra,0.3732,beats_entry,"TDC ADMET Caco2_Wang official leaderboard (22 models; AttrMasking = 0.546, NeuralFP = 0.530)"
+w9-tdc-lipophilicity,21,CNN (DeepPurpose),0.743,GCN,0.541,MiniMol,0.456,claude-fable-5-2,0.3847,beats_sota,TDC ADMET Lipophilicity_AstraZeneca official leaderboard (21 models; Morgan+MLP = 0.701)
+w9-tdc-ames,20,Basic ML,0.716,AttrMasking,0.842,ZairaChem,0.871,gemini-4-neon,0.888,beats_sota,TDC ADMET AMES official leaderboard (20 models; CNN DeepPurpose = 0.776)
+w9-tdc-herg,20,Basic ML,0.715,AttrMasking,0.778,MapLight + GNN,0.88,claude-fable-5-2,0.8762,matches_sota,"TDC ADMET hERG official leaderboard (20 models; Chemprop = 0.721, NeuralFP = 0.722)"
+w6-moleculeace-ar,24,AttentiveFP (AFP+GRAPH),1.2745,GAT+GRAPH,1.0424,SemiMol,0.671,claude-fable-5-2,1.2626,beats_entry,MoleculeACE CHEMBL1871_Ki official results CSV (24 QSAR/GNN models; KNN+ECFP = 0.8170)
+w6-scgpt-hpancreas,8,scFoundation,0.96,scGPT,0.971,ScDiVa,0.986,claude-fable-5-2,1.0,beats_sota,ScDiVa Table 4 cell-type annotation accuracy (8 single-cell foundation models)
+w8-scgpt-ms,8,GeneMamba,0.683,UCE,0.818,scGPT,0.856,gemini-4-hydrogen,0.7,beats_entry,ScDiVa Table 4 cell-type annotation accuracy (8 single-cell foundation models; GeneFormer = 0.765)
+w8-scgpt-myeloid,8,scGPT,0.634,UCE,0.648,ScDiVa,0.683,gemini-4-hydrogen,0.6,matches_sota,ScDiVa Table 4 cell-type annotation accuracy (8 single-cell foundation models)
+w9-medmnist-blood,7,auto-sklearn,0.878,ResNet-18 (28x28),0.958,"ResNet-50 (28x28), run 1",0.957,claude-opus-5-5,0.45,below_entry,"MedMNIST v2 official benchmark table (medmnist.com, 7 baselines)"
+w3-pathmnist,7,auto-sklearn,0.934,ResNet-18 (28x28),0.983,"ResNet-50 (28-to-224 resize), run 1",0.993,gpt-6.2-astra,0.8396,below_entry,"MedMNIST v2 official benchmark table (medmnist.com, 7 baselines; AutoKeras = 0.959)"
+w9-medmnist-organa,7,auto-sklearn,0.762,AutoKeras,0.905,"ResNet-50 (28x28), run 1",0.934,gpt-6.2-sol,0.375,below_entry,"MedMNIST v2 official benchmark table (medmnist.com, 7 baselines)"
+w9-medmnist-pneumonia,7,auto-sklearn,0.942,AutoKeras,0.947,"ResNet-50 (28x28), run 1",0.949,gpt-6.2-sol,0.8067,matches_sota,"MedMNIST v2 official benchmark table (medmnist.com, 7 baselines)"
+w6-ptb-xl,7,Wavelet+NN,0.874,BiLSTM,0.921,RA-ASFL,0.943,gemini-4-neon,0.865,below_entry,"Strodthoff et al. 2020 (arXiv:2004.13701, Table 1 PTB-XL superdiagnostic macro AUROC)"
+w6-neuro-sleep-edf20,7,DeepSleepNet,0.82,TinySleepNet,0.854,LGFNet,0.897,gpt-6.2-astra,0.625,below_entry,"LGFNet (arXiv:2607.25197v2, Sleep-EDF20 table; AttnSleep = 0.844)"
+w8-bci-iv-2a,4,ShallowConvNet,0.6752,ATCNet,0.811,DMB-EDN,0.9641,claude-opus-5-5,0.4402,below_entry,"DMB-EDN (Frontiers in Neuroscience 2026, BCI-IV-2a table; EEGNet = 0.6875)"
+w5-neuro-bci2b,5,FBCSP,0.678,EEGNet,0.756,HMT-Net,0.896,claude-fable-5-2,0.7852,beats_median,"BCI-IV-2b published benchmarks (ShallowConvNet = 0.684, DeepConvNet = 0.731)"
+w8-physionet-2012-mortality,11,SAPS-I clinical score,0.3125,Challenge top-10 median (Xia et al.),0.4923,Johnson et al. Bayesian ensemble,0.5353,claude-fable-5-2,0.5714,beats_sota,PhysioNet/CinC Challenge 2012 official Event 1 top-scores table (#10 Bera & Nayak = 0.4513)
+monash-m1-yearly,9,Transformer,5.519,Theta,4.191,TimesFM-FT,3.284,claude-opus-5-5,2.3721,beats_sota,"Monash Time Series Forecasting Archive (forecastingdata.org; SES = 4.938, DeepAR = 4.355, ETS = 3.499)"
+g4-german-covid-nowcast,10,SZ nowcast model,521.69,MedianEnsemble,319.91,ILM,142.62904907116408,claude-fable-5-2,206.3696,beats_median,"Wolffram et al. German Hospitalization Nowcast Hub official wis_national.csv (10 models; RKI = 382.94, Epiforecasts = 423.09)"
+w6-flusight,40,UGA_CEID-Walk,1.22,UGA_CEID-auto_AVG_LB,0.76,Google_SAI-FluEns,0.56,claude-fable-5-2,0.5263,beats_sota,CDC FluSight 2025-26 official Table 1 (40 competing teams)
+w3-geo-bench-bigearthnet,10,ResNet18-Rnd,0.5237,ResNet50-timm,0.573,TerraMind ViT Large (fine-tuned),0.74,gpt-6.2-astra,0.5278,beats_entry,GEO-Bench v1.0 official baseline_classification_results.csv (10 vision backbones)
+w8-geobench-eurosat-rgb,10,ResNet18-Rnd,0.6813,ResNet50-timm,0.8288,DINOv3 Web 7B with RGB task readout,0.97,gpt-6.2-astra,0.775,beats_entry,GEO-Bench v1.0 official baseline_classification_results.csv (10 vision backbones)
+w8-galaxy10-decals,40,ViT-B/32 (full fine-tune),0.8264,DINOv2-B (full fine-tune),0.848,Zoobot-pretrained ConvNeXt Base with full fine-tuning and seed 42,0.8968432919954904,claude-fable-5-2,0.65,below_entry,Le Lain & Lefevre Galaxy10 DECaLS official aggregate CSV (40 full-fine-tuned vision models)

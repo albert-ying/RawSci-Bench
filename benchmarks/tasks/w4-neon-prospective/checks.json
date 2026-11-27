@@ -1,0 +1,102 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "05d2c0d8dc1355f4650789710919ba7b411579d28f03af296da87a9b7d0ccb72",
+  "floor": {
+    "score": 2.209107675386851
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "detail": "specialist score is missing",
+      "status": "waived"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "6080fda915bcc666cab0d130cb409bd83a0074f48ab0913f0b23253c936cb7ee",
+  "max_estimated_tokens": 422.571,
+  "oracle": {
+    "score": 0.0
+  },
+  "prompts_sha256": "679e624e5d03dbed8381fed660bb30a578dfef23a419ddd643ad8f82d12d9d3c",
+  "records_sha256": "c947d4d44d4ae77b1688f55eddd2dc71a5764b338a19fea61e8a67a5eb6330f8",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/aquatics-targets.csv.gz",
+      "sha256": "7b7773240fed368dcd80b60c26b6b32a84fad6772eac16678458d06181d44714"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

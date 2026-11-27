@@ -1,0 +1,134 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "09ae870ef6d36bbe5faefb630ce929defa5f6eb0e234f14e7e8bfccaab102f85",
+  "floor": {
+    "score": 2.3809055532359005
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "detail": "specialist score is missing",
+      "status": "waived"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "df0f96eba937714617a4b5587dabc73764d8f701fffaba8b875be3353b5730b2",
+  "max_estimated_tokens": 423.143,
+  "oracle": {
+    "score": 0.0
+  },
+  "prompts_sha256": "d7aa8301291eaf2f8ed979b4c3fcd939c8afcb7f219d4cff88bf673c756035f0",
+  "records_sha256": "83c3ce85c8945c96de07bbb6a14f9a0549ca6bd31cfa2e3b6a539c1797e068cf",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/aquatics-targets.csv.gz",
+      "sha256": "7b7773240fed368dcd80b60c26b6b32a84fad6772eac16678458d06181d44714"
+    },
+    {
+      "path": "source/aquatics.html",
+      "sha256": "c46c608e545213eeb29e4b50a8a16f8326ba93972a4a4ba5432323230b3c8721"
+    },
+    {
+      "path": "source/cron-timing.html",
+      "sha256": "5f8180075aa299ccefc67b7738dcfe40102d7470187c0c05fe0753b9b4d2a11e"
+    },
+    {
+      "path": "source/crps-paper.pdf",
+      "sha256": "f2dbbad39fb136255f173673a00bce1a7579415f4f611ea8542a4a07ff868a37"
+    },
+    {
+      "path": "source/evaluation.html",
+      "sha256": "46cd1e7dc92a7d1cf15daea35c4193435ca27d70357bf4627a02ca004ea31306"
+    },
+    {
+      "path": "source/helpful.html",
+      "sha256": "c1ed05403ef054ebdf857e7adf372e18aa9dfe342b2105dafc44d7d10f4e6836"
+    },
+    {
+      "path": "source/neon-data-policy.html",
+      "sha256": "d8e669868ead858b9e0786936bb032a4277362def6f416c34e2723c753c7c952"
+    },
+    {
+      "path": "source/scores_sample_univ.R",
+      "sha256": "6e495487c911235e225a1e9abfeb2f3f882c0028b2986e4686ab7d1a765905d4"
+    },
+    {
+      "path": "source/targets.html",
+      "sha256": "8a46132ce6610c141b4526816172e8b194ba321bc3fee55ce9d48ab4024953a2"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "allow_missing_specialist": false,
+  "attachments_searched": [],
+  "card_sha256": "7835d0fa4c9fb615527d0c4c2defdc9633fad533b4c726fb893629d9cc03bd43",
+  "gates": {
+    "attachments": {
+      "status": "pass"
+    },
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_attachment_leaks": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "reproduction": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "a74f27d80181049f5395a572d0d0579251582c004757b6bf142f8de11fe1078d",
+  "max_estimated_tokens": 157.714,
+  "prompts_sha256": "d1c845c42126248c457b7730866f88477ff73a0c0ceea8a23bff51d6aa754f47",
+  "records_sha256": "27c82d5fafe0f68d310b759dd750867e8c02fe157003732537e3dcbf4e7308f1",
+  "seed": 20261125,
+  "source_files": [
+    {
+      "path": "source/test_labels.npy",
+      "sha256": "b4fd412d25a92b7f3d6d01ed063609627464fca4f52d66d6ce6c493cdf99d130"
+    },
+    {
+      "path": "source/pneumoniamnist_test_[AUC]0.949_[ACC]0.857@resnet50_28_1.csv",
+      "sha256": "ff1138ee99452b9ed19f6e62088c666be7fc2829821cbce3d45e1a27e0476974"
+    },
+    {
+      "path": "source/upstream-license",
+      "sha256": "efb6c96c8faf57e482d4704c9737a240a87af56ca3b6d4c58bd6b343efe933a6"
+    }
+  ],
+  "specialist": {
+    "on_sample": 0.9893333333333333
+  },
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

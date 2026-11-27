@@ -1,0 +1,126 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "597c3df664a9c9cd6f22b0a9beb90860413473225a30da16881552a6d65300dc",
+  "floor": {
+    "score": 0.6743272900000001
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "e98f43e1c762fec8e8482cb1576187c2201e516e929a7c841a27d018703caacf",
+  "max_estimated_tokens": 173.429,
+  "oracle": {
+    "score": 0.0
+  },
+  "prompts_sha256": "a92b222aca14383e7919c9a984549bf2fec04048cbe8590969bc4777ca8990a0",
+  "records_sha256": "c5fc803aca676584153288eceeaec1af591cf75e0288e28ac0e340fa521400c3",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/admet_group.zip",
+      "sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1"
+    },
+    {
+      "path": "source/dataverse-dataset.json",
+      "sha256": "a32cabefb85f655b3d49c70ea1eab997e4e6c579653bec3bac6198fccdb342c9"
+    },
+    {
+      "path": "source/data-page.html",
+      "sha256": "c47f082e01633b970be181140c27c48893f2aea8d83660db7bb23de91be79903"
+    },
+    {
+      "path": "source/leaderboard.html",
+      "sha256": "60ab03951ae8c67ea6404fcfc57cca5ab6fbbab7ab5fc7ea4bac84942defc02e"
+    },
+    {
+      "path": "source/tdc-evaluator.py",
+      "sha256": "608dee44a48bf6882db1da1ff816356b299d820ce72accdc02b36dc8eb5199a6"
+    },
+    {
+      "path": "source/tdc-metadata.py",
+      "sha256": "f169cd7464eb5e8ba4339015c65aaf614d52356c5ff42872b89821c278cc692c"
+    },
+    {
+      "path": "source/tdc-LICENSE",
+      "sha256": "72e5316186039779896dc7a9f19170478847195e97b9c5300aa25297c67a0773"
+    },
+    {
+      "path": "source/caliciboost-submission.ipynb",
+      "sha256": "c6f3c213dfaa809dbc915a54d74e6140762b15a88118c4c71cf6bd2b88fd8214"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "retrieved": "2026-11-25",
+  "licence": "Sarkisyan et al. source data: \u201cCC BY 4.0\u201d (Figshare record 3102154). TorchDrug scorer: \u201cApache License Version 2.0\u201d.",
+  "files": [
+    {
+      "path": "source/fluorescence.tar.gz",
+      "sha256": "20c9d114234a5136c4087920480e7fa2d586a653061f0cd141f626a984ede8bd",
+      "url": "https://s3.amazonaws.com/songlabdata/proteindata/data_pytorch/fluorescence.tar.gz",
+      "bytes": 1635678
+    },
+    {
+      "path": "source/peer-paper.html",
+      "sha256": "fcd50b2b4faa24fda4df77b018ba6d52dae4bb9c188d1537efae738d8b88e551",
+      "url": "https://arxiv.org/html/2206.02096",
+      "bytes": 346066
+    },
+    {
+      "path": "source/dataset-fluorescence.py",
+      "sha256": "d0ddc61c017a482253630301d09fc8cc5c4382c614fb5e901e1b7511fa62d687",
+      "url": "https://raw.githubusercontent.com/DeepGraphLearning/torchdrug/master/torchdrug/datasets/fluorescence.py",
+      "bytes": 1622
+    },
+    {
+      "path": "source/official-metric.py",
+      "sha256": "760f376d4125ab2cc9332c9e83b944d4464da51aea577d75266d9247aca81776",
+      "url": "https://raw.githubusercontent.com/DeepGraphLearning/torchdrug/master/torchdrug/metrics/metric.py",
+      "bytes": 13528
+    },
+    {
+      "path": "source/torchdrug-license.txt",
+      "sha256": "27ec53b99dec07b14569010783c34532976be12964fca6a9cc39831601b0c98b",
+      "url": "https://raw.githubusercontent.com/DeepGraphLearning/torchdrug/master/LICENSE",
+      "bytes": 11342
+    },
+    {
+      "path": "source/figshare-provenance.json",
+      "sha256": "2f39eea17e58e74467ba62ed85fb6252340c2469185afc7a286db413764769fa",
+      "url": "https://api.figshare.com/v2/articles/3102154",
+      "bytes": 13933
+    },
+    {
+      "path": "source/peer-leaderboard.html",
+      "sha256": "c42e0ef51a114c3e85eacd7f6ac624379109b745a47a9f7032452bbd4c4dc714",
+      "url": "https://torchprotein.ai/benchmark",
+      "bytes": 150359
+    },
+    {
+      "path": "source/protegnn.pdf",
+      "sha256": "3371bd0f49a2ddd7cf194a6b7f79f682d2cbe27e170dd49c9852016052f77ac2",
+      "url": "https://storage.googleapis.com/lacuna-pdfs-lunar-airport-385023/pdfs/33/71/3371bd0f49a2ddd7cf194a6b7f79f682d2cbe27e170dd49c9852016052f77ac2.pdf",
+      "bytes": 370650
+    }
+  ],
+  "archive_md5_verified": "d63d1d51ec8c20ff0d981e4cbd67457a",
+  "manual_source_review": {
+    "high_test": {
+      "2": "3.582764148712158",
+      "500": "3.6953542232513428"
+    },
+    "low_test": {
+      "0": "1.301031231880188",
+      "1": "1.3011890649795532"
+    },
+    "train_exclusion": [
+      0,
+      1
+    ],
+    "notes": "Confirmed log_fluorescence float32 scalar, source primary sequence length, and test mutation counts, including variable sequence length at test row 19."
+  },
+  "prepare_requirements": {
+    "lmdb": "1.7.5",
+    "numpy": "2.4.5"
+  }
+}

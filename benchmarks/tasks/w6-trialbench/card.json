@@ -1,0 +1,361 @@
+{
+  "id": "w6-trialbench",
+  "version": "1",
+  "title": "Phase I clinical trial duration",
+  "domain": "Health records and society",
+  "record_type": "trial",
+  "question": "forecast",
+  "source": {
+    "name": "TrialBench trial duration forecasting",
+    "url": "https://zenodo.org/records/15455785",
+    "data_url": "https://zenodo.org/records/15455785/files/trial-duration-forecasting.zip?download=1",
+    "licence": "Zenodo release licence cc-by-4.0. Creative Commons Attribution 4.0 permits you to ‘Share — copy and redistribute the material in any medium or format’ under its attribution terms.",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "files": [
+      {
+        "path": "source/duration.zip",
+        "sha256": "01d3ced72d6581245ff81827dd7bff1aaaca3ea79dc141f98ec1ed8f8b848065"
+      },
+      {
+        "path": "source/zenodo.json",
+        "sha256": "8869f547a23142623408977e3fe4ce19a38a7f68395fdcafbafcf33130719b06"
+      },
+      {
+        "path": "source/cc-by-4.0.html",
+        "sha256": "2c31f90b734f0e2dd5dc017737eb2094e133be99a188396659c9cdb3bd3d0625"
+      },
+      {
+        "path": "source/paper.html",
+        "sha256": "fdc66f35a14b416a21d0885fc8a3002ba19713e464fdae550fc04c88d5932ba6"
+      },
+      {
+        "path": "source/model_multi.py",
+        "sha256": "210455e7b10a2f25354f240d61146d6b55ec408025fc341d0fa3941e608911d1"
+      },
+      {
+        "path": "source/code-license.txt",
+        "sha256": "2b8b80fac093e691d236fdbc25f6e92624377d00081c3e316d6d8f1060cec54f"
+      },
+      {
+        "path": "source/tree.json",
+        "sha256": "a36b41bc478fac01976e37d051d9a7b9180e2ddd2fb6c546ccf9b42adb5a2604"
+      },
+      {
+        "path": "source/dataset.py",
+        "sha256": "f027675c1f9ade64489f9cec2a4173b4c902306e57853e88ec02442a130c081a"
+      },
+      {
+        "path": "source/dataset_utils.py",
+        "sha256": "3a603560876ad7a5fe6d731bb1bb5e0d63d145f370d5a1be6a596e540fb8b32e"
+      },
+      {
+        "path": "source/learn_multi_model.py",
+        "sha256": "df0726dde90724cf2cf0f63e7b77100ddfde02db3d8923dbda652a028e7f4aea"
+      }
+    ]
+  },
+  "track": "direct",
+  "unit": "One phase I clinical trial",
+  "context": "The observations describe a registered phase I clinical trial. Blank fields indicate missing values.",
+  "question_text": "How many years elapsed between the start and completion of this trial? Estimate the total duration in years.",
+  "observations": [
+    {
+      "name": "Active comparator arm number",
+      "kind": "text",
+      "column": "Active Comparator Arm Number"
+    },
+    {
+      "name": "Behavioral intervention number",
+      "kind": "text",
+      "column": "Behavioral intervention Number"
+    },
+    {
+      "name": "Biological intervention number",
+      "kind": "text",
+      "column": "Biological intervention Number"
+    },
+    {
+      "name": "Combination product intervention number",
+      "kind": "text",
+      "column": "Combination Product intervention Number"
+    },
+    {
+      "name": "Device intervention number",
+      "kind": "text",
+      "column": "Device intervention Number"
+    },
+    {
+      "name": "Diagnostic test intervention number",
+      "kind": "text",
+      "column": "Diagnostic Test intervention Number"
+    },
+    {
+      "name": "Dietary supplement intervention number",
+      "kind": "text",
+      "column": "Dietary Supplement intervention Number"
+    },
+    {
+      "name": "Drug intervention number",
+      "kind": "text",
+      "column": "Drug intervention Number"
+    },
+    {
+      "name": "Experimental arm number",
+      "kind": "text",
+      "column": "Experimental Arm Number"
+    },
+    {
+      "name": "Genetic intervention number",
+      "kind": "text",
+      "column": "Genetic intervention Number"
+    },
+    {
+      "name": "Maskingtype-care provider",
+      "kind": "text",
+      "column": "MaskingType-Care Provider"
+    },
+    {
+      "name": "Maskingtype-investigator",
+      "kind": "text",
+      "column": "MaskingType-Investigator"
+    },
+    {
+      "name": "Maskingtype-outcomes assessor",
+      "kind": "text",
+      "column": "MaskingType-Outcomes Assessor"
+    },
+    {
+      "name": "Maskingtype-participant",
+      "kind": "text",
+      "column": "MaskingType-Participant"
+    },
+    {
+      "name": "No intervention arm number",
+      "kind": "text",
+      "column": "No Intervention Arm Number"
+    },
+    {
+      "name": "Other arm number",
+      "kind": "text",
+      "column": "Other Arm Number"
+    },
+    {
+      "name": "Other intervention number",
+      "kind": "text",
+      "column": "Other intervention Number"
+    },
+    {
+      "name": "Placebo comparator arm number",
+      "kind": "text",
+      "column": "Placebo Comparator Arm Number"
+    },
+    {
+      "name": "Procedure intervention number",
+      "kind": "text",
+      "column": "Procedure intervention Number"
+    },
+    {
+      "name": "Radiation intervention number",
+      "kind": "text",
+      "column": "Radiation intervention Number"
+    },
+    {
+      "name": "Sham comparator arm number",
+      "kind": "text",
+      "column": "Sham Comparator Arm Number"
+    },
+    {
+      "name": "Brief summary",
+      "kind": "text",
+      "column": "brief_summary/textblock"
+    },
+    {
+      "name": "Study title",
+      "kind": "text",
+      "column": "brief_title"
+    },
+    {
+      "name": "Condition",
+      "kind": "text",
+      "column": "condition"
+    },
+    {
+      "name": "Condition MeSH terms",
+      "kind": "text",
+      "column": "condition_browse/mesh_term"
+    },
+    {
+      "name": "Eligibility criteria",
+      "kind": "text",
+      "column": "eligibility/criteria/textblock"
+    },
+    {
+      "name": "Eligibility gender",
+      "kind": "text",
+      "column": "eligibility/gender"
+    },
+    {
+      "name": "Eligibility healthy volunteers",
+      "kind": "text",
+      "column": "eligibility/healthy_volunteers"
+    },
+    {
+      "name": "Eligibility maximum age",
+      "kind": "text",
+      "column": "eligibility/maximum_age"
+    },
+    {
+      "name": "Eligibility minimum age",
+      "kind": "text",
+      "column": "eligibility/minimum_age"
+    },
+    {
+      "name": "Has expanded access",
+      "kind": "text",
+      "column": "has_expanded_access"
+    },
+    {
+      "name": "Condition ICD codes",
+      "kind": "text",
+      "column": "icdcode"
+    },
+    {
+      "name": "Intervention description",
+      "kind": "text",
+      "column": "intervention/description"
+    },
+    {
+      "name": "Intervention intervention name",
+      "kind": "text",
+      "column": "intervention/intervention_name"
+    },
+    {
+      "name": "Intervention MeSH terms",
+      "kind": "text",
+      "column": "intervention_browse/mesh_term"
+    },
+    {
+      "name": "Keyword",
+      "kind": "text",
+      "column": "keyword"
+    },
+    {
+      "name": "Location facility address city",
+      "kind": "text",
+      "column": "location/facility/address/city"
+    },
+    {
+      "name": "Number of arms",
+      "kind": "text",
+      "column": "number_of_arms"
+    },
+    {
+      "name": "Phase",
+      "kind": "text",
+      "column": "phase"
+    },
+    {
+      "name": "Responsible party responsible party type",
+      "kind": "text",
+      "column": "responsible_party/responsible_party_type"
+    },
+    {
+      "name": "Intervention SMILES",
+      "kind": "text",
+      "column": "smiless"
+    },
+    {
+      "name": "Sponsors lead sponsor agency class",
+      "kind": "text",
+      "column": "sponsors/lead_sponsor/agency_class"
+    },
+    {
+      "name": "Study design allocation",
+      "kind": "text",
+      "column": "study_design_info/allocation"
+    },
+    {
+      "name": "Study design intervention model",
+      "kind": "text",
+      "column": "study_design_info/intervention_model"
+    },
+    {
+      "name": "Study design intervention model description",
+      "kind": "text",
+      "column": "study_design_info/intervention_model_description"
+    },
+    {
+      "name": "Study design masking",
+      "kind": "text",
+      "column": "study_design_info/masking"
+    },
+    {
+      "name": "Study design masking description",
+      "kind": "text",
+      "column": "study_design_info/masking_description"
+    },
+    {
+      "name": "Number of masked roles",
+      "kind": "text",
+      "column": "study_design_info/masking_num"
+    },
+    {
+      "name": "Study design primary purpose",
+      "kind": "text",
+      "column": "study_design_info/primary_purpose"
+    },
+    {
+      "name": "Study type",
+      "kind": "text",
+      "column": "study_type"
+    }
+  ],
+  "target": {
+    "column": "duration_years",
+    "type": "number"
+  },
+  "metric": {
+    "id": "native",
+    "name": "Mean absolute error in years",
+    "direction": "lower",
+    "best": 0.0,
+    "missing": 0.0,
+    "scorer": {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scorer.py"
+      ],
+      "aggregation": "pooled",
+      "columns": [
+        "training_median_years"
+      ]
+    }
+  },
+  "split": {
+    "kind": "official",
+    "description": "The released phase I clinical trial duration holdout.",
+    "test_units_total": 3016,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "specialist": {
+      "name": "TrialBench multimodal model",
+      "score": 0.8334,
+      "locator": "Chen et al., Table 6, trial duration prediction, Phase I, MAE column",
+      "snippet": "0.8334 ± 0.0133",
+      "url": "https://arxiv.org/html/2407.00631#Sx5.T6"
+    },
+    "floor": {
+      "kind": "Phase I training median in years",
+      "answers": {
+        "strategy": "constant",
+        "value": 0.8164383561643835
+      }
+    },
+    "human": null
+  },
+  "comparability": "Trial duration is first in the abstract and phase I is first in the task table. The 40-trial sample comes from the official phase I holdout, with feature and target files that match the authors' public code repository byte for byte. Table 6 reports 0.8334 MAE for the full phase I evaluation. Per-trial predictions are unavailable, and the public regression loader does not select the year column before converting its outcome table to a scalar list, so the published result remains unreproduced. The adapter takes the year field, as defined in the paper, and calls the same scikit-learn MAE function as the official evaluator. All released observation fields other than the registry join key are retained. The source snapshot may include descriptions written after initiation. Both views use the same 40 trial records. Missing or invalid answers receive the official phase I training median before scoring. A comparable direct run requires all 40 units to be scored without tool-use exclusions. The converted prompts may be redistributed under the Zenodo deposit's CC BY 4.0 terms with attribution and a description of the changes. Third-party material retains its own rights."
+}

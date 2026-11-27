@@ -1,0 +1,96 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "372d0507cd2098dfe7415d710334b87ce4eaca6f1b226d8754ddf7a1b4996695",
+  "floor": {
+    "score": 0.175
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "aaa9e3ec027e09d2b232f8f3f9ce36dbd7b46353a5d79d9c3d6e45ba1bbd3e1c",
+  "max_estimated_tokens": 5342.571,
+  "prompts_sha256": "58165af5653e4b2d250354806115c56d5f2ac0c41a549a76165ae68dace7d600",
+  "records_sha256": "937d3696f06e031ca7c773990690239265150b8d556e269be5af85f805211c51",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/uci-har.zip",
+      "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
+    },
+    {
+      "path": "source/light-ptnet.pdf",
+      "sha256": "914fb9f6456e97e296b857d11c9e2ff3beabb3aeeb079cd1a6c41fb02c8e2b72"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

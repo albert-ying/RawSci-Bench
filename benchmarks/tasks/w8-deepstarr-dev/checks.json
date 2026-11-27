@@ -1,0 +1,127 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "65cb645df3924f21861d063604e80e8829b383f0aac4fe28ca03943c491c3940",
+  "floor": {
+    "score": 0.0
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "oracle": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "reproduction": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "fd0fbdbe8d16ef4f55c4298cd59cdf3c760ee3037ea4553c95626dc6b4dd08b9",
+  "max_estimated_tokens": 216.0,
+  "oracle": {
+    "score": 1.0
+  },
+  "prompts_sha256": "448c6fcd97a242cfd3ceec1da643186e006238892dcca0ba353e8f1d0b7c9d86",
+  "records_sha256": "16072750bd6239f263e02a5d6b5f5338638b21de466e6072f82eece1e94a7cb9",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/deepstarr-test.fa",
+      "sha256": "98f7c7861eddcde2f7725282fe0ae3b75782f909dc342dc243fd81d1a6b17d06"
+    },
+    {
+      "path": "source/deepstarr-test.txt",
+      "sha256": "93bb0adb31680fcdbb9c522def6ea46f8fe2fd144532d82e407b08ce81edf878"
+    },
+    {
+      "path": "source/deepstarr-meta.json",
+      "sha256": "c1662fbd0e2b07a7097f39f8155185c7c21043b0922893f5a1e945cc814972f5"
+    },
+    {
+      "path": "source/deepstarr-training.ipynb",
+      "sha256": "465f095d7877d8295f97b7c5ddebcb4aaa74b7b0d5fcf5e8bf3bd40d71ff7934"
+    },
+    {
+      "path": "source/deepstarr-code.tar.gz",
+      "sha256": "1520210b2ed0cb75eb78b28b4d74de50de64ede43bdc69f986ec5a03ddf86a74"
+    },
+    {
+      "path": "source/deepstarr-predictions-complete.tsv",
+      "sha256": "cbcd56a7e02faf89df431aa0f56529ad2abf7e47d695bf533ae078a4929fba6c"
+    }
+  ],
+  "specialist": {
+    "on_sample": 0.5875501468983058
+  },
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

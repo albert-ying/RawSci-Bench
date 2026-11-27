@@ -1,0 +1,281 @@
+{
+  "notes": "Verified multi-tier published domain-specialist comparators (entry-level/weakest published domain model and median/standard published domain model on the exact same split and metric, excluding dummy/random floors and unadapted linear probes where full fine-tuned tables exist). SOTA specialist comes from specialists_strongest.json / card.json.",
+  "tests": {
+    "w8-proteingym-substitutions": {
+      "n_published": 97,
+      "entry": {"name": "ProtGPT2", "score": 0.1978},
+      "median": {"name": "ESM-1v (ensemble)", "score": 0.4280},
+      "source": "ProteinGym v1.3 official DMS substitutions CSV (assay-spearman.csv, 97 protein models)"
+    },
+    "w9-proteingym-clinical": {
+      "n_published": 13,
+      "entry": {"name": "LRT", "score": 0.805},
+      "median": {"name": "SIFT", "score": 0.878},
+      "source": "ProteinGym v1.3 official clinical substitutions AUC CSV (13 clinical predictors)"
+    },
+    "w4-tu-next-residue": {
+      "n_published": 8,
+      "entry": {"name": "Prot-xLSTM 102M", "score": 0.1287},
+      "median": {"name": "ProtGPT3-1.3B", "score": 0.2231},
+      "source": "Tu & Chen plm_summary.tsv (8 prefix-conditioned protein LMs)"
+    },
+    "care-enzyme-class": {
+      "n_published": 3,
+      "entry": {"name": "BLASTp", "score": 0.514},
+      "median": {"name": "CLEAN", "score": 0.551},
+      "source": "CARE benchmark (arXiv:2406.15669v2)"
+    },
+    "w8-cafa3-mfo-nk": {
+      "n_published": 129,
+      "entry": {"name": "CAFA3 P25 method (M081)", "score": 0.228},
+      "median": {"name": "CAFA3 median method (M065)", "score": 0.452},
+      "source": "CAFA3 official MFO NK F1-max sheet (129 competing methods; BLAST BB7U = 0.416)"
+    },
+    "w6-tape": {
+      "n_published": 8,
+      "entry": {"name": "One-hot baseline (TAPE)", "score": 0.690},
+      "median": {"name": "Pretrained Transformer / UniRep", "score": 0.730},
+      "source": "TAPE benchmark (arXiv:1906.08230, Table 4 CB513 Q3)"
+    },
+    "w8-bernett-human-ppi": {
+      "n_published": 6,
+      "entry": {"name": "Richoux (leakage-free)", "score": 0.530},
+      "median": null,
+      "source": "Bernett et al., Briefings in Bioinformatics 2024 (Gold Standard human PPI)"
+    },
+    "w8-flip-meltome-mixed": {
+      "n_published": 5,
+      "entry": {"name": "CNN (one-hot)", "score": 0.340},
+      "median": {"name": "ESM-1v (per-AA)", "score": 0.650},
+      "source": "FLIP benchmark (Dallago et al. 2021, Meltome Mixed Spearman)"
+    },
+    "w6-peer": {
+      "n_published": 19,
+      "entry": {"name": "ProtBert (fixed)", "score": 0.339},
+      "median": {"name": "ResNet", "score": 0.636},
+      "source": "PEER official Fluorescence leaderboard (19 protein models; LSTM = 0.494, ESM-1b fixed = 0.430)"
+    },
+    "w8-archiveii-full": {
+      "n_published": 10,
+      "entry": {"name": "RNAStructure", "score": 0.573},
+      "median": {"name": "CONTRAfold", "score": 0.617},
+      "source": "BPfold Nature Communications 2025 ArchiveII table (Vienna RNAfold = 0.577, EternaFold = 0.599)"
+    },
+    "w6-eternabench": {
+      "n_published": 34,
+      "entry": {"name": "CROSS", "score": 0.3986},
+      "median": {"name": "RNAsoft_99", "score": 0.6812},
+      "source": "EternaBench Cloud Lab Round 1 official CSV (34 RNA packages; SPOT-RNA = 0.5637)"
+    },
+    "genomic-benchmarks-mouse-enhancers": {
+      "n_published": 2,
+      "entry": {"name": "PyTorch CNN", "score": 0.690},
+      "median": null,
+      "source": "Genomic Benchmarks (Gresova et al., BMC Genomic Data 2023)"
+    },
+    "w6-gue": {
+      "n_published": 10,
+      "entry": {"name": "HyenaDNA", "score": 0.3695},
+      "median": {"name": "DNABERT-2", "score": 0.6937},
+      "source": "DNABERT-2 (arXiv:2306.15006, Tables 2-3 GUE prom_core_all MCC)"
+    },
+    "w8-jarvis-dft": {
+      "n_published": 16,
+      "entry": {"name": "CFID-Chem", "score": 0.2226},
+      "median": {"name": "CGCNN (kgcnn)", "score": 0.0551},
+      "source": "NIST JARVIS-DFT formation energy leaderboard (16 models; Matminer RF = 0.0960)"
+    },
+    "matbench-bulk-modulus": {
+      "n_published": 18,
+      "entry": {"name": "RF-SCM/Magpie", "score": 0.0820},
+      "median": {"name": "AMMExpress v2020", "score": 0.0647},
+      "source": "Matbench v0.1 matbench_log_kvrh official leaderboard (18 models; AlchemBERT = 0.0765)"
+    },
+    "matbench-discovery-stability": {
+      "n_published": 25,
+      "entry": {"name": "Voronoi RF", "score": 0.333},
+      "median": {"name": "M3GNet", "score": 0.569},
+      "source": "Matbench Discovery official GitHub YAMLs (25 models; BOWSR = 0.424, CGCNN = 0.507, CHGNet = 0.613)"
+    },
+    "w5-protein-proteinshake": {
+      "n_published": 4,
+      "entry": {"name": "Voxel (3D CNN)", "score": 0.643},
+      "median": {"name": "Graph (GNN)", "score": 0.790},
+      "source": "ProteinShake NeurIPS 2023 (PointNet++ = 0.712)"
+    },
+    "w6-nmrarena": {
+      "n_published": 4,
+      "entry": {"name": "NMRMind", "score": 0.0667},
+      "median": {"name": "BLIND", "score": 0.4190},
+      "source": "NMRArena official 105-molecule benchmark (4 specialized NMR models; NMR-Solver = 0.1810)"
+    },
+    "w3-massspecgym": {
+      "n_published": 7,
+      "entry": {"name": "MADGEN", "score": 0.0131},
+      "median": {"name": "DiffMS", "score": 0.0230},
+      "source": "DualLGD (arXiv:2605.07048, Table 1 MassSpecGym de novo top-1; Spec2Mol/MIST = 0.000)"
+    },
+    "w8-nine-species-yeast": {
+      "n_published": 6,
+      "entry": {"name": "DeepNovo", "score": 0.370},
+      "median": {"name": "PointNovo", "score": 0.460},
+      "source": "PrimeNovo Nature Communications 2025 Nine-Species yeast table (PepNet = 0.430, Casanovo = 0.530)"
+    },
+    "w6-rxnmapper-v2": {
+      "n_published": 4,
+      "entry": {"name": "RXNMapper v1", "score": 0.8642},
+      "median": {"name": "RXNMapper-P", "score": 0.8823},
+      "source": "RXNMapper-v2 Golden evaluation (PMC13678721, Table 1)"
+    },
+    "w8-uspto-50k": {
+      "n_published": 6,
+      "entry": {"name": "SCROP", "score": 0.437},
+      "median": {"name": "Graph2SMILES (D-GCN)", "score": 0.529},
+      "source": "Graph2SMILES (arXiv:2110.09681, Table 3 USPTO-50K unknown class; RetroPrime = 0.441, G2Gs = 0.489)"
+    },
+    "w8-uspto-mit": {
+      "n_published": 5,
+      "entry": {"name": "Molecular Transformer", "score": 0.886},
+      "median": {"name": "Graph2SMILES", "score": 0.903},
+      "source": "Graph2SMILES (arXiv:2110.09681, Table 2 USPTO-MIT Mixed; Augmented Transformer = 0.906)"
+    },
+    "w6-tdc-caco2": {
+      "n_published": 22,
+      "entry": {"name": "GCN", "score": 0.599},
+      "median": {"name": "Chemprop-RDKit", "score": 0.330},
+      "source": "TDC ADMET Caco2_Wang official leaderboard (22 models; AttrMasking = 0.546, NeuralFP = 0.530)"
+    },
+    "w9-tdc-lipophilicity": {
+      "n_published": 21,
+      "entry": {"name": "CNN (DeepPurpose)", "score": 0.743},
+      "median": {"name": "GCN", "score": 0.541},
+      "source": "TDC ADMET Lipophilicity_AstraZeneca official leaderboard (21 models; Morgan+MLP = 0.701)"
+    },
+    "w9-tdc-ames": {
+      "n_published": 20,
+      "entry": {"name": "Basic ML", "score": 0.716},
+      "median": {"name": "AttrMasking", "score": 0.842},
+      "source": "TDC ADMET AMES official leaderboard (20 models; CNN DeepPurpose = 0.776)"
+    },
+    "w9-tdc-herg": {
+      "n_published": 20,
+      "entry": {"name": "Basic ML", "score": 0.715},
+      "median": {"name": "AttrMasking", "score": 0.778},
+      "source": "TDC ADMET hERG official leaderboard (20 models; Chemprop = 0.721, NeuralFP = 0.722)"
+    },
+    "w6-moleculeace-ar": {
+      "n_published": 24,
+      "entry": {"name": "AttentiveFP (AFP+GRAPH)", "score": 1.2745},
+      "median": {"name": "GAT+GRAPH", "score": 1.0424},
+      "source": "MoleculeACE CHEMBL1871_Ki official results CSV (24 QSAR/GNN models; KNN+ECFP = 0.8170)"
+    },
+    "w6-scgpt-hpancreas": {
+      "n_published": 8,
+      "entry": {"name": "scFoundation", "score": 0.960},
+      "median": {"name": "scGPT", "score": 0.971},
+      "source": "ScDiVa Table 4 cell-type annotation accuracy (8 single-cell foundation models)"
+    },
+    "w8-scgpt-ms": {
+      "n_published": 8,
+      "entry": {"name": "GeneMamba", "score": 0.683},
+      "median": {"name": "UCE", "score": 0.818},
+      "source": "ScDiVa Table 4 cell-type annotation accuracy (8 single-cell foundation models; GeneFormer = 0.765)"
+    },
+    "w8-scgpt-myeloid": {
+      "n_published": 8,
+      "entry": {"name": "scGPT", "score": 0.634},
+      "median": {"name": "UCE", "score": 0.648},
+      "source": "ScDiVa Table 4 cell-type annotation accuracy (8 single-cell foundation models)"
+    },
+    "w9-medmnist-blood": {
+      "n_published": 7,
+      "entry": {"name": "auto-sklearn", "score": 0.878},
+      "median": {"name": "ResNet-18 (28x28)", "score": 0.958},
+      "source": "MedMNIST v2 official benchmark table (medmnist.com, 7 baselines)"
+    },
+    "w3-pathmnist": {
+      "n_published": 7,
+      "entry": {"name": "auto-sklearn", "score": 0.934},
+      "median": {"name": "ResNet-18 (28x28)", "score": 0.983},
+      "source": "MedMNIST v2 official benchmark table (medmnist.com, 7 baselines; AutoKeras = 0.959)"
+    },
+    "w9-medmnist-organa": {
+      "n_published": 7,
+      "entry": {"name": "auto-sklearn", "score": 0.762},
+      "median": {"name": "AutoKeras", "score": 0.905},
+      "source": "MedMNIST v2 official benchmark table (medmnist.com, 7 baselines)"
+    },
+    "w9-medmnist-pneumonia": {
+      "n_published": 7,
+      "entry": {"name": "auto-sklearn", "score": 0.942},
+      "median": {"name": "AutoKeras", "score": 0.947},
+      "source": "MedMNIST v2 official benchmark table (medmnist.com, 7 baselines)"
+    },
+    "w6-ptb-xl": {
+      "n_published": 7,
+      "entry": {"name": "Wavelet+NN", "score": 0.874},
+      "median": {"name": "BiLSTM", "score": 0.921},
+      "source": "Strodthoff et al. 2020 (arXiv:2004.13701, Table 1 PTB-XL superdiagnostic macro AUROC)"
+    },
+    "w6-neuro-sleep-edf20": {
+      "n_published": 7,
+      "entry": {"name": "DeepSleepNet", "score": 0.820},
+      "median": {"name": "TinySleepNet", "score": 0.854},
+      "source": "LGFNet (arXiv:2607.25197v2, Sleep-EDF20 table; AttnSleep = 0.844)"
+    },
+    "w8-bci-iv-2a": {
+      "n_published": 4,
+      "entry": {"name": "ShallowConvNet", "score": 0.6752},
+      "median": {"name": "ATCNet", "score": 0.8110},
+      "source": "DMB-EDN (Frontiers in Neuroscience 2026, BCI-IV-2a table; EEGNet = 0.6875)"
+    },
+    "w5-neuro-bci2b": {
+      "n_published": 5,
+      "entry": {"name": "FBCSP", "score": 0.678},
+      "median": {"name": "EEGNet", "score": 0.756},
+      "source": "BCI-IV-2b published benchmarks (ShallowConvNet = 0.684, DeepConvNet = 0.731)"
+    },
+    "w8-physionet-2012-mortality": {
+      "n_published": 11,
+      "entry": {"name": "SAPS-I clinical score", "score": 0.3125},
+      "median": {"name": "Challenge top-10 median (Xia et al.)", "score": 0.4923},
+      "source": "PhysioNet/CinC Challenge 2012 official Event 1 top-scores table (#10 Bera & Nayak = 0.4513)"
+    },
+    "monash-m1-yearly": {
+      "n_published": 9,
+      "entry": {"name": "Transformer", "score": 5.519},
+      "median": {"name": "Theta", "score": 4.191},
+      "source": "Monash Time Series Forecasting Archive (forecastingdata.org; SES = 4.938, DeepAR = 4.355, ETS = 3.499)"
+    },
+    "g4-german-covid-nowcast": {
+      "n_published": 10,
+      "entry": {"name": "SZ nowcast model", "score": 521.69},
+      "median": {"name": "MedianEnsemble", "score": 319.91},
+      "source": "Wolffram et al. German Hospitalization Nowcast Hub official wis_national.csv (10 models; RKI = 382.94, Epiforecasts = 423.09)"
+    },
+    "w6-flusight": {
+      "n_published": 40,
+      "entry": {"name": "UGA_CEID-Walk", "score": 1.220},
+      "median": {"name": "UGA_CEID-auto_AVG_LB", "score": 0.760},
+      "source": "CDC FluSight 2025-26 official Table 1 (40 competing teams)"
+    },
+    "w3-geo-bench-bigearthnet": {
+      "n_published": 10,
+      "entry": {"name": "ResNet18-Rnd", "score": 0.5237},
+      "median": {"name": "ResNet50-timm", "score": 0.5730},
+      "source": "GEO-Bench v1.0 official baseline_classification_results.csv (10 vision backbones)"
+    },
+    "w8-geobench-eurosat-rgb": {
+      "n_published": 10,
+      "entry": {"name": "ResNet18-Rnd", "score": 0.6813},
+      "median": {"name": "ResNet50-timm", "score": 0.8288},
+      "source": "GEO-Bench v1.0 official baseline_classification_results.csv (10 vision backbones)"
+    },
+    "w8-galaxy10-decals": {
+      "n_published": 40,
+      "entry": {"name": "ViT-B/32 (full fine-tune)", "score": 0.8264},
+      "median": {"name": "DINOv2-B (full fine-tune)", "score": 0.8480},
+      "source": "Le Lain & Lefevre Galaxy10 DECaLS official aggregate CSV (40 full-fine-tuned vision models)"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "source/uci-har.zip",
+    "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+    "bytes": 61005872,
+    "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "retrieved": "2026-11-25",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+  },
+  {
+    "path": "source/light-ptnet.pdf",
+    "url": "https://researchmgt.monash.edu/ws/files/744598032/730838477-oa.pdf",
+    "bytes": 1455670,
+    "sha256": "914fb9f6456e97e296b857d11c9e2ff3beabb3aeeb079cd1a6c41fb02c8e2b72",
+    "retrieved": "2026-11-25",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "ace8a27b853fec3cc3934636120ad228e3f3b1f960906766fc81815b22181117",
+  "gates": {
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "1ac139614d48c318c7e6362bbcb6968532611e27dfd5105b86ffb20600d2f660",
+  "max_estimated_tokens": 191.714,
+  "prompts_sha256": "c4ba91457a28b6b4294a6a1bad50fd5d7a80dce52071f46e98967ec5745a20b6",
+  "records_sha256": "8439196bacc62756b6e03efdff978fc5ec33c1ac2673d99ddc21b8396a94ae61",
+  "seed": 20261125,
+  "source_files": [
+    {
+      "path": "source/admet_group.zip",
+      "sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1"
+    },
+    {
+      "path": "source/tdc-LICENSE",
+      "sha256": "72e5316186039779896dc7a9f19170478847195e97b9c5300aa25297c67a0773"
+    }
+  ],
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}

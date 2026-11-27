@@ -1,0 +1,261 @@
+{
+  "id": "w6-flusight",
+  "title": "Probabilistic forecasts of weekly influenza admissions",
+  "version": "1",
+  "domain": "Health records and society",
+  "record_type": "epidemiology",
+  "question": "forecast",
+  "source": {
+    "name": "CDC FluSight 2025–2026 hospital admissions evaluation",
+    "url": "https://www.cdc.gov/flu-forecasting/evaluation/2025-2026-report.html",
+    "data_url": "https://github.com/cdcepi/FluSight-forecast-hub/tree/v1.2.0",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "licence": "NHSN observations: \"Public Domain U.S. Government\". Hub code: \"MIT License\". Google_SAI-FluEns and FluSight-baseline predictions: \"CC-BY-4.0\".",
+    "files": [
+      {
+        "path": "source/flusight-v1.2.0.tar.gz",
+        "sha256": "15824e96425e1f94b3793058394fab35ba6c17201695ac3a7da62ad789981849"
+      },
+      {
+        "path": "source/flu-truth-2026-07-01.csv",
+        "sha256": "35d93cdb12dbb7a091d576e0d5b8b239138aebf1f686268a9f0200d73c90509c"
+      },
+      {
+        "path": "source/flu-table1.csv",
+        "sha256": "3d876097832cfe7a09f6ea4442133085f1ba36e2c507a3ee429145693726756d"
+      },
+      {
+        "path": "source/flusight-report.html",
+        "sha256": "662e5ca7f492169159355b00fdc3ccba91d1ac1c53c41657cba39be5757d397c"
+      },
+      {
+        "path": "source/flu-config.json",
+        "sha256": "9b248d5d9a3b0a84333b6ef42a9e25fc0cb9bcd14ba237bce59c2017cf204f6b"
+      },
+      {
+        "path": "source/flu-target-readme.txt",
+        "sha256": "4ecb117623fcc047b3adb982bd1d3d1d1664cfd2671e0e1efd94c86add5a24ee"
+      },
+      {
+        "path": "source/flu-license.txt",
+        "sha256": "3001f9164af0738c1e991135e94c813c38b8e509b55326eba35b70ed9b79617c"
+      },
+      {
+        "path": "source/flu-nhsn-metadata.json",
+        "sha256": "5110f4347e4b7bedbf86e3c0bbbb8532ffdc50d21c7eb8ee6c2e9f159e8630a9"
+      },
+      {
+        "path": "source/flu-specialist-metadata.yml",
+        "sha256": "1be1616276a5517540042e690b1a0b5db6566c261cb1cbdcb3237bfeb611055e"
+      },
+      {
+        "path": "source/flu-baseline-metadata.yml",
+        "sha256": "8b4cd15b47056d4cde53de7dd35d9eff42aa6e6273bbdab8df92be518d212853"
+      },
+      {
+        "path": "source/scoringutils-2.3.0.tgz",
+        "sha256": "be5350f44d98442cda66fae0cc17e8cad28966641bda221eaca1bb76dfa5e467"
+      },
+      {
+        "path": "source/scoringrules-1.1.3.tgz",
+        "sha256": "71321c7c3d8aff11f7639423c672c7ff2e85c6f261b0220c395dbb42b2fd3129"
+      },
+      {
+        "path": "source/flu-may-report.html",
+        "sha256": "afa5b385121ef7079015f6b80295237ee7cbd8e8387421ea04d5f83ada23fbbc"
+      },
+      {
+        "path": "source/history-03a4b1192c787c7f7b4fa9bafc7bbc3ec2a140c2.csv",
+        "sha256": "b1dd3e423bf5887334eacbaab51b9d1df49102d6abd269a0d7adea47327ff397"
+      },
+      {
+        "path": "source/history-137c686ff549f9c4555169649161062d56507944.csv",
+        "sha256": "e7eadbbf8f86384c81ebd338b5c55f29300c55733183448ee71e4abc32e01098"
+      },
+      {
+        "path": "source/history-2ce19133ac5f69c8346d1b0d2f096a5476e648ba.csv",
+        "sha256": "b203cbdd7255b35ae2346331e9bb7d32f3a07421c7117d9bf661d583cbbedd00"
+      },
+      {
+        "path": "source/history-4cb6d587070226a55b9a2ca0e4183fc7ff460556.csv",
+        "sha256": "5a94e32f698afb82d5c1bfbba5ba53d03a4cc064c3f96616161318c4b8afcd2e"
+      },
+      {
+        "path": "source/history-569f578af246017a009dee647f63da29ef46f691.csv",
+        "sha256": "6f5568795d7b423449bc313aa50e2e0ec7b2537c632d71646de6f6859f7303d6"
+      },
+      {
+        "path": "source/history-6c25e693bb1c28e7aff1f4dd0f0f773b8471ff4f.csv",
+        "sha256": "2b94797a483025ad46aedaf9b9d6e9af7f1bfcd671ab3e6ae2cdcf0918f155f1"
+      },
+      {
+        "path": "source/history-6e0760a2f85d9f8ce219671018646fd0221c75a5.csv",
+        "sha256": "ea4d72a2aefc81b17bd47daace9fd588bb0747c7e23cb7ffde0b2430379bdb49"
+      },
+      {
+        "path": "source/history-7e4db64792a200d70034ef0cb9e53a3d49344880.csv",
+        "sha256": "c79eeffbb467d64026fe65df6af4d507e06de2df3816fbf0144c159f2c8138cf"
+      },
+      {
+        "path": "source/history-823fb76fcea1ca41697f9d3424694daf64504f93.csv",
+        "sha256": "d2115a6bae2b65823f0255a666ebf0817ee47c59e92e0553aa6049e2d6259935"
+      },
+      {
+        "path": "source/history-8c37bf9d79d8d4c3509ff3d8578ea11ebd1a1875.csv",
+        "sha256": "a25120d2776db37c29d6ecee05d88fd0d40651f41b9cf6229dd49a6c31176096"
+      },
+      {
+        "path": "source/history-a7970ad1f4babbe16c785e8921f2d3a582a6dd3d.csv",
+        "sha256": "00da96ead4411aa5b1a8170adeae397e703c0366453ce0cb38d82344c5b2c91e"
+      },
+      {
+        "path": "source/history-b6f00528478b282a46bdc987761db10d7b15b924.csv",
+        "sha256": "67e4c3f7dac6bc56c7313c9bdb94d10b35a6bab6e7711c6823126b704042eb15"
+      },
+      {
+        "path": "source/history-bae766bc3d063a1508088782ddd8f33bfa68f6a8.csv",
+        "sha256": "b9a1e5097ec39d22f73a361f122eee97c73919e058add80325260e8728f0ef08"
+      },
+      {
+        "path": "source/history-bd7a7a08f9dc5c0cec6261dadad3594ab3b87769.csv",
+        "sha256": "f9ea581bce0f44a1bf7f21b88d706454da167f845f372f820c8893d9f24548bc"
+      },
+      {
+        "path": "source/history-c8885ffd8cf77b33b057871af727340a04753e07.csv",
+        "sha256": "8359830129d4d90226a970c5da0a88f2c35ec8acf756a7007ff2344b1de21eae"
+      },
+      {
+        "path": "source/history-ce91b1535658b81b5388ca6c1d574e9c30c5b2b6.csv",
+        "sha256": "b962ad4493648850afa205facb81ab8a3826006a206242a168fbc6695b403538"
+      },
+      {
+        "path": "source/history-d5962cc8c986965e8fee621575b08c99bdb919ee.csv",
+        "sha256": "30b4352448349aea4573f6c405d319fe2256474ded5eeacc47266a18a4784e14"
+      },
+      {
+        "path": "source/history-d9a433d7a456047b0d4cedccafd92e4f928d76cd.csv",
+        "sha256": "2bda72413e9660c47926cfe049714d8b857a6502111a7bab250d6179865fce84"
+      },
+      {
+        "path": "source/history-f696cda50959db38599a9ff614201c86eb7df84d.csv",
+        "sha256": "3efba5b93fedf706e13287e9b3dd02ce5d4c84dd60e12c66177b09e7e3c05478"
+      },
+      {
+        "path": "source/history-f73d8360e8277ff1404db556b0329b3155ef6b8e.csv",
+        "sha256": "2ef535f1c2280fb1c3a693006cbea1e1f7c0b873847bc0f87a8cfbfc41922ff4"
+      },
+      {
+        "path": "source/history-fb0c4989777608ec6441cf82bde33bc6e5eb9c0c.csv",
+        "sha256": "bc4cbf680d6d5367bbda5e4feddc13de04dd5ce7c44d25b1bc5cb163a99d12e3"
+      },
+      {
+        "path": "source/flu-recomputed-table1.csv",
+        "sha256": "57b9ac71c38a141df9a20f5bf766589f98ab27a59c862a2ab2f12b7bddcfb084"
+      },
+      {
+        "path": "source/flu-season-commit-index.json",
+        "sha256": "878d0af4fc8a3687315c520456871ae97b68dc03829414c2a32d475420a464b3"
+      },
+      {
+        "path": "source/cohort.json",
+        "sha256": "f6a89257739985dbcde044b4f98efbe9b569a81aecf109ad4dacaa6a354a517b"
+      },
+      {
+        "path": "source/manifest.json",
+        "sha256": "b4a86a3adee72d829332eea67671a020a906b0a00b2c93d559ffa51e00dc8b40"
+      }
+    ]
+  },
+  "unit": "One weekly influenza admissions forecast for a single US jurisdiction",
+  "context": "The record gives the last 26 weekly counts of new laboratory-confirmed influenza hospital admissions available at the submission deadline. Each line gives a Saturday week-ending date and its count. Recent surveillance counts may be revised.",
+  "question_text": "What are the predictive quantiles for the number of influenza hospital admissions in the week being forecast?",
+  "observations": [
+    {
+      "name": "Jurisdiction",
+      "kind": "value",
+      "column": "jurisdiction"
+    },
+    {
+      "name": "Forecast reference Saturday",
+      "kind": "value",
+      "column": "reference"
+    },
+    {
+      "name": "Week ending",
+      "kind": "value",
+      "column": "forecast_week"
+    },
+    {
+      "name": "Weeks after the reference Saturday",
+      "kind": "value",
+      "column": "lead_weeks"
+    },
+    {
+      "name": "Observation release date",
+      "kind": "value",
+      "column": "release_date"
+    },
+    {
+      "name": "Weekly influenza admissions",
+      "kind": "text",
+      "column": "history"
+    }
+  ],
+  "target": {
+    "column": "key_quantiles",
+    "type": "structured",
+    "format": "json",
+    "instructions": "Return a JSON array of 23 nonnegative, nondecreasing admission counts in this quantile order: 0.01, 0.025, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.975, 0.99.",
+    "max_chars": 8192
+  },
+  "metric": {
+    "id": "native",
+    "name": "Relative weighted interval score on log-transformed admissions",
+    "direction": "lower",
+    "best": 0.0,
+    "missing": 1.0,
+    "scorer": {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scorer.py"
+      ],
+      "aggregation": "pooled",
+      "columns": [
+        "baseline_quantiles",
+        "peer_wis"
+      ],
+      "bootstrap": 200
+    }
+  },
+  "split": {
+    "kind": "official",
+    "description": "The 2025–2026 CDC hospital admissions evaluation grid for 50 states and Washington DC, 27 weeks and 0–3 week horizons. Admissions outcomes use the July 1 release.",
+    "test_units_total": 5508,
+    "sample": 40,
+    "seed": 20261123
+  },
+  "bars": {
+    "floor": {
+      "kind": "Released FluSight persistence forecast with empirical uncertainty",
+      "score": 1.0,
+      "answers": {
+        "strategy": "column",
+        "column": "baseline_quantiles"
+      }
+    },
+    "human": null,
+    "specialist": {
+      "name": "Google_SAI-FluEns",
+      "score": 0.56,
+      "locator": "CDC 2025–2026 evaluation, Table 1, Google_SAI-FluEns row, Relative WIS column",
+      "snippet": "Google_SAI-FluEns (ENS, AI/ML, MECH, STAT) | 0.56",
+      "url": "https://www.cdc.gov/flu-forecasting/evaluation/2025-2026-report.html#anchor_06438",
+      "predictions_column": "specialist_quantiles",
+      "tolerance": 0.005
+    }
+  },
+  "track": "direct",
+  "comparability": "The first task in the CDC report forecasts incident influenza hospital admissions. The direct inputs are the 26 most recent weekly counts in the last archived hospital admissions update by each Wednesday submission deadline. The released specialist could also use influenza-like illness and population data. The season specialist score reproduces to two decimals with scoringutils 2.3.0 and the July 1 truth snapshot. On the 40-unit sample, each scoring call uses the same 39 peer forecasts and hub baseline. Missing peer submissions and missing or invalid evaluated forecasts take the released hub baseline for that target, keeping all 40 units in the score. The published season score uses pair-specific available targets. The sampled specialist check compares the score on these 40 targets with the published value at its two-decimal precision. Prompt observations may be redistributed under the NHSN public domain terms."
+}

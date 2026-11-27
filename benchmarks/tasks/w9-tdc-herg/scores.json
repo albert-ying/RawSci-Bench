@@ -1,0 +1,343 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "method": "percentile by unit",
+    "replicates": 2000,
+    "seed": 20261123
+  },
+  "metric": {
+    "direction": "higher",
+    "id": "auroc"
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "predictions_sha256": "8928315236193575ed6d163da0f39d6942fa38e3cbf7921a33a8a7dc7fee63d0",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "68c1dee0f6299f80a6216c8c7b80557f5d4bbac67cf644d8c0ed204ed10dc98a",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6874719982078853,
+            0.9906067066662172
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8761755485893417
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "predictions_sha256": "03df7383662646c27302942c50407bf748e4b8b1e5c42a98164f713bec1d68f8",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          0.18802759740259742,
+          0.6726369047619046
+        ],
+        "units": 40,
+        "value": 0.4294670846394984
+      },
+      "run_fingerprint": "c7bf3fbbffe73912950e9566e90476322c7f897d810a38085cf74fadf689748a",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.22114494301994303,
+            0.651674019607843
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.4278996865203762
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6632916666666666,
+            0.9848928571428572
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8573667711598746
+        }
+      }
+    },
+    "gemini-3.8-flash": {
+      "predictions_sha256": "69f835454761c9e54bf4acd7e963b4508a401024b6cfa6e668c8a8fd7da75dea",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "554936224aab9bb065fb576accf5f9602cc414c03db51e230bd7230f8091c7ed",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.649349522005772,
+            0.9776871565934065
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8479623824451411
+        }
+      }
+    },
+    "gemini-4-hydrogen": {
+      "predictions_sha256": "f4dce36e8ee5d9277333982d605568af9bfe731fc328fb30b658a1693c08d98e",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "3569962a0bd08ad1391c437d595640eae968e67219baeb1567d5ba40ee4e995c",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6966607142857143,
+            0.9957264957264957
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8746081504702194
+        }
+      }
+    },
+    "gemini-4-neon": {
+      "predictions_sha256": "535da88726ff10068852e2f0d6a3dec58ef58ecb8b72b7ea4d07d82a91c2cd0e",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          0.27663476562499995,
+          0.7133749999999998
+        ],
+        "units": 40,
+        "value": 0.49999999999999994
+      },
+      "run_fingerprint": "b092633ae299bc75c3956bbf5550d825d78a743c8780ed17450341675ec7f892",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.19663351254480288,
+            0.5625440830721
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.3730407523510972
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6785238095238095,
+            0.9914583333333333
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8730407523510971
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "predictions_sha256": "b0634cf40667a276b6ed0cc575a7069aa9ce33fc879261b16eb3e9572c10baf8",
+      "record_minus_metadata": {
+        "bootstrap_defined": 0,
+        "interval": null,
+        "units": 0,
+        "value": null
+      },
+      "run_fingerprint": "8aa550e2ae9ef643ca91f14ebdae9168cfeff57de9b92b58a8d5d60fe5a3e0df",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 0,
+          "bootstrap_defined": 0,
+          "interval": null,
+          "parse_coverage": null,
+          "parsed": 0,
+          "sampled": 40,
+          "score_coverage": 0.0,
+          "tool_flagged": 0,
+          "units": 0,
+          "unparseable": 0,
+          "value": null
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6786517848114066,
+            0.9749106751609533
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8557993730407524
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "predictions_sha256": "05725533010e690ca3d90cbaf9e5869631742e821c9cace69c41516c813b1595",
+      "record_minus_metadata": {
+        "bootstrap_defined": 2000,
+        "interval": [
+          0.17331034482758623,
+          0.47180856925940423
+        ],
+        "units": 40,
+        "value": 0.3495297805642633
+      },
+      "run_fingerprint": "252e6310d7a7dbc517785e3a520590f1400f89d243ca8d828dfa241f22a50417",
+      "state": "completed",
+      "tool_flagged": 0,
+      "track": "direct",
+      "views": {
+        "metadata": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.5,
+            0.5
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.5
+        },
+        "record": {
+          "answered": 40,
+          "bootstrap_defined": 2000,
+          "interval": [
+            0.6733103448275862,
+            0.9718085692594043
+          ],
+          "parse_coverage": 1.0,
+          "parsed": 40,
+          "sampled": 40,
+          "score_coverage": 1.0,
+          "tool_flagged": 0,
+          "units": 40,
+          "unparseable": 0,
+          "value": 0.8495297805642633
+        }
+      }
+    }
+  },
+  "task_id": "w9-tdc-herg",
+  "track": "direct",
+  "version": "1"
+}

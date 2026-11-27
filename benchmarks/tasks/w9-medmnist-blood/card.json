@@ -1,0 +1,87 @@
+{
+  "id": "w9-medmnist-blood",
+  "title": "Peripheral blood cell microscopy classification",
+  "version": "1",
+  "domain": "Cells and omics",
+  "record_type": "cell_image",
+  "question": "infer",
+  "track": "direct",
+  "unit": "One 28 by 28 RGB peripheral blood smear microscopy image",
+  "context": "Each image shows one stained human peripheral blood cell from clinical hematology microscopy.",
+  "question_text": "Which blood cell type is shown in this microscopy image?",
+  "observations": [
+    {
+      "name": "Medical image",
+      "kind": "image",
+      "column": "image_path",
+      "describe": "28 by 28 RGB peripheral blood cell micrograph."
+    }
+  ],
+  "target": {
+    "column": "label",
+    "type": "label",
+    "labels": {
+      "0": "basophil",
+      "1": "eosinophil",
+      "2": "erythroblast",
+      "3": "immature granulocytes(myelocytes, metamyelocytes and promyelocytes)",
+      "4": "lymphocyte",
+      "5": "monocyte",
+      "6": "neutrophil",
+      "7": "platelet"
+    }
+  },
+  "metric": {
+    "id": "accuracy",
+    "direction": "higher"
+  },
+  "split": {
+    "kind": "official",
+    "description": "Official MedMNIST v2 bloodmnist held-out test split (3421 images).",
+    "test_units_total": 3421,
+    "sample": 40,
+    "seed": 20261125,
+    "strata": "label"
+  },
+  "source": {
+    "name": "MedMNIST v2 bloodmnist",
+    "url": "https://arxiv.org/html/2110.14795",
+    "data_url": "https://zenodo.org/api/records/10519652/files/bloodmnist.npz/content",
+    "licence": "CC BY 4.0",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "files": [
+      {
+        "path": "source/test_labels.npy",
+        "sha256": "6c39760c1d393efd1eb4bf4902c063d85cbcccce6d739a4a239ffcc2a78f7cec"
+      },
+      {
+        "path": "source/bloodmnist_test_[AUC]0.998_[ACC]0.957@resnet50_28_1.csv",
+        "sha256": "448fb94b3ca6f982a13d08792be298733892c271c9c6911def04a99082e487d8"
+      },
+      {
+        "path": "source/upstream-license",
+        "sha256": "efb6c96c8faf57e482d4704c9737a240a87af56ca3b6d4c58bd6b343efe933a6"
+      }
+    ]
+  },
+  "bars": {
+    "specialist": {
+      "name": "ResNet-50 (28x28), run 1",
+      "score": 0.957,
+      "locator": "predictions.zip / bloodmnist_test_[AUC]0.998_[ACC]0.957@resnet50_28_1.csv",
+      "snippet": "ResNet-50 (28x28) ACC 0.957",
+      "url": "https://zenodo.org/records/7782114",
+      "predictions_column": "spec_pred"
+    },
+    "floor": {
+      "kind": "majority class",
+      "answers": {
+        "strategy": "constant",
+        "value": "neutrophil"
+      }
+    },
+    "human": null
+  },
+  "comparability": "same units"
+}

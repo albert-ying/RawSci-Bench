@@ -1,0 +1,74 @@
+{
+  "id": "w9-proteingym-clinical",
+  "title": "Clinical variant pathogenicity from sequence",
+  "version": "1",
+  "domain": "Sequences",
+  "record_type": "protein_seq",
+  "question": "intervene",
+  "track": "direct",
+  "unit": "One human missense protein variant",
+  "context": "The wild-type human protein sequence is written from N to C terminus in one-letter amino acid codes. The variant is specified as <wild-type residue><1-based position><mutant residue> (e.g., R29L). Positive (1) indicates clinically pathogenic; negative (0) indicates benign.",
+  "question_text": "What probability do you assign to this human missense substitution being clinically pathogenic?",
+  "observations": [
+    {
+      "name": "Wild-type protein sequence",
+      "kind": "text",
+      "column": "protein_sequence"
+    },
+    {
+      "name": "Missense substitution",
+      "kind": "value",
+      "column": "mutant"
+    }
+  ],
+  "target": {
+    "column": "pathogenic",
+    "type": "probability"
+  },
+  "metric": {
+    "id": "auroc",
+    "direction": "higher"
+  },
+  "split": {
+    "kind": "official",
+    "description": "ProteinGym v1.3 official clinical substitutions (1990 human genes <=1000 aa with PoET scores, 1 variant per gene, stratified 40-unit sample).",
+    "test_units_total": 1990,
+    "sample": 40,
+    "seed": 20261125,
+    "strata": "pathogenic"
+  },
+  "source": {
+    "name": "ProteinGym v1.3 Clinical Substitutions",
+    "url": "https://zenodo.org/records/15293562",
+    "data_url": "https://zenodo.org/records/15293562/files/zero_shot_clinical_substitutions_scores.zip",
+    "licence": "MIT (ProteinGym v1.3 dataset release)",
+    "access": "public",
+    "retrieved": "2026-11-25",
+    "files": [
+      {
+        "path": "source/Summary_performance_clinical_substitutions_AUC.csv",
+        "sha256": "fbe453d1aaa6c30a1d0adf610f7fc23c36044a8e2548b178d316777383f8fe93"
+      },
+      {
+        "path": "source/clinical_substitutions.csv",
+        "sha256": "cac520507b7fe39884775987e3e0c442a4eacce9b4659d95c4436c7ff354a257"
+      }
+    ]
+  },
+  "bars": {
+    "floor": {
+      "kind": "chance by definition",
+      "score": 0.5
+    },
+    "specialist": {
+      "name": "PoET (200M)",
+      "score": 0.92,
+      "locator": "Summary_performance_clinical_substitutions_AUC.csv, PoET (200M) row, Average_AUC column",
+      "snippet": "PoET (200M), MSA, 0.920",
+      "url": "https://github.com/OATML-Markslab/ProteinGym/blob/main/benchmarks/clinical_zero_shot/substitutions/AUC/Summary_performance_clinical_substitutions_AUC.csv",
+      "predictions_column": "spec_prob"
+    },
+    "human": null
+  },
+  "comparability": "same units"
+}

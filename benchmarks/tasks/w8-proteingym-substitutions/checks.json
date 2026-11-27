@@ -1,0 +1,148 @@
+{
+  "allow_missing_specialist": false,
+  "card_sha256": "c25a58bbb90c37507833df789b1cb2be92b8d2c0554ffe43bdd7c259abe54792",
+  "floor": {
+    "score": 0.09865819454224747
+  },
+  "gates": {
+    "floor": {
+      "status": "pass"
+    },
+    "floor_declared": {
+      "status": "pass"
+    },
+    "no_identifiers": {
+      "status": "pass"
+    },
+    "no_labelled_target": {
+      "status": "pass"
+    },
+    "no_scoring_columns": {
+      "status": "pass"
+    },
+    "observation_roundtrip": {
+      "status": "pass"
+    },
+    "records": {
+      "status": "pass"
+    },
+    "reproduction": {
+      "status": "pass"
+    },
+    "schema": {
+      "status": "pass"
+    },
+    "source_sha256": {
+      "status": "pass"
+    },
+    "specialist_evidence": {
+      "status": "pass"
+    },
+    "target_not_observed": {
+      "status": "pass"
+    },
+    "token_budget": {
+      "status": "pass"
+    }
+  },
+  "grading_sha256": "b3d4af953c369bdec18e9ecb18554657a5f120d5890d55cddc7074d9c5d371b6",
+  "max_estimated_tokens": 7468.571,
+  "prompts_sha256": "d798cc854993baca101795670f91c2c85668d73ba29fd9c65abcc5ebaf2cb1d2",
+  "records_sha256": "1ef44c205075442dd982f100437af2c6c6c301d3096530e4f9384e250d2bfa58",
+  "seed": 20261123,
+  "source_files": [
+    {
+      "path": "source/LICENSE",
+      "sha256": "9b0d23df61da60c379c15bef09ba5f5b14ab16bae6df025509dde9e50299393c"
+    },
+    {
+      "path": "source/assay-metadata.csv",
+      "sha256": "1c9b17c47082676d704c25b15856af5d1b8ee5b6c8ddd009f1cf96a4ce9f7580"
+    },
+    {
+      "path": "source/assay-metadata-origin.json",
+      "sha256": "26ed41b0169164ba0bfc8f40f7f59b2617197d0d24e138d446632de0cf8309e3"
+    },
+    {
+      "path": "source/assay-spearman.csv",
+      "sha256": "f432423b87f79ac9778dfac86e3d95be041d246bc618dc0a406b35b0b7466437"
+    },
+    {
+      "path": "source/summary-spearman.csv",
+      "sha256": "ee61a7c09efbfbd8d9a6c9355092c798032a578fa58c6f6256b5da8778555fd4"
+    },
+    {
+      "path": "source/official-scorer.py",
+      "sha256": "0002bc1b031c02dc2d67fde53da092c8fd301415645e8e83b425b4183570eba2"
+    },
+    {
+      "path": "source/pg-config.json",
+      "sha256": "7cd239d1e4c8b474f6ce2bd6574423b53ab48204f852f219e09a36f25d513608"
+    },
+    {
+      "path": "source/release.json",
+      "sha256": "1dade582036233ae5021f1c2323a8e4a5633370347bd97cac75ae94d908a22e1"
+    },
+    {
+      "path": "source/uniprot-provenance.tsv",
+      "sha256": "295d2ffbc04f67cf9db7a8078019601d2fe0bf26555d3ac5a4cce860ff387c59"
+    },
+    {
+      "path": "source/metric-plan.txt",
+      "sha256": "3d4c0c26caf55297959524822d91931f6a9c9017b12110debe80d60731a0a8d8"
+    },
+    {
+      "path": "source/source-review.txt",
+      "sha256": "9232b3e03239b62114ba4f18e390a11972c4ba9766d73f745a51ba98b703c217"
+    },
+    {
+      "path": "source/source-members.json",
+      "sha256": "01262d65fd0411fb8a972b0688478f9c5d3d4bd419ff3ef4de36ecb1c8567c1b"
+    }
+  ],
+  "specialist": {
+    "on_sample": 0.48132665545707115
+  },
+  "units": [
+    "u001",
+    "u002",
+    "u003",
+    "u004",
+    "u005",
+    "u006",
+    "u007",
+    "u008",
+    "u009",
+    "u010",
+    "u011",
+    "u012",
+    "u013",
+    "u014",
+    "u015",
+    "u016",
+    "u017",
+    "u018",
+    "u019",
+    "u020",
+    "u021",
+    "u022",
+    "u023",
+    "u024",
+    "u025",
+    "u026",
+    "u027",
+    "u028",
+    "u029",
+    "u030",
+    "u031",
+    "u032",
+    "u033",
+    "u034",
+    "u035",
+    "u036",
+    "u037",
+    "u038",
+    "u039",
+    "u040"
+  ]
+}
