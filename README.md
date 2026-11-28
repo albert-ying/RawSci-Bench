@@ -2,7 +2,7 @@
 
 **Benchmarking general-purpose frontier language models against domain-trained specialists on pure raw scientific records, with zero tools and zero fine-tuning.**
 
-[**Interactive Explorer**](https://lab.kejunying.com/rawsci-bench/) · [**Companion Essay**](https://kejunying.com/blog/general-models-raw-scientific-data/) · [**Ying Lab**](https://lab.kejunying.com/)
+[**Interactive Explorer**](https://albert-ying.github.io/RawSci-Bench/) · [**Companion Essay**](https://kejunying.com/blog/general-models-raw-scientific-data/)
 
 ![RawSci-Bench interactive hero showcase](assets/hero.png)
 
