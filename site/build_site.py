@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build the dynamic Raw Data Bench results site (site/index.html) from stored experiment tables.
 
-Every number on the page is read from ../data/*.csv, the benchmark catalogue, and live run state under exp1/.
+Numbers come from the stored experiment tables, verified specialist lists, benchmark catalogue,
+and live run state under exp1/.
 """
 import csv
 import json
+import math
 import re
 import statistics
 from datetime import date
@@ -13,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / "data"
+VERIFIED = ROOT / "workers" / "nature-2026-11-27" / "specialist-lists" / "output"
 ASSETS = Path("/Users/A.Y/Documents/Manual Library/Dendron/notes/assets/raw-data-benchmarks-2026-11-22")
 EXP = Path("/Users/A.Y/Documents/Manual Library/Dendron/.cache/raw-data-bench-2026-11-22/rawbench-work/exp1")
 
@@ -183,10 +186,10 @@ TASK_REGIME = {
 }
 # (id, display_label, short_label, family, tier)
 MODEL_CATALOG = [
-    ("claude-opus-5-5", "Claude Opus 5.5", "Opus 5.5", "claude", "frontier"),
     ("claude-fable-5-2", "Claude Fable 5.2", "Fable 5.2", "claude", "frontier"),
-    ("gpt-6.2-sol", "GPT-6.2 Sol", "6.2 Sol", "gpt", "frontier"),
+    ("claude-opus-5-5", "Claude Opus 5.5", "Opus 5.5", "claude", "frontier"),
     ("gpt-6.2-astra", "GPT-6.2 Astra", "6.2 Astra", "gpt", "frontier"),
+    ("gpt-6.2-sol", "GPT-6.2 Sol", "6.2 Sol", "gpt", "frontier"),
     ("gemini-4-neon", "Gemini 4 Neon", "4 Neon", "gemini", "frontier"),
     ("gemini-4-hydrogen", "Gemini 4 Hydrogen", "4 Hydrogen", "gemini", "frontier"),
     ("gemini-3.8-flash", "Gemini 3.8 Flash", "3.8 Flash", "gemini", "frontier"),
@@ -243,27 +246,110 @@ def num(x):
     return None if x in ("", None) else float(x)
 
 
-def spectrum_tier(score_row, test_row, spectrum_row):
-    """Tier of one model score inside a published specialist leaderboard.
+def required_rows(path):
+    if not path.is_file():
+        raise FileNotFoundError(f"Cannot proceed - required data file not found: {path}")
+    with path.open() as handle:
+        return list(csv.DictReader(handle))
 
-    Same rule as specialist_spectrum() in exp1/audit_supplements.py, which wrote
-    specialist_spectrum.csv and its summary: point estimate against SOTA, then the
-    bootstrap interval (scores.csv lo/hi) against SOTA, then median, then entry.
-    """
-    higher = test_row["direction"] == "higher"
-    val, sota = float(score_row["score"]), float(test_row["specialist"])
-    beats = lambda target: val >= target if higher else val <= target
-    if beats(sota):
+
+def verified_specialists(tests):
+    """Apply published() from figures/code/rawsci_common.py using the standard library."""
+    protocols = {r["test"]: r["protocol"] for r in required_rows(VERIFIED / "benchmark_protocol.csv")}
+    specialists = {}
+    for row in required_rows(VERIFIED / "published_specialists.csv"):
+        cid = row["test"]
+        if cid not in tests or protocols.get(cid) == "different protocol":
+            continue
+        if row["included"].lower() not in {"true", "1", "yes"}:
+            continue
+        try:
+            score = float(row["score"])
+        except ValueError:
+            continue
+        if not math.isnan(score):
+            specialists.setdefault(cid, []).append(dict(row, score=score))
+    return specialists, protocols
+
+
+def specialist_spectrum(specialists, higher):
+    if not specialists:
+        return {}
+    scores = [row["score"] for row in specialists]
+    entry, sota = (min(scores), max(scores)) if higher else (max(scores), min(scores))
+    median = statistics.median(scores)
+    strongest = [row for row in specialists if row["score"] == sota]
+
+    def names(score):
+        return " | ".join(dict.fromkeys(row["model"] for row in specialists if row["score"] == score)) or None
+
+    sources = list(dict.fromkeys(row["source_url"] for row in strongest if row["source_url"]))
+    return {
+        "entry_score": entry, "entry_name": names(entry),
+        "median_score": median, "median_name": names(median),
+        "sota_score": sota, "sota_name": names(sota),
+        "sota_source": sources[0] if len(sources) == 1 else None,
+        "sota_kind": " | ".join(dict.fromkeys(row["kind"] for row in strongest if row["kind"])),
+        "sota_locator": " | ".join(dict.fromkeys(row["locator"] for row in strongest if row["locator"])),
+        "n_published": len(scores),
+        "source": str((VERIFIED / "published_specialists.csv").relative_to(ROOT)),
+    }
+
+
+def outranked(specialists, score, higher):
+    if not specialists or score is None:
+        return None
+    return sum(score >= r["score"] if higher else score <= r["score"] for r in specialists)
+
+
+def spectrum_tier(n_out, n_published):
+    if n_out is None:
+        return "no_list"
+    if n_out == n_published:
         return "beats_sota"
-    lo, hi = num(score_row.get("lo")), num(score_row.get("hi"))
-    if lo is not None and hi is not None and (hi >= sota if higher else lo <= sota):
-        return "matches_sota"
-    med, ent = num(spectrum_row.get("median_score")), num(spectrum_row.get("entry_score"))
-    if med is not None and beats(med):
+    if 2 * n_out >= n_published:
         return "beats_median"
-    if ent is not None and beats(ent):
+    if n_out:
         return "beats_entry"
     return "below_entry"
+
+
+def standing_summary(tiers):
+    counts = {tier: tiers.count(tier) for tier in ("beats_sota", "beats_median", "beats_entry", "below_entry")}
+    half = counts["beats_sota"] + counts["beats_median"]
+    return {
+        "benchmarks_with_list": sum(counts.values()),
+        "outranks_all": counts["beats_sota"],
+        "outranks_half_or_more": half,
+        "outranks_at_least_one": half + counts["beats_entry"],
+        "outranks_none": counts["below_entry"],
+    }
+
+
+def check_standing(tests, frontier_ids, class_summaries):
+    path = DATA / "paper_numbers.json"
+    if not path.is_file():
+        raise FileNotFoundError(f"Cannot proceed - required data file not found: {path}")
+    paper = json.loads(path.read_text())  # Structured companion to data/paper_numbers.md.
+
+    def compare(label, computed, expected):
+        wanted = {key: expected[key] for key in computed}
+        if computed != wanted:
+            raise ValueError(f"Verified specialist counts disagree with {path} for {label}: "
+                             f"site {computed}; paper {wanted}")
+
+    compare("published scores", {
+        "specialist_scores": sum(t["spec_n_published"] for t in tests),
+        "benchmarks_with_list": sum(t["spec_n_published"] > 0 for t in tests),
+        "benchmarks_without_list": sorted(t["id"] for t in tests if not t["spec_n_published"]),
+    }, paper["published"])
+    for mid in frontier_ids:
+        compare(mid, standing_summary([t["tiers"].get(mid) for t in tests]), paper["standing"][mid])
+    best = standing_summary([t["tiers"].get(t["best_model"]) for t in tests])
+    compare("best of seven", best, paper["standing"]["best_of_seven"])
+    for row in class_summaries:
+        key = "/".join(part for part in ("best_of_seven", row["regime"], row["channel"]) if part)
+        compare(key, row["standing"], paper["standing_by_class"][key])
 
 
 def run_progress(main_ids):
@@ -426,17 +512,15 @@ def specimens(tests):
 
 
 def data():
-    tests = {r["test"]: r for r in rows("tests.csv")}
-    scores = rows("scores.csv")
-    best = {r["test"]: r for r in rows("best_vs_specialist.csv")}
+    tests = {r["test"]: r for r in required_rows(DATA / "tests.csv")}
+    scores = required_rows(DATA / "scores.csv")
     pairs = rows("pairs_strict.csv")
     paired_spec = rows("paired_specialist.csv")
     paired_by_test = {}
     for ps in paired_spec:
         paired_by_test.setdefault(ps["test"], []).append(ps)
-    spec_spectrum = rows("specialist_spectrum.csv")
-    spec_spectrum_by_test = {r["test"]: r for r in spec_spectrum}
-    spec_spectrum_summary = rows("specialist_spectrum_summary.csv")
+    verified, protocols = verified_specialists(tests)
+    spec_spectrum = []
 
     scored_models = {r["model"] for r in scores if r["condition"] == "record"}
     prog = run_progress(list(tests.keys()))
@@ -459,13 +543,22 @@ def data():
                 "scored": mid in scored_models,
             })
 
-    frontier_ids = {m["id"] for m in active_models if m["tier"] == "frontier"}
+    # Frontier models are ordered as in the paper to break best-score ties.
+    frontier_ids = [m["id"] for m in active_models if m["tier"] == "frontier"]
     out = []
     total_answers = 0
     for cid, t in tests.items():
         higher = t["direction"] == "higher"
         floor, top = num(t["floor"]), (1.0 if higher else 0.0)
         skill = lambda v: None if v is None or floor is None or top == floor else (v - floor) / (top - floor)
+        specialists = verified.get(cid, [])
+        spectrum = specialist_spectrum(specialists, higher)
+        if spectrum:
+            spec_spectrum.append(dict(spectrum, test=cid))
+        sota = spectrum.get("sota_score")
+        entry_score, median_score = spectrum.get("entry_score"), spectrum.get("median_score")
+        # MassSpecGym's verified best equals the baseline, so its position is undefined.
+        position_span = sota - floor if sota is not None and floor is not None else None
         reg_id = TASK_REGIME[cid]
         reg = REGIME_BY_ID[reg_id]
         ch_id = "dense" if cid in DENSE_TASKS else "sparse"
@@ -490,26 +583,25 @@ def data():
             "units": int(t["units_sampled"]) if t["units_sampled"] else None,
             "source": t["source"],
             "url": t["source_url"],
-            "specialist": t["specialist_name"] or None,
-            "spec": num(t["specialist"]),
-            "entry_spec_name": (spec_spectrum_by_test.get(cid) or {}).get("entry_name") or None,
-            "entry_spec": num((spec_spectrum_by_test.get(cid) or {}).get("entry_score")),
-            "entry_spec_skill": skill(num((spec_spectrum_by_test.get(cid) or {}).get("entry_score"))),
-            "median_spec_name": (spec_spectrum_by_test.get(cid) or {}).get("median_name") or None,
-            "median_spec": num((spec_spectrum_by_test.get(cid) or {}).get("median_score")),
-            "median_spec_skill": skill(num((spec_spectrum_by_test.get(cid) or {}).get("median_score"))),
-            "spec_n_published": int(spec_spectrum_by_test[cid]["n_published"]) if (cid in spec_spectrum_by_test and spec_spectrum_by_test[cid].get("n_published")) else None,
-            "spec_spectrum_source": (spec_spectrum_by_test.get(cid) or {}).get("source") or None,
-            "comparator_type": t.get("comparator_type") or "none",
-            "locator": t.get("specialist_locator") or None,
-            "comparability": t.get("comparability") or None,
+            "specialist": spectrum.get("sota_name"),
+            "spec": sota,
+            "entry_spec_name": spectrum.get("entry_name"),
+            "entry_spec": entry_score,
+            "entry_spec_skill": skill(entry_score),
+            "median_spec_name": spectrum.get("median_name"),
+            "median_spec": median_score,
+            "median_spec_skill": skill(median_score),
+            "spec_n_published": len(specialists),
+            "spec_spectrum_source": spectrum.get("source"),
+            "comparator_type": spectrum.get("sota_kind"),
+            "locator": spectrum.get("sota_locator"),
+            "spec_source_url": spectrum.get("sota_source"),
+            "comparability": protocols.get(cid),
             "channel": t.get("channel") or None,
             "units_total": int(t["test_units_total"]) if t.get("test_units_total") else None,
             "tiers": {},
             "pair_stats": {},
-            "same_unit_specialist": t.get("same_unit_specialist") == "True",
-            "spec_skill": skill(num(t["specialist"])),
-            "verdict": (best.get(cid) or {}).get("versus_specialist"),
+            "spec_skill": skill(sota),
             "paired_specialist": paired_by_test.get(cid, []),
             "models": {},
             "removed": {},
@@ -528,7 +620,7 @@ def data():
                 "hi": hi,
                 "exact": num(r.get("exact_lo")) is not None,
                 "skill": skill(v),
-                "position": num(r.get("position")),
+                "position": (v - floor) / position_span if v is not None and position_span else None,
                 "slo": min(s) if None not in s else None,
                 "shi": max(s) if None not in s else None,
                 "above": r["above_floor"] == "True",
@@ -540,8 +632,13 @@ def data():
                 total_answers += int(r["units"])
             key = {"record": "models", "record removed": "removed", "record with 8 examples": "examples"}[r["condition"]]
             entry[key][r["model"]] = cell
-            if r["condition"] == "record" and r["model"] in frontier_ids and cid in spec_spectrum_by_test:
-                entry["tiers"][r["model"]] = spectrum_tier(r, t, spec_spectrum_by_test[cid])
+            if key == "models":
+                cell["n_outranked"] = outranked(specialists, v, higher)
+                if v is not None:
+                    entry["tiers"][r["model"]] = spectrum_tier(cell["n_outranked"], len(specialists))
+        candidates = [m for m in frontier_ids if m in entry["tiers"]]
+        choose_best = max if higher else min
+        entry["best_model"] = choose_best(candidates, key=lambda m: entry["models"][m]["score"], default=None)
         entry["pairs"] = {}
         for p in pairs:
             if p["test"] == cid and p["comparison"] in ("record", "examples"):
@@ -563,17 +660,6 @@ def data():
                 entry["missing"][mid] = "earlier 23-test wave"
         out.append(entry)
     out.sort(key=lambda e: (DOMAINS.index(e["domain"]), e["name"]))
-
-    # Per-model tier counts recomputed here must equal specialist_spectrum_summary.csv
-    tier_keys = ("beats_sota", "matches_sota", "beats_median", "beats_entry", "below_entry")
-    tier_mismatch = []
-    for srow in spec_spectrum_summary:
-        if srow["model"] not in frontier_ids:
-            continue
-        got = {k: sum(1 for e in out if e["tiers"].get(srow["model"]) == k) for k in tier_keys}
-        want = {k: int(srow[k]) for k in tier_keys}
-        if got != want:
-            tier_mismatch.append({"model": srow["model"], "computed": got, "table": want})
 
     # Domain radar medians for primary frontier models + specialist
     radar_models = ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon"]
@@ -651,42 +737,13 @@ def data():
     }
 
     def summarize_subset(sub, row_meta):
-        best_skills, best_pos = [], []
-        n_ent = beat_ent = n_med = beat_med = match_med = beat_sota = match_sota = 0
-        for e in sub:
-            higher = e["higher"]
-            cands = [e["models"][m] for m in frontier_ids if m in e["models"] and e["models"][m]["score"] is not None]
-            if not cands:
-                continue
-            b = max(cands, key=lambda c: c["score"]) if higher else min(cands, key=lambda c: c["score"])
-            if b["skill"] is not None:
-                best_skills.append(b["skill"])
-            if b["position"] is not None:
-                best_pos.append(b["position"])
-            sc, lo, hi = b["score"], b["lo"], b["hi"]
-            if e["entry_spec"] is not None:
-                n_ent += 1
-                if (sc >= e["entry_spec"] if higher else sc <= e["entry_spec"]):
-                    beat_ent += 1
-            if e["median_spec"] is not None:
-                n_med += 1
-                if (sc >= e["median_spec"] if higher else sc <= e["median_spec"]):
-                    beat_med += 1
-                if (hi is not None and lo is not None and (hi >= e["median_spec"] if higher else lo <= e["median_spec"])) or (sc >= e["median_spec"] if higher else sc <= e["median_spec"]):
-                    match_med += 1
-            if e["spec"] is not None:
-                if (sc >= e["spec"] if higher else sc <= e["spec"]):
-                    beat_sota += 1
-                if (hi is not None and lo is not None and (hi >= e["spec"] if higher else lo <= e["spec"])) or (sc >= e["spec"] if higher else sc <= e["spec"]):
-                    match_sota += 1
+        best_pos = [e["models"][e["best_model"]]["position"] for e in sub if e["best_model"]]
+        best_pos = [p for p in best_pos if p is not None]
         return {
             **row_meta,
             "n": len(sub),
-            "med_skill": round(statistics.median(best_skills), 3) if best_skills else None,
             "med_pos": round(statistics.median(best_pos), 3) if best_pos else None,
-            "beat_ent": beat_ent, "n_ent": n_ent,
-            "beat_med": beat_med, "match_med": match_med, "n_med": n_med,
-            "beat_sota": beat_sota, "match_sota": match_sota,
+            "standing": standing_summary([e["tiers"].get(e["best_model"]) for e in sub]),
         }
 
     regime_summary = []
@@ -717,6 +774,7 @@ def data():
         )
         for ch in CHANNELS
     ]
+    check_standing(out, frontier_ids, regime_summary + channel_summary)
 
     return {
         "tests": out,
@@ -739,14 +797,12 @@ def data():
         "channel_controls": [dict(r, test_name=NAMES.get(r["test"], r["test"])) for r in rows("channel_controls.csv")],
         "paired_specialist": paired_spec,
         "specialist_spectrum": spec_spectrum,
-        "specialist_spectrum_summary": spec_spectrum_summary,
         "common_summary": rows("common_summary.csv"),
         "strong_baselines": rows("strong_baselines.csv"),
         "client_budgets": rows("client_budgets.csv"),
         "dropped": rows("dropped_23_sensitivity.csv"),
         "grid": grid,
         "catalogue_n": catalogue_n,
-        "tier_mismatch": tier_mismatch,
         "total_answers": total_answers,
         "built": date.today().isoformat(),
     }
@@ -754,17 +810,12 @@ def data():
 
 def main():
     d = data()
-    payload = json.dumps(d, separators=(",", ":")).replace("</", "<\\/")
+    payload = json.dumps(d, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     html = (HERE / "template.html").read_text().replace("__DATA__", payload)
     (HERE / "index.html").write_text(html)
     print(f"index.html {len(html)} bytes; {len(d['tests'])} tests; {len(d['models'])} models tracked; {len(d['channel_controls'])} channel control rows")
     print("hero records: " + ", ".join(f"{sp['test']} {sp['item']} ({sp['prompt_chars']} chars)" for sp in d["specimens"]))
-    if d["tier_mismatch"]:
-        print("WARNING: recomputed specialist tiers differ from specialist_spectrum_summary.csv:")
-        for row in d["tier_mismatch"]:
-            print("  ", row)
-    else:
-        print("specialist tiers recomputed per model match specialist_spectrum_summary.csv")
+    print("Verified specialist counts match data/paper_numbers.json for best of seven, each frontier model, and each displayed class")
 
 
 if __name__ == "__main__":

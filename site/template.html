@@ -118,6 +118,17 @@ svg text.dim { fill: var(--ink-3); }
 svg text.strong { fill: var(--ink); font-weight: 600; }
 svg text.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 
+/* Paper */
+.paper-cta { margin-top: 26px; }
+.paper-cta a { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); text-decoration: none; border: 1px solid var(--ink); border-radius: 4px; padding: 10px 18px; }
+.paper-cta a:hover { background: var(--hover); }
+.paper-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+.paper-figs figure { margin: 0; }
+.paper-figs a { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
+.paper-figs img { display: block; width: 100%; height: auto; }
+.paper-figs figcaption { font-size: 13.5px; line-height: 1.55; color: var(--ink-3); margin-top: 12px; }
+@media (max-width: 760px) { .paper-figs { grid-template-columns: 1fr; } }
+
 /* Hero */
 main { position: relative; }
 main > .wrap { position: relative; }
@@ -499,6 +510,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
   <div class="wrap">
     <a class="mark" href="#top" data-bench></a>
     <nav aria-label="Sections">
+      <a href="#paper">Paper</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#tasks">Tasks</a>
       <a href="#evidence">Evidence</a>
@@ -520,7 +532,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     <div class="hero">
       <h1>Language models predict from raw scientific records</h1>
       <div>
-        <p class="stand"><span data-bench></span> gives <span data-n="models"></span> frontier language models the raw records of <span data-n="tests"></span> benchmarks built for domain-trained specialists, with no tools and no fine-tuning, and scores every answer with the benchmark's own metric against the published specialists.</p>
+        <p class="stand"><span data-bench></span> gives <span data-n="models"></span> frontier language models the raw records of <span data-n="tests"></span> benchmarks built for domain-trained specialists, with no tools and no fine-tuning, scores every answer with the benchmark's own metric, and ranks it among the published specialists of the same benchmark.</p>
         <p class="by">Kejun Albert Ying, Stanford University, <span data-n="built"></span></p>
       </div>
     </div>
@@ -561,10 +573,29 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       <div class="key" id="hero-key"></div>
     </figure>
 
+    <section id="paper">
+      <h2>Paper</h2>
+      <div class="prose">
+        <p><a href="RawSci-Bench_paper.pdf"><strong>A benchmark of general language models on raw scientific records</strong></a></p>
+        <p>Hanna Liu, Carl Ma, Kelvin Mao, Zihuai He, Luna Lyu, Le Cong, Vadim N. Gladyshev, Eric Sun, James Zou, Tony Wyss-Coray and Kejun Ying. Preprint, November 2026.</p>
+      </div>
+      <p class="paper-cta"><a href="RawSci-Bench_paper.pdf">Read the paper (PDF)<svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h12M9 1l4 4-4 4"/></svg></a></p>
+      <div class="paper-figs">
+        <figure>
+          <a href="paper-fig1.png"><img src="paper-fig1.png" width="1800" height="1653" loading="lazy" alt="Figure 1 of the paper: a specialist benchmark converted into a test for a general language model, the controls on the record, and the 54 benchmarks by domain and record class"></a>
+          <figcaption>Figure 1. A benchmark keeps its test split, answer key and scorer, and the model receives the raw record of each unit in one call without tools.</figcaption>
+        </figure>
+        <figure>
+          <a href="paper-fig2.png"><img src="paper-fig2.png" width="1800" height="1674" loading="lazy" alt="Figure 2 of the paper: skill of seven language models on each benchmark against the published specialists, and the share of specialists each model equals or beats"></a>
+          <figcaption>Figure 2. Each model's score among the published specialists of every benchmark, and the share of specialists it equals or beats.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="leaderboard">
       <h2>Leaderboard</h2>
       <div class="prose">
-        <p>Skill rescales each benchmark's own metric so that 0 is the trivial baseline and 1 is the metric ceiling. Position rescales it so that 1 is the strongest published specialist. The three Gemini models ran through a text-only client and have no result on the <span data-n="imgTests"></span> image benchmarks, so the common set compares all <span data-n="models"></span> models on the same <span data-n="textTests"></span> text benchmarks.</p>
+        <p>Skill rescales each benchmark's own metric so that 0 is the trivial baseline and 1 is the metric ceiling. Position rescales it so that 1 is the strongest published specialist, and is left blank where a benchmark has no comparable list. The three Gemini models ran through a text-only client and have no result on the <span data-n="imgTests"></span> image benchmarks, so the common set compares all <span data-n="models"></span> models on the same <span data-n="textTests"></span> text benchmarks.</p>
       </div>
       <div class="controls">
         <div class="seg" id="scope" role="group" aria-label="Benchmark set"></div>
@@ -574,7 +605,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
 
       <h3>Published specialist range on each benchmark</h3>
       <div class="prose">
-        <p><span data-n="specN"></span> benchmarks have a published leaderboard with several specialists. Each bar runs from the weakest published specialist (entry) to the strongest (SOTA), with a tick at the median, and the markers are the <span data-n="models"></span> language models. The best model falls below the entry specialist on <span data-n="belowN"></span> benchmarks: <span data-n="belowNames"></span>.</p>
+        <p><span data-n="specN"></span> benchmarks have a list of published specialists scored on the same test split with the same metric. Each bar runs from the weakest published specialist to the strongest, with a tick at the median, and the markers are the <span data-n="models"></span> language models. The best model beats none of the published specialists on <span data-n="belowN"></span> benchmarks: <span data-n="belowNames"></span>.</p>
       </div>
       <div class="chips" id="model-chips" role="group" aria-label="Highlight one model"></div>
       <figure><div id="spectrum"></div></figure>
@@ -596,9 +627,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
         <span class="count" id="count" aria-live="polite"></span>
       </div>
       <div class="hm-key" id="hm-key">
-        <span><i class="c t3" data-eg="t3"></i>Beats SOTA (95% CI)</span>
-        <span><i class="c t2" data-eg="t2"></i>Outperforms SOTA (point estimate)</span>
-        <span><i class="c t1" data-eg="t1"></i>Outperforms Spec Median</span>
+        <span><i class="c t3" data-eg="t3"></i>At or above every specialist, 95% interval</span>
+        <span><i class="c t2" data-eg="t2"></i>At or above every specialist</span>
+        <span><i class="c t1" data-eg="t1"></i>At or above half of the specialists</span>
         <span><i class="c muted" data-eg="muted"></i>95% CI overlaps baseline</span>
         <span><i class="c na">img n/a</i>Gemini on image benchmarks</span>
         <span><i class="ramp"></i>skill from 0 to 1</span>
@@ -649,7 +680,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
 
       <h3>Same units as the specialist</h3>
       <div class="prose">
-        <p>On <span data-n="pairedN"></span> benchmarks the specialist's own predictions were scored on the same sampled units as the language models. Each cell is the model's score minus the specialist's, signed so that a positive value favours the model.</p>
+        <p>On <span data-n="pairedN"></span> benchmarks a published specialist released its predictions per test unit, so it could be scored on the same sampled units as the language models. It is not always the strongest specialist on the list. Each cell is the model's score minus the specialist's, signed so that a positive value favours the model.</p>
       </div>
       <div class="hm-key" id="paired-key"></div>
       <div class="scroll-x"><table class="pm" id="paired"></table></div>
@@ -685,10 +716,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
           <p>Every run starts in an empty directory with no tools, through each developer's own command-line client. A benchmark keeps its units, question and scorer. Each model answers a sample of <span data-n="unitsMin"></span> to <span data-n="unitsMax"></span> test units per benchmark, and intervals are 95%. Paired comparisons score the same units under both conditions.</p>
           <p>Benchmark specifications, native scorers, evaluation harness, and every data table behind this page are open source on <a href="https://github.com/albert-ying/RawSci-Bench" target="_blank" rel="noopener">GitHub (albert-ying/RawSci-Bench)</a>.</p>
           <pre class="bib">@misc{ying2026rawscibench,
-  title  = {RawSci-Bench: General-purpose language models predict from raw scientific records},
-  author = {Ying, Kejun Albert},
+  title  = {A benchmark of general language models on raw scientific records},
+  author = {Liu, Hanna and Ma, Carl and Mao, Kelvin and He, Zihuai and Lyu, Luna and Cong, Le and Gladyshev, Vadim N. and Sun, Eric and Zou, James and Wyss-Coray, Tony and Ying, Kejun},
   year   = {2026},
-  url    = {https://github.com/albert-ying/RawSci-Bench}
+  note   = {Preprint},
+  url    = {https://albert-ying.github.io/RawSci-Bench/RawSci-Bench_paper.pdf}
 }</pre>
         </div>
         <div class="panel">
@@ -812,10 +844,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
   tests.forEach((t) => { byId[t.id] = t; });
   const isImage = (t) => frontier.some((m) => t.missing[m.id] && t.missing[m.id].indexOf("image") >= 0);
   const textTests = tests.filter((t) => !isImage(t));
-  const specRows = (D.specialist_spectrum || []).filter((r) => byId[r.test]);
-  const specByTest = {};
-  specRows.forEach((r) => { specByTest[r.test] = r; });
-  const better = (t, a, b) => (t.higher ? a >= b : a <= b);
+  const specTests = tests.filter((t) => t.spec_n_published > 0);
 
   function passesSpec(t, c) {
     return t.spec != null && c && c.lo != null && t.spec_skill != null &&
@@ -823,35 +852,35 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       Math.abs(t.spec - t.floor) >= 0.05 * Math.max(Math.abs(t.spec), Math.abs(t.floor), 1e-12);
   }
   /* Heatmap category of one cell: t3 beats SOTA with the 95% CI, t2 on the point estimate, t1 beats the median. */
-  function cellTier(t, c) {
-    if (passesSpec(t, c)) return "t3";
-    if (t.spec != null && c.score != null && better(t, c.score, t.spec)) return "t2";
-    if (t.median_spec != null && c.score != null && better(t, c.score, t.median_spec)) return "t1";
+  function cellTier(t, mid) {
+    const tier = t.tiers[mid];
+    if (tier === "beats_sota") return passesSpec(t, t.models[mid]) ? "t3" : "t2";
+    if (tier === "beats_median") return "t1";
     return "";
   }
-  const CELL_LABEL = { t3: "Beats SOTA (95% CI)", t2: "Outperforms SOTA (point estimate)", t1: "Outperforms Spec Median" };
-  /* Six ordered levels of a model inside a published specialist leaderboard. */
+  const CELL_LABEL = { t3: "At or above every specialist, 95% interval", t2: "At or above every specialist", t1: "At or above half of the specialists" };
+  /* Ordered point-estimate standings. The heatmap alone distinguishes the SOTA interval. */
   const LEVELS = [
-    { key: "sota-ci", label: "beat SOTA with the 95% CI", short: "beat SOTA, 95% CI" },
-    { key: "sota-pt", label: "beat SOTA on the point estimate", short: "beat SOTA, point estimate" },
-    { key: "sota-match", label: "match SOTA within the 95% CI", short: "match SOTA within CI" },
-    { key: "median", label: "beat the median specialist", short: "beat median" },
-    { key: "entry", label: "beat the entry specialist", short: "beat entry" },
-    { key: "below", label: "fall below the entry specialist", short: "below entry" }
+    { key: "sota-pt", label: "equal or beat every published specialist", short: "every specialist" },
+    { key: "median", label: "equal or beat at least half of them", short: "at least half" },
+    { key: "entry", label: "equal or beat at least one", short: "at least one" },
+    { key: "below", label: "beat none of them", short: "none" }
   ];
   const levelIndex = {};
   LEVELS.forEach((l, i) => { levelIndex[l.key] = i; });
   function level(t, mid) {
-    const tier = t.tiers[mid];
-    if (!tier) return null;
-    if (tier === "beats_sota") return passesSpec(t, t.models[mid]) ? "sota-ci" : "sota-pt";
-    return { matches_sota: "sota-match", beats_median: "median", beats_entry: "entry", below_entry: "below" }[tier];
+    return { beats_sota: "sota-pt", beats_median: "median", beats_entry: "entry", below_entry: "below" }[t.tiers[mid]] || null;
   }
-  const bestModel = (t) => (specByTest[t.id] ? specByTest[t.id].best_model : null);
+  function levelCounts(subset, model) {
+    const counts = {};
+    subset.forEach((t) => {
+      const lv = level(t, model || t.best_model);
+      if (lv) counts[lv] = (counts[lv] || 0) + 1;
+    });
+    return counts;
+  }
   function bestSkill(t) {
-    let b = null;
-    frontier.forEach((m) => { const c = t.models[m.id]; if (c && c.skill != null && (b == null || c.skill > b)) b = c.skill; });
-    return b;
+    return t.best_model ? t.models[t.best_model].skill : null;
   }
 
   const state = { scope: "all", lbSort: "med", lbDir: -1, focus: null, q: "", regime: "", channel: "", domain: "", record: "", sort: "domain", task: null };
@@ -908,10 +937,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
   const famCls = (m) => "m-" + m.family;
 
   /* ---------- numbers in prose ---------- */
-  const best = (D.specialist_spectrum_summary || []).filter((r) => r.model === "best_of_7")[0] || {};
+  const bestCounts = levelCounts(specTests);
+  const bestHalf = (bestCounts["sota-pt"] || 0) + (bestCounts.median || 0);
+  const bestOne = bestHalf + (bestCounts.entry || 0);
   let remLow = 0, remTot = 0, remUp = 0;
   Object.keys(D.removal).forEach((m) => { const r = D.removal[m]; remLow += r.better; remUp += r.worse; remTot += r.better + r.none + r.worse; });
-  const belowRows = specRows.filter((r) => r.best_tier === "below_entry");
+  const belowRows = specTests.filter((t) => t.tiers[t.best_model] === "below_entry");
   const testedCells = Object.keys(D.grid.tested).length;
   const units = tests.map((t) => t.units).filter((v) => v != null);
   const abl = D.channel_controls || [];
@@ -930,15 +961,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       (ablSome.length ? "At least one model gains on " + listText(ablSome) + "." : ""),
     models: frontier.length,
     tests: tests.length,
-    specN: specRows.length,
-    beatEntry: best.beat_entry,
-    ciMedian: best.ci_median,
-    nMedian: best.n_median,
+    specN: specTests.length,
     built: longDate(D.built),
     imgTests: tests.length - textTests.length,
     textTests: textTests.length,
     belowN: belowRows.length,
-    belowNames: belowRows.map((r) => byId[r.test].name).join(", "),
+    belowNames: belowRows.map((t) => t.name).join(", "),
     remTot: remTot, remLow: remLow, remUp: remUp,
     ablBetter: abl.filter((r) => r.verdict === "better").length,
     ablN: abl.length,
@@ -968,8 +996,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     const items = [
       [tests.length + " <small>+ " + nPost + "</small>", "raw-record benchmarks and post-cutoff controls"],
       [String(frontier.length), "frontier models at " + pct(covAll ? covDone / covAll : 0) + " coverage, " + (D.total_answers || 0).toLocaleString("en-US") + " scored answers"],
-      [best.beat_entry + " <small>/ " + best.n_entry + "</small>", "beat the entry published specialist"],
-      [best.ci_median + " <small>/ " + best.n_median + "</small>", "beat or match the median published specialist within 95% CI"],
+      [bestHalf + " <small>/ " + specTests.length + "</small>", "best model in the upper half of the published specialists"],
+      [(bestCounts["sota-pt"] || 0) + " <small>/ " + specTests.length + "</small>", "best model at or above every published specialist"],
       [remLow + " <small>/ " + remTot + "</small>", "drop when the raw record is removed, " + remUp + " improve"]
     ];
     items.forEach((it) => {
@@ -982,10 +1010,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
   /* ---------- specimen stage ---------- */
   /* Each specimen is one unit of a benchmark, read from its prompts.jsonl by build_site.py. The drawing uses only
      numbers parsed from that record, and the result column reads the same tables as the rest of the page. */
-  const SPEC = (D.specimens || []).filter((sp) => byId[sp.test] && specByTest[sp.test]);
+  const SPEC = (D.specimens || []).filter((sp) => byId[sp.test]);
   const OUTCOME = {
-    "sota-ci": "Beats SOTA (95% CI)", "sota-pt": "Beats SOTA (point est.)", "sota-match": "Matches SOTA within 95% CI",
-    median: "Beats median", entry: "Beats entry", below: "Below entry"
+    "sota-pt": "At or above every specialist",
+    median: "Upper half of specialists", entry: "Above at least one specialist", below: "Below every specialist"
   };
   const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const stageBox = $("stage-box"), stageEl = $("stage");
@@ -1240,10 +1268,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     const ranked = frontier.filter((m) => t.models[m.id] && t.models[m.id].score != null).sort((a, b) => {
       const x = t.models[a.id].score, y = t.models[b.id].score;
       if (x !== y) return t.higher ? y - x : x - y;
-      return (b.id === bestModel(t)) - (a.id === bestModel(t)) || ord(a.id) - ord(b.id);
+      return (b.id === t.best_model) - (a.id === t.best_model) || ord(a.id) - ord(b.id);
     });
     const shown = ranked.slice(0, 3);
-    const specs = [["Entry", t.entry_spec_name, t.entry_spec, "b-entry"], ["Median", t.median_spec_name, t.median_spec, "b-median"], ["SOTA", t.specialist, t.spec, "b-sota"]].filter((r) => r[2] != null);
+    const specs = [["Weakest", t.entry_spec_name, t.entry_spec, "b-entry"], ["Median", t.median_spec_name, t.median_spec, "b-median"], ["Strongest", t.specialist, t.spec, "b-sota"]].filter((r) => r[2] != null);
     let vals = specs.map((r) => r[2]);
     shown.forEach((m) => { const c = t.models[m.id]; vals.push(c.score); if (c.lo != null) vals.push(c.lo, c.hi); });
     if (t.floor != null) vals.push(t.floor);
@@ -1257,7 +1285,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       return trk;
     };
     const bar = (trk, cls, value) => { const b = h("div", { class: "bar " + cls }, trk); fills.push([b, frac(value)]); return b; };
-    h("p", { class: "bg-lab" }, el, "Published specialists" + (t.spec_n_published ? ", n = " + t.spec_n_published : ""));
+    if (specs.length) h("p", { class: "bg-lab" }, el, "Published specialists" + ", n = " + t.spec_n_published);
     specs.forEach((r) => {
       const lab = h("div", { class: "lab", title: r[1] || "" });
       h("b", {}, lab, r[0]);
@@ -1270,7 +1298,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       lab.appendChild(glyph(m.shape, famCls(m)));
       lab.appendChild(document.createTextNode(m.label));
       const trk = row(lab, c.score);
-      bar(trk, "lv-" + (level(t, m.id) || "entry"), c.score);
+      bar(trk, "lv-" + (level(t, m.id) || "below"), c.score);
       if (c.lo != null) { const ci = h("div", { class: "ci" }, trk); ci.style.left = frac(c.lo) + "%"; ci.style.width = (frac(c.hi) - frac(c.lo)) + "%"; }
       if (t.spec != null) h("div", { class: "sota-l" }, trk).style.left = "calc(" + frac(t.spec) + "% - 1px)";
     });
@@ -1299,9 +1327,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     VIZ[sp.kind]($("st-viz"), sp.viz, sp);
     $("st-name").textContent = t.name;
     $("st-name").setAttribute("title", t.title);
-    const lv = level(t, bestModel(t)), pill = $("st-pill");
-    pill.className = "pill st-fade lv-" + lv;
-    pill.textContent = lv === "below" && t.input_channel === "dense" ? "Dense-signal wall" : OUTCOME[lv];
+    const lv = level(t, t.best_model), pill = $("st-pill");
+    pill.className = lv ? "pill st-fade lv-" + lv : "st-fade";
+    pill.textContent = lv === "below" && t.input_channel === "dense" ? "Dense-signal wall" : (OUTCOME[lv] || "");
     $("st-metric").textContent = t.metric + ", " + t.units + " test units";
     $("st-metric").setAttribute("title", t.metric);
     stageBars(t, animate);
@@ -1360,18 +1388,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
 
   /* ---------- hero figure ---------- */
   let heroPos = {};
-  const heroRows = specRows.map((r) => {
-    const t = byId[r.test], c = t.models[r.best_model];
-    return { t: t, r: r, c: c, lv: level(t, r.best_model), margin: c.skill - t.spec_skill };
+  const heroRows = specTests.map((t) => {
+    const c = t.models[t.best_model];
+    return { t: t, c: c, lv: level(t, t.best_model), margin: c.skill - t.spec_skill };
   }).sort((a, b) => (levelIndex[a.lv] - levelIndex[b.lv]) || (b.margin - a.margin));
 
   function tipTask(t, extra) {
     const parts = ["<b>" + esc(t.name) + "</b>"];
     if (extra) parts.push(extra);
     const refs = [];
-    if (t.entry_spec != null) refs.push("entry " + fmt(t.entry_spec));
+    if (t.entry_spec != null) refs.push("weakest " + fmt(t.entry_spec));
     if (t.median_spec != null) refs.push("median " + fmt(t.median_spec));
-    if (t.spec != null) refs.push("SOTA " + fmt(t.spec));
+    if (t.spec != null) refs.push("strongest " + fmt(t.spec));
     if (refs.length) parts.push("<span class='n'>" + refs.join(" · ") + "</span>");
     parts.push(esc(t.metric) + ", " + (t.higher ? "higher" : "lower") + " is better");
     return parts.join("<br>");
@@ -1410,7 +1438,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       s("circle", { cx: cx, cy: sy(d.c.skill), r: dotR, class: "lv lv-" + d.lv }, svg);
       heroPos[t.id] = { cx: cx, cy: sy(d.c.skill), r: dotR };
       const hit = s("rect", { x: x, y: m.t - 6, width: band, height: plotH + 12, class: "hit", tabindex: 0, role: "button", "aria-label": t.name }, svg);
-      bindTip(hit, () => tipTask(t, esc(mById[d.r.best_model].label) + " <span class='n'>" + fmt(d.c.score) + "</span>, skill <span class='n'>" + fmt(d.c.skill, 2) + "</span>"));
+      bindTip(hit, () => tipTask(t, esc(mById[t.best_model].label) + " <span class='n'>" + fmt(d.c.score) + "</span>, skill <span class='n'>" + fmt(d.c.skill, 2) + "</span>"));
       activate(hit, () => openTask(t.id));
       x += band;
       g.x1 = x; g.n++;
@@ -1456,14 +1484,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     const med = s("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" });
     s("line", { x1: 2, x2: 12, y1: 7, y2: 7, class: "tick-med" }, med);
     keyRow($("hero-key"), [
-      { node: bar, label: "published specialists from entry to SOTA" },
-      { node: sota, label: "SOTA" },
+      { node: bar, label: "published specialists, weakest to strongest" },
+      { node: sota, label: "Strongest" },
       { node: med, label: "median" },
       { shape: "dot", cls: "lv lv-sota-pt", label: "best of " + frontier.length + " language models" }
     ]);
-    const counts = {};
-    heroRows.forEach((d) => { counts[d.lv] = (counts[d.lv] || 0) + 1; });
-    keyRow($("hero-levels"), LEVELS.filter((l) => counts[l.key]).map((l) => ({ shape: "dot", cls: "lv lv-" + l.key, label: counts[l.key] + " " + l.label })));
+    keyRow($("hero-levels"), LEVELS.filter((l) => bestCounts[l.key]).map((l) => ({ shape: "dot", cls: "lv lv-" + l.key, label: bestCounts[l.key] + " " + l.label })));
   })();
 
   /* ---------- leaderboard ---------- */
@@ -1487,7 +1513,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     LEVELS.forEach((l) => {
       const k = counts[l.key] || 0;
       if (!k) return;
-      const seg = h("span", { class: "lv-" + l.key }, bar, k / maxN > 0.045 ? String(k) : "");
+      const seg = h("span", { class: "lv-" + l.key, "data-count": k }, bar, k / maxN > 0.045 ? String(k) : "");
       seg.style.flex = k + " 1 0";
       bindTip(seg, () => "<b>" + esc(title) + "</b><br>" + k + " of " + n + " " + l.label);
     });
@@ -1495,13 +1521,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
 
   function renderLeaderboard() {
     const subset = tests.filter(inScope);
-    const specSubset = subset.filter((t) => specByTest[t.id]);
+    const specSubset = specTests.filter(inScope);
     const rows = frontier.map((m) => {
       const taken = subset.filter((t) => t.models[m.id]);
       const withInt = taken.filter((t) => t.models[m.id].lo != null);
-      const counts = {};
-      let n = 0;
-      specSubset.forEach((t) => { const lv = level(t, m.id); if (lv) { counts[lv] = (counts[lv] || 0) + 1; n++; } });
+      const counts = levelCounts(specSubset, m.id);
+      const n = Object.values(counts).reduce((total, count) => total + count, 0);
       return {
         m: m, name: m.label,
         med: median(taken.map((t) => t.models[m.id].skill)),
@@ -1556,8 +1581,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       h("td", { class: "num" }, tr, r.above + " / " + r.aboveOf);
       h("td", { class: "num" }, tr, r.taken + " / " + subset.length);
     });
-    const bc = {};
-    specSubset.forEach((t) => { const lv = level(t, bestModel(t)); bc[lv] = (bc[lv] || 0) + 1; });
+    const bc = levelCounts(specSubset);
     const tr = h("tr", { class: "best" }, tb);
     h("td", {}, tr);
     h("td", { class: "model" }, tr, "Best of " + frontier.length + " on each benchmark");
@@ -1614,7 +1638,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
         const e = mark(svg, m.shape, sx(c.skill), y, 4, famCls(m) + (state.focus && state.focus !== m.id ? " faded" : ""));
         if (c.skill < xMin) e.setAttribute("opacity", 0.55);
       });
-      if (!narrow) s("text", { x: W, y: y + 4, "text-anchor": "end", "font-size": 11.5, class: "n dim" }, svg, specByTest[t.id].n_published || "");
+      if (!narrow) s("text", { x: W, y: y + 4, "text-anchor": "end", "font-size": 11.5, class: "n dim" }, svg, t.spec_n_published);
       const hit = s("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, class: "hit", tabindex: 0, role: "button", "aria-label": t.name }, svg);
       bindTip(hit, () => tipTask(t, ms.map((m) => esc(m.short) + " <span class='n'>" + fmt(t.models[m.id].score) + "</span>").join(" · ")));
       activate(hit, () => openTask(t.id));
@@ -1630,7 +1654,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     if (!tbl || !D.regime_summary) return;
     tbl.textContent = "";
     const hr = h("tr", {}, h("thead", {}, tbl));
-    ["Knowledge source / input channel", "Tasks", "Best vs SOTA", "Beat entry", "Beat median (95% CI)", "Beat SOTA (95% CI)"].forEach((c) => h("th", {}, hr, c));
+    ["Knowledge source / input channel", "Benchmarks", "Median position", "At least one specialist", "At least half", "Every specialist"].forEach((c) => h("th", {}, hr, c));
     const tb = h("tbody", {}, tbl);
     const allRows = D.regime_summary.concat(
       (D.channel_summary || []).map((c, idx) => Object.assign({}, c, { sep: idx === 0 }))
@@ -1644,9 +1668,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       if (r.desc) h("span", { class: "rdesc" }, td0, r.desc);
       h("td", { class: "num" }, tr, String(r.n));
       h("td", { class: "num" }, tr, r.med_pos != null ? fmt(r.med_pos, 3) : "·");
-      h("td", { class: "num" }, tr, r.n_ent ? (r.beat_ent + " / " + r.n_ent) : "·");
-      h("td", { class: "num" }, tr, r.n_med ? (r.beat_med + " / " + r.n_med + " (" + r.match_med + " / " + r.n_med + ")") : "·");
-      h("td", { class: "num" }, tr, r.beat_sota + " / " + r.n + " (" + r.match_sota + " / " + r.n + ")");
+      const st = r.standing, n = st.benchmarks_with_list;
+      ["outranks_at_least_one", "outranks_half_or_more", "outranks_all"].forEach((key) => {
+        h("td", { class: "num" }, tr, n ? (st[key] + " / " + n) : "·");
+      });
       tr.addEventListener("click", () => {
         if (active) { state.regime = ""; state.channel = ""; }
         else { state.regime = r.regime || ""; state.channel = r.channel || ""; }
@@ -1668,7 +1693,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     D.domains.forEach((d) => h("option", { value: d }, dom, d));
     h("option", { value: "" }, rec, "All record types");
     Array.from(new Set(tests.map((t) => t.record))).sort().forEach((r) => h("option", { value: r }, rec, r));
-    const sorts = [["domain", "Domain"], ["regime", "Knowledge source"], ["sota", "Spec SOTA"]];
+    const sorts = [["domain", "Domain"], ["regime", "Knowledge source"], ["sota", "Strongest specialist"]];
     if (mById["claude-fable-5-2"]) sorts.push(["fable", mById["claude-fable-5-2"].label]);
     sorts.push(["margin", "Best model vs spec median"]);
     sorts.forEach((o) => h("option", { value: o[0] }, sort, o[1]));
@@ -1709,7 +1734,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     h("th", { class: "l", scope: "col" }, hr, "Benchmark");
     h("th", { class: "l rec", scope: "col" }, hr, "Record / mechanism");
     h("th", { class: "spec", scope: "col" }, hr).innerHTML = "<small>Spec</small>Median";
-    h("th", { class: "spec", scope: "col" }, hr).innerHTML = "<small>Spec</small>SOTA";
+    h("th", { class: "spec", scope: "col" }, hr).innerHTML = "<small>Strongest</small>specialist";
     h("th", { class: "gap", "aria-hidden": "true" }, hr);
     frontier.forEach((m) => {
       const th = h("th", { class: "fam-" + m.family, scope: "col", title: m.label }, hr);
@@ -1733,7 +1758,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       h("button", { type: "button", title: t.title }, nm, t.name).addEventListener("click", (e) => { e.stopPropagation(); openTask(t.id); });
       const rtd = h("td", { class: "rec" }, tr, t.record);
       if (t.regime_short) h("span", { class: "rtag" }, rtd, t.regime_short + " · " + (t.input_channel === "dense" ? "dense" : "sparse"));
-      [["median_spec_skill", "median_spec", "median_spec_name", "Median published specialist"], ["spec_skill", "spec", "specialist", "SOTA specialist"]].forEach((k) => {
+      [["median_spec_skill", "median_spec", "median_spec_name", "Median published specialist"], ["spec_skill", "spec", "specialist", "Strongest published specialist"]].forEach((k) => {
         const td = h("td", { class: "c" }, tr);
         if (t[k[0]] == null) { td.className = "c none"; td.textContent = "·"; bindTip(td, () => "No " + k[3].toLowerCase() + " on a published leaderboard"); return; }
         heat(td, t[k[0]]);
@@ -1750,7 +1775,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
           bindTip(td, () => "<b>" + esc(m.label) + "</b><br>" + (img ? "The text-only client cannot attach images" : "Not run"));
           return;
         }
-        const tier = cellTier(t, c);
+        const tier = cellTier(t, m.id);
         if (tier) td.className += " " + tier; else heat(td, c.skill);
         if (!c.above) td.className += " muted";
         td.textContent = fmt(c.skill, 2);
@@ -1766,7 +1791,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     tests.forEach((t) => frontier.forEach((m) => {
       const c = t.models[m.id];
       if (!c) return;
-      const k = cellTier(t, c) || (!c.above ? "muted" : "");
+      const k = cellTier(t, m.id) || (!c.above ? "muted" : "");
       if (k && (eg[k] == null || c.skill > eg[k])) eg[k] = c.skill;
     }));
     document.querySelectorAll("#hm-key [data-eg]").forEach((e) => { e.textContent = fmt(eg[e.getAttribute("data-eg")], 2); });
@@ -1827,7 +1852,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     const refs = [{ k: "baseline", v: t.floor, cls: "ref-l" }];
     if (t.entry_spec != null) refs.push({ k: "entry", v: t.entry_spec, cls: "tick-entry" });
     if (t.median_spec != null) refs.push({ k: "median", v: t.median_spec, cls: "tick-med" });
-    if (t.spec != null) refs.push({ k: "SOTA", v: t.spec, cls: "tick-sota" });
+    if (t.spec != null) refs.push({ k: "Strongest", v: t.spec, cls: "tick-sota" });
     let vals = refs.map((r) => r.v);
     ms.forEach((m) => { const c = t.models[m.id]; vals.push(c.score); if (c.lo != null) vals.push(c.lo, c.hi); });
     vals = vals.filter((v) => v != null);
@@ -1854,7 +1879,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     refs.slice().sort((a, b) => a.v - b.v).forEach((r, i) => {
       const x = sx(r.v), y = i * 15 + 11, right = x > (x0 + x1) / 2;
       s("line", { x1: x, x2: x, y1: y - 9, y2: plotBottom, class: r.cls }, svg);
-      const tx = s("text", { x: x + (right ? -5 : 5), y: y, "text-anchor": right ? "end" : "start", "font-size": 11.5, class: r.k === "SOTA" ? "strong halo" : "halo" }, svg, r.k + " ");
+      const tx = s("text", { x: x + (right ? -5 : 5), y: y, "text-anchor": right ? "end" : "start", "font-size": 11.5, class: r.k === "Strongest" ? "strong halo" : "halo" }, svg, r.k + " ");
       s("tspan", { class: "n" }, tx, fmt(r.v));
     });
     ms.forEach((m, i) => {
@@ -1965,10 +1990,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       const dd = h("dd", {}, dl);
       if (href) h("a", { href: href, target: "_blank", rel: "noopener" }, dd, v); else dd.textContent = v;
     };
-    row("SOTA specialist", t.specialist ? t.specialist + ", " + fmt(t.spec) + " (" + t.comparator_type + ")" : null);
-    row("Reported in", t.locator);
-    row("Median specialist", t.median_spec != null ? t.median_spec_name + ", " + fmt(t.median_spec) : null);
-    row("Entry specialist", t.entry_spec != null ? t.entry_spec_name + ", " + fmt(t.entry_spec) : null);
+    row("Strongest specialist", t.specialist ? t.specialist + ", " + fmt(t.spec) + " (" + t.comparator_type + ")" : null);
+    row("Reported in", t.locator, t.spec_source_url);
+    row("Median specialist", t.median_spec != null ? (t.median_spec_name ? t.median_spec_name + ", " : "") + fmt(t.median_spec) : null);
+    row("Weakest specialist", t.entry_spec != null ? t.entry_spec_name + ", " + fmt(t.entry_spec) : null);
     row("Leaderboard", t.spec_spectrum_source ? t.spec_spectrum_source + (t.spec_n_published ? ", " + t.spec_n_published + " published models" : "") : null);
     row("Comparability", t.comparability);
     row("Trivial baseline", fmt(t.floor));
@@ -2298,7 +2323,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       labelW: 250, rowH: 34, stackBelow: 560, axisLabel: "median skill",
       rows: D.domain_radar.map((d) => ({
         label: d.domain, sub: String(d.count), domainName: d.domain,
-        marks: [{ v: d.specialist, shape: "tick", cls: "tick-sota", tip: "SOTA specialists, median skill <span class='n'>" + fmt(d.specialist, 2) + "</span>" }].concat(
+        marks: [{ v: d.specialist, shape: "tick", cls: "tick-sota", tip: "Strongest specialists, median skill <span class='n'>" + fmt(d.specialist, 2) + "</span>" }].concat(
           rm.map((id) => ({ v: d.models[id], shape: mById[id].shape, cls: famCls(mById[id]), r: 4.2, tip: esc(mById[id].label) + " <span class='n'>" + fmt(d.models[id], 2) + "</span>" })))
       })),
       onRow: (r) => {
@@ -2310,7 +2335,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     });
     const sota = s("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" });
     s("line", { x1: 7, x2: 7, y1: 1, y2: 13, class: "tick-sota" }, sota);
-    keyRow($("domains-key"), [{ node: sota, label: "SOTA specialists" }].concat(rm.map((id) => ({ shape: mById[id].shape, cls: famCls(mById[id]), label: mById[id].label }))));
+    keyRow($("domains-key"), [{ node: sota, label: "Strongest specialists" }].concat(rm.map((id) => ({ shape: mById[id].shape, cls: famCls(mById[id]), label: mById[id].label }))));
   }
 
   function renderGrid() {
@@ -2416,7 +2441,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
 
   /* current section in the top bar */
   (function () {
-    const links = Array.from(document.querySelectorAll(".bar nav a")), secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+    const links = Array.from(document.querySelectorAll('.bar nav a[href^="#"]'));
+    const secs = links.map((a) => document.getElementById(a.getAttribute("href").slice(1)));
     let tick = false;
     const spy = () => {
       tick = false;
