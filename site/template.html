@@ -122,12 +122,12 @@ svg text.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; strok
 .paper-cta { margin-top: 26px; }
 .paper-cta a { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); text-decoration: none; border: 1px solid var(--ink); border-radius: 4px; padding: 10px 18px; }
 .paper-cta a:hover { background: var(--hover); }
-.paper-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+.paper-figs { display: grid; grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+.paper-figs figure.narrow { max-width: 760px; }
 .paper-figs figure { margin: 0; }
 .paper-figs a { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
 .paper-figs img { display: block; width: 100%; height: auto; }
 .paper-figs figcaption { font-size: 13.5px; line-height: 1.55; color: var(--ink-3); margin-top: 12px; }
-@media (max-width: 760px) { .paper-figs { grid-template-columns: 1fr; } }
 
 /* Hero */
 main { position: relative; }
@@ -582,12 +582,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
       <p class="paper-cta"><a href="RawSci-Bench_paper.pdf">Read the paper (PDF)<svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h12M9 1l4 4-4 4"/></svg></a></p>
       <div class="paper-figs">
         <figure>
-          <a href="paper-fig1.png"><img src="paper-fig1.png" width="1800" height="1653" loading="lazy" alt="Figure 1 of the paper: a specialist benchmark converted into a test for a general language model, the controls on the record, and the 54 benchmarks by domain and record class"></a>
-          <figcaption>Figure 1. A benchmark keeps its test split, answer key and scorer, and the model receives the raw record of each unit in one call without tools.</figcaption>
+          <a href="paper-panel-nmr.png"><img src="paper-panel-nmr.png" width="2400" height="418" loading="lazy" alt="Figure 3c of the paper: NMR peak lists of one molecule, the structure proposed by Claude Fable 5.2 and the answer key, with right and wrong answers of each model on 40 molecules"></a>
+          <figcaption>Figure 3c. The structure Claude Fable 5.2 proposed from the NMR peaks of one molecule (rust) beside the answer key (black), and every model's answers on the 40 molecules.</figcaption>
         </figure>
-        <figure>
-          <a href="paper-fig2.png"><img src="paper-fig2.png" width="1800" height="1674" loading="lazy" alt="Figure 2 of the paper: skill of seven language models on each benchmark against the published specialists, and the share of specialists each model equals or beats"></a>
-          <figcaption>Figure 2. Each model's score among the published specialists of every benchmark, and the share of specialists it equals or beats.</figcaption>
+        <figure class="narrow">
+          <a href="paper-panel-records.png"><img src="paper-panel-records.png" width="2034" height="753" loading="lazy" alt="Figure 5a,b of the paper: how a SMILES string, an ECG and an image reach a language model, and the share of specialists the best model matches on sparse and dense benchmarks"></a>
+          <figcaption>Figure 5a,b. How a record reaches the model, and the share of published specialists the best model equals or beats on sparse and dense benchmarks.</figcaption>
         </figure>
       </div>
     </section>
@@ -1654,7 +1654,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: s
     if (!tbl || !D.regime_summary) return;
     tbl.textContent = "";
     const hr = h("tr", {}, h("thead", {}, tbl));
-    ["Knowledge source / input channel", "Benchmarks", "Median position", "At least one specialist", "At least half", "Every specialist"].forEach((c) => h("th", {}, hr, c));
+    ["Knowledge source / input channel", "All benchmarks", "Median position", "At least one specialist", "At least half", "Every specialist"].forEach((c) => h("th", {}, hr, c));
     const tb = h("tbody", {}, tbl);
     const allRows = D.regime_summary.concat(
       (D.channel_summary || []).map((c, idx) => Object.assign({}, c, { sep: idx === 0 }))
